@@ -24,6 +24,12 @@ UserSettings/
 # VSCode
 .vscode/
 
+# Visual Studio cache
+.vs/
+
+# Cursor
+.cursor/
+
 # OS generated
 .DS_Store
 Thumbs.db

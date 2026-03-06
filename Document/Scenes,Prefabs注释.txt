@@ -1,0 +1,40 @@
+Scene Notes
+
+Scenes：
+
+Boot Scene
+	Main Camera：启动场景相机
+	Global Light 2D：基础光照
+	BootLifetimeScope：项目启动入口，负责初始化与首场景跳转
+
+Menu Scene
+	Main Camera：菜单场景相机
+	Global Light 2D：基础光照
+	EventSystem：UI事件系统
+	MainMenuUI：主菜单逻辑控制
+	MainMenuLifetimeScope：菜单场景依赖注入入口
+	Canvas：菜单UI根节点
+  	StartButton：开始游戏按钮
+
+Game Scene
+	GameLifetimeScope：依赖注入入口
+	Main Camera：实际渲染相机
+	CinemachineCamera：玩家跟随镜头
+	Global Light 2D：全局光照
+	Level：关卡根节点
+  	Visual：地形表现层
+  	Collision：碰撞层
+	Player (Prefab)：玩家角色
+	DummyEnemy (Prefab)：测试敌人
+
+
+Prefabs：
+
+Player (Prefab)：玩家角色
+	VisualRoot：角色显示根节点
+	GroundCheck：地面检测点
+	AttackPoint：攻击检测点
+
+DummyEnemy (Prefab)：测试敌人
+	VisualRoot：敌人显示根节点
+	DamageTrigger：敌人碰撞箱

@@ -1,0 +1,110 @@
+# Auto-generated from: H:\program files\Unity\Project\DongoMew\Assets
+# Total .cs files: 46
+
+Assets
+├─ Input
+│  └─ PlayerInputActions.cs
+├─ Scripts
+│  ├─ Core
+│  │  └─ IDamageable.cs
+│  ├─ Game
+│  │  ├─ Enemy
+│  │  │  ├─ EnemyHealth.cs
+│  │  │  ├─ EnemyHitFlash.cs
+│  │  │  └─ EnemyKnockback.cs
+│  │  └─ Player
+│  │     ├─ PlayerAttack.cs
+│  │     └─ PlayerController.cs
+│  ├─ Infrastructure
+│  │  ├─ BootEntryPoint.cs
+│  │  ├─ GameLifetimeScope.cs
+│  │  └─ MainMenuLifetimeScope.cs
+│  ├─ Services
+│  │  └─ SceneFlowService.cs
+│  └─ UI
+│     └─ MainMenuUI.cs
+└─ TextMesh Pro
+   └─ Examples & Extras
+      └─ Scripts
+         ├─ Benchmark01.cs
+         ├─ Benchmark01_UGUI.cs
+         ├─ Benchmark02.cs
+         ├─ Benchmark03.cs
+         ├─ Benchmark04.cs
+         ├─ CameraController.cs
+         ├─ ChatController.cs
+         ├─ DropdownSample.cs
+         ├─ EnvMapAnimator.cs
+         ├─ ObjectSpin.cs
+         ├─ ShaderPropAnimator.cs
+         ├─ SimpleScript.cs
+         ├─ SkewTextExample.cs
+         ├─ TeleType.cs
+         ├─ TextConsoleSimulator.cs
+         ├─ TextMeshProFloatingText.cs
+         ├─ TextMeshSpawner.cs
+         ├─ TMP_DigitValidator.cs
+         ├─ TMP_ExampleScript_01.cs
+         ├─ TMP_FrameRateCounter.cs
+         ├─ TMP_PhoneNumberValidator.cs
+         ├─ TMP_TextEventCheck.cs
+         ├─ TMP_TextEventHandler.cs
+         ├─ TMP_TextInfoDebugTool.cs
+         ├─ TMP_TextSelector_A.cs
+         ├─ TMP_TextSelector_B.cs
+         ├─ TMP_UiFrameRateCounter.cs
+         ├─ TMPro_InstructionOverlay.cs
+         ├─ VertexColorCycler.cs
+         ├─ VertexJitter.cs
+         ├─ VertexShakeA.cs
+         ├─ VertexShakeB.cs
+         ├─ VertexZoom.cs
+         └─ WarpTextExample.cs
+
+[Types Summary]
+Assets/Input/PlayerInputActions.cs -> struct PlayerActions, interface IPlayerActions
+Assets/Scripts/Core/IDamageable.cs -> interface IDamageable
+Assets/Scripts/Game/Enemy/EnemyHealth.cs -> class EnemyHealth
+Assets/Scripts/Game/Enemy/EnemyHitFlash.cs -> class EnemyHitFlash
+Assets/Scripts/Game/Enemy/EnemyKnockback.cs -> class EnemyKnockback
+Assets/Scripts/Game/Player/PlayerAttack.cs -> class PlayerAttack
+Assets/Scripts/Game/Player/PlayerController.cs -> class PlayerController
+Assets/Scripts/Infrastructure/BootEntryPoint.cs -> class BootEntryPoint
+Assets/Scripts/Infrastructure/GameLifetimeScope.cs -> class GameLifetimeScope
+Assets/Scripts/Infrastructure/MainMenuLifetimeScope.cs -> class MainMenuLifetimeScope
+Assets/Scripts/Services/SceneFlowService.cs -> class SceneFlowService
+Assets/Scripts/UI/MainMenuUI.cs -> class MainMenuUI
+Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark01.cs -> class Benchmark01
+Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark01_UGUI.cs -> class Benchmark01_UGUI
+Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark02.cs -> class Benchmark02
+Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark03.cs -> class Benchmark03, enum BenchmarkType
+Assets/TextMesh Pro/Examples & Extras/Scripts/Benchmark04.cs -> class Benchmark04
+Assets/TextMesh Pro/Examples & Extras/Scripts/CameraController.cs -> class CameraController, enum CameraModes
+Assets/TextMesh Pro/Examples & Extras/Scripts/ChatController.cs -> class ChatController
+Assets/TextMesh Pro/Examples & Extras/Scripts/DropdownSample.cs -> class DropdownSample
+Assets/TextMesh Pro/Examples & Extras/Scripts/EnvMapAnimator.cs -> class EnvMapAnimator
+Assets/TextMesh Pro/Examples & Extras/Scripts/ObjectSpin.cs -> class ObjectSpin, enum MotionType
+Assets/TextMesh Pro/Examples & Extras/Scripts/ShaderPropAnimator.cs -> class ShaderPropAnimator
+Assets/TextMesh Pro/Examples & Extras/Scripts/SimpleScript.cs -> class SimpleScript
+Assets/TextMesh Pro/Examples & Extras/Scripts/SkewTextExample.cs -> class SkewTextExample
+Assets/TextMesh Pro/Examples & Extras/Scripts/TeleType.cs -> class TeleType
+Assets/TextMesh Pro/Examples & Extras/Scripts/TextConsoleSimulator.cs -> class TextConsoleSimulator
+Assets/TextMesh Pro/Examples & Extras/Scripts/TextMeshProFloatingText.cs -> class TextMeshProFloatingText
+Assets/TextMesh Pro/Examples & Extras/Scripts/TextMeshSpawner.cs -> class TextMeshSpawner
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_DigitValidator.cs -> class TMP_DigitValidator
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_ExampleScript_01.cs -> class TMP_ExampleScript_01, enum objectType
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_FrameRateCounter.cs -> class TMP_FrameRateCounter, enum FpsCounterAnchorPositions
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_PhoneNumberValidator.cs -> class TMP_PhoneNumberValidator
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventCheck.cs -> class TMP_TextEventCheck
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_TextEventHandler.cs -> class TMP_TextEventHandler, class CharacterSelectionEvent, class SpriteSelectionEvent, class WordSelectionEvent, class LineSelectionEvent, class LinkSelectionEvent
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_TextInfoDebugTool.cs -> class TMP_TextInfoDebugTool
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_A.cs -> class TMP_TextSelector_A
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_TextSelector_B.cs -> class TMP_TextSelector_B
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMP_UiFrameRateCounter.cs -> class TMP_UiFrameRateCounter, enum FpsCounterAnchorPositions
+Assets/TextMesh Pro/Examples & Extras/Scripts/TMPro_InstructionOverlay.cs -> class TMPro_InstructionOverlay, enum FpsCounterAnchorPositions
+Assets/TextMesh Pro/Examples & Extras/Scripts/VertexColorCycler.cs -> class VertexColorCycler
+Assets/TextMesh Pro/Examples & Extras/Scripts/VertexJitter.cs -> class VertexJitter, struct VertexAnim
+Assets/TextMesh Pro/Examples & Extras/Scripts/VertexShakeA.cs -> class VertexShakeA
+Assets/TextMesh Pro/Examples & Extras/Scripts/VertexShakeB.cs -> class VertexShakeB
+Assets/TextMesh Pro/Examples & Extras/Scripts/VertexZoom.cs -> class VertexZoom
+Assets/TextMesh Pro/Examples & Extras/Scripts/WarpTextExample.cs -> class WarpTextExample
