@@ -1,0 +1,53 @@
+Scene Notes
+
+Scenes：
+
+Boot Scene
+	Main Camera：启动场景相机
+	Global Light 2D：基础光照
+	BootLifetimeScope：项目启动入口，负责初始化与首场景跳转
+
+Menu Scene
+	Main Camera：菜单场景相机
+	Global Light 2D：基础光照
+	EventSystem：UI事件系统
+	MainMenuUI：主菜单逻辑控制
+	MainMenuLifetimeScope：菜单场景依赖注入入口
+	Canvas：菜单UI根节点，目前下面只有一个开始游戏的按钮
+  	StartButton：开始游戏按钮
+
+Game Scene
+	GameLifetimeScope：依赖注入入口
+	Main Camera：实际渲染相机
+	CinemachineCamera：玩家跟随镜头
+	Global Light 2D：全局光照
+	Level：关卡根节点
+  		Visual：地形表现层（空）
+  		Collision：碰撞层，目前使用白盒实现
+		PatrolPoint：敌人巡逻点
+		DoubleJumpPickup：能力获取拾取物，拾取后获得二段跳能力
+	Canvas：UI
+		BossUIRoot：boss血条，包含Boss血量条，姿态条，血量数值，Boss名
+		VictoryPanel：胜利界面
+		GameUIBootstrap：UI连接组件
+	Player (Prefab)：玩家角色
+	DummyEnemy (Prefab)：测试敌人
+	MiniBoss（Prefab）：测试小boss
+
+
+Prefabs：
+
+Player (Prefab)：玩家角色，挂载各种玩家相关脚本
+	VisualRoot：角色显示根节点
+	GroundCheck：地面检测点
+	AttackPoint：攻击检测点
+	Debug：挂载调试组件
+
+DummyEnemy (Prefab)：测试敌人，挂载各种敌人相关脚本
+	VisualRoot：敌人显示根节点
+	DamageTrigger：敌人碰撞箱
+	UIRoot：下面挂载敌人的血条，姿态条
+
+MiniBoss (Prefab)：迷你Boss，挂载各种Boss相关脚本
+	VisualRoot：Boss显示根节点
+	MeleePoint：boss攻击参考点（未使用）

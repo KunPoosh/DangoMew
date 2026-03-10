@@ -1,16 +1,25 @@
 using UnityEngine;
 
+/// <summary>
+/// 玩家跨场景状态服务。
+/// 当前负责保存 HP、坚韧值和能力解锁状态。
+/// </summary>
 public class PlayerStateService
 {
-    public int MaxHp { get; private set; } = 5;
-    public int CurrentHp { get; private set; } = 5;
+    public int MaxHp { get; private set; } = 100;
+    public int CurrentHp { get; private set; } = 100;
+
+    public float BaseToughness { get; private set; } = 20f;
+    public float CurrentToughness { get; private set; } = 20f;
 
     public bool HasDoubleJump { get; private set; }
 
     public void ResetForNewGame()
     {
-        MaxHp = 5;
-        CurrentHp = 5;
+        MaxHp = 100;
+        CurrentHp = 100;
+        BaseToughness = 20f;
+        CurrentToughness = 20f;
         HasDoubleJump = false;
     }
 
@@ -22,6 +31,16 @@ public class PlayerStateService
     public void ChangeHp(int delta)
     {
         SetHp(CurrentHp + delta);
+    }
+
+    public void SetToughness(float value)
+    {
+        CurrentToughness = Mathf.Max(0f, value);
+    }
+
+    public void ChangeToughness(float delta)
+    {
+        SetToughness(CurrentToughness + delta);
     }
 
     public void UnlockDoubleJump()

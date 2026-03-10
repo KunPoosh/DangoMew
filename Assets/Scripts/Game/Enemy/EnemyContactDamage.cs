@@ -1,9 +1,14 @@
 using UnityEngine;
 
+/// <summary>
+/// 敌人接触伤害。
+/// 玩家持续碰到敌人时，按冷却间隔反复造成伤害。
+/// </summary>
 public class EnemyContactDamage : MonoBehaviour
 {
     [Header("Damage")]
     [SerializeField] private int damage = 1;
+    [SerializeField] private float impact = 1f;
     [SerializeField] private float attackCooldown = 1f;
 
     private float _lastAttackTime = -999f;
@@ -27,7 +32,7 @@ public class EnemyContactDamage : MonoBehaviour
             return;
 
         Vector2 hitDirection = (other.transform.position - transform.position).normalized;
-        damageable.TakeDamage(damage, hitDirection);
+        damageable.TakeDamage(damage, 0f, impact, hitDirection);
 
         _lastAttackTime = Time.time;
     }

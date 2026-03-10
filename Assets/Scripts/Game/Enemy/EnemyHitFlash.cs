@@ -1,6 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// 敌人受击闪白效果。
+/// 通过短时间修改 SpriteRenderer 颜色来增强命中反馈。
+/// </summary>
 public class EnemyHitFlash : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer targetRenderer;
@@ -20,8 +24,10 @@ public class EnemyHitFlash : MonoBehaviour
 
     public void PlayFlash()
     {
-        if (targetRenderer == null) return;
+        if (targetRenderer == null)
+            return;
 
+        // 如果上一次闪白还没结束，就中断后重新播放。
         if (_flashRoutine != null)
         {
             StopCoroutine(_flashRoutine);

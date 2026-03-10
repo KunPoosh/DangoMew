@@ -1,6 +1,10 @@
 using UnityEngine;
 using VContainer;
 
+/// <summary>
+/// 二段跳能力拾取物。
+/// 玩家碰到后解锁 HasDoubleJump，并根据设置决定销毁或隐藏自身。
+/// </summary>
 public class DoubleJumpPickup : MonoBehaviour
 {
     [Header("Optional")]
@@ -18,8 +22,11 @@ public class DoubleJumpPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (_picked) return;
+        // 防止重复触发。
+        if (_picked)
+            return;
 
+        // out _ 表示“我只关心有没有这个组件，不需要把变量保存下来”。
         if (!other.TryGetComponent<PlayerController>(out _))
             return;
 
@@ -29,7 +36,7 @@ public class DoubleJumpPickup : MonoBehaviour
             return;
         }
 
-        // 已经解锁就不重复处理
+        // 已经解锁过就不重复处理。
         if (_playerState.HasDoubleJump)
             return;
 
@@ -40,6 +47,7 @@ public class DoubleJumpPickup : MonoBehaviour
 
         if (pickupEffect != null)
         {
+            // Instantiate 会在运行时复制出一个对象实例。
             Instantiate(pickupEffect, transform.position, Quaternion.identity);
         }
 

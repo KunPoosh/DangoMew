@@ -2,6 +2,10 @@ using System.Collections;
 using UnityEngine;
 using VContainer;
 
+/// <summary>
+/// 玩家生命组件。
+/// 负责扣血、无敌帧、受击击退、死亡处理，并持有当前坚韧值。
+/// </summary>
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("Refs")]
@@ -13,7 +17,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     [Header("Hurt")]
     [SerializeField] private float hurtLockDuration = 0.12f;
-    [SerializeField] private Vector2 knockbackForce = new Vector2(8f, 6f);
+    [SerializeField] private Vector2 knockbackForce = new(8f, 6f);
 
     private PlayerStateService _playerState;
 
@@ -26,6 +30,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public int CurrentHp => _playerState != null ? _playerState.CurrentHp : 0;
     public int MaxHp => _playerState != null ? _playerState.MaxHp : 0;
+    public float CurrentToughness => _playerState != null ? _playerState.CurrentToughness : 0f;
+    public float BaseToughness => _playerState != null ? _playerState.BaseToughness : 0f;
 
     [Inject]
     public void Construct(PlayerStateService playerState)
@@ -49,7 +55,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _renderers = visualRoot.GetComponentsInChildren<SpriteRenderer>(true);
     }
 
-    public void TakeDamage(int amount, Vector2 hitDirection)
+    public void TakeDamage(int amount, float poiseDamage, float impact, Vector2 hitDirection)
     {
         if (_playerState == null)
         {
@@ -62,7 +68,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         _playerState.ChangeHp(-amount);
 
-        Debug.Log($"Player TakeDamage: {amount}, HP = {_playerState.CurrentHp}");
+        // 玩家当前先只记录并预留坚韧值/冲击字段，暂不接入冲击判定逻辑。
+        Debug.Log($"Player TakeDamage: damage={amount}, impact={impact}, HP={_playerState.CurrentHp}");
 
         Vector2 finalKnockback = new Vector2(
             Mathf.Sign(hitDirection.x) * knockbackForce.x,
@@ -145,10 +152,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         Debug.Log("Player Dead");
 
-        // 临时死亡处理：回到原点并回满血
-        // 之后可以替换成检查点系统
         transform.position = Vector3.zero;
         _playerState.SetHp(_playerState.MaxHp);
+        _playerState.SetToughness(_playerState.BaseToughness);
 
         _isInvincible = false;
         _isDead = false;
@@ -157,7 +163,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void RestoreRenderersVisible()
     {
-        if (_renderers == null) return;
+        if (_renderers == null)
+            return;
 
         foreach (var sr in _renderers)
         {

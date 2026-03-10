@@ -1,0 +1,24 @@
+using System;
+using UnityEngine;
+
+[Serializable]
+public class AirAttackStepData
+{
+    [Header("Hit")]
+    public Vector2 attackSize = new(2.2f, 1.2f);
+    public int attackDamage = 1;
+    public float poiseDamage = 1f;
+    public float impact = 1f;
+    public float forwardOffset = 1.2f;
+    public float heightOffset = 0.2f;
+
+    [Header("Timing")]
+    public float startup = 0.06f;
+    public float recovery = 0.18f;
+
+    [Header("Combo Window")]
+    public float comboWindowOpenTime = 0.08f;
+    public float comboWindowCloseTime = 0.18f;
+
+    public float TotalDuration => startup + recovery;
+}

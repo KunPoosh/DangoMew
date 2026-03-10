@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: -6159920166541596442, guid: fb9930b9610868e4eafcd744674649d2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -87,6 +87,38 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1464228188064328130
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 978651022739110431}
+  m_Layer: 8
+  m_Name: Debug
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &978651022739110431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1464228188064328130}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1116607265047137983}
+  m_Father: {fileID: 8824475392468109692}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2681336445499783078
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,6 +182,93 @@ Transform:
   - {fileID: 3070622708371937751}
   m_Father: {fileID: 8824475392468109692}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4140840838141820801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1116607265047137983}
+  - component: {fileID: 2033826879968861806}
+  m_Layer: 0
+  m_Name: AttackDebugSprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1116607265047137983
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140840838141820801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 978651022739110431}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &2033826879968861806
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140840838141820801}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 999
+  m_Sprite: {fileID: -3207953165561841580, guid: e41d88be0bd71194b84a31af245569e0, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.659, y: 0.659}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &4546805480852413611
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,13 +330,14 @@ Transform:
   m_GameObject: {fileID: 6478047189409827928}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.7351059, y: -0.81740034, z: -0.01467107}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3356359235559394618}
   - {fileID: 6023702271768549324}
   - {fileID: 7914415371756435823}
+  - {fileID: 978651022739110431}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &7754745922145115821
@@ -296,21 +416,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11275da800ffed74f9cbadd44967a190, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 7
   groundAcceleration: 60
   groundDeceleration: 80
   airAcceleration: 40
   airDeceleration: 30
-  jumpForce: 15
-  coyoteTime: 0.12
-  jumpBufferTime: 0.12
+  jumpForce: 18
+  coyoteTime: 0.2
+  jumpBufferTime: 0.2
   jumpCutMultiplier: 0.5
   groundCheck: {fileID: 6023702271768549324}
   groundCheckRadius: 0.15
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  visualRoot: {fileID: 0}
+  visualRoot: {fileID: 3356359235559394618}
 --- !u!114 &7576447327770232341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,18 +444,71 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackPoint: {fileID: 7914415371756435823}
-  attackRadius: 1.5
-  attackDamage: 1
+  comboSteps:
+  - attackSize: {x: 2.21, y: 1.12}
+    attackDamage: 10
+    poiseDamage: 7
+    impact: 20
+    forwardOffset: 1.39
+    startup: 0.25
+    recovery: 0.15
+    moveMultiplier: 0.1
+    comboWindowOpenTime: 0.1
+    comboWindowCloseTime: 0.4
+  - attackSize: {x: 2.21, y: 1.75}
+    attackDamage: 8
+    poiseDamage: 7
+    impact: 20
+    forwardOffset: 1.39
+    startup: 0.15
+    recovery: 0.15
+    moveMultiplier: 0.1
+    comboWindowOpenTime: 0.05
+    comboWindowCloseTime: 0.3
+  - attackSize: {x: 2.96, y: 0.63}
+    attackDamage: 15
+    poiseDamage: 15
+    impact: 35
+    forwardOffset: 1.77
+    startup: 0.35
+    recovery: 0.15
+    moveMultiplier: 0
+    comboWindowOpenTime: 0.3
+    comboWindowCloseTime: 0.5
+  airComboSteps:
+  - attackSize: {x: 2.15, y: 2.04}
+    attackDamage: 8
+    poiseDamage: 6
+    impact: 15
+    forwardOffset: 1.38
+    heightOffset: 0
+    startup: 0.2
+    recovery: 0.2
+    comboWindowOpenTime: 0.1
+    comboWindowCloseTime: 0.4
+  - attackSize: {x: 2.34, y: 2.43}
+    attackDamage: 10
+    poiseDamage: 8
+    impact: 20
+    forwardOffset: 1.45
+    heightOffset: 0
+    startup: 0.15
+    recovery: 0.2
+    comboWindowOpenTime: 0.15
+    comboWindowCloseTime: 0.35
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
-  attackStartup: 0.06
-  attackRecovery: 0.14
-  attackMoveMultiplier: 0.15
+  attackBufferTime: 0.12
+  airAttackVelocityLockMultiplier: 0.03
+  airAttackVelocityRestoreMultiplier: 0.8
   playerController: {fileID: 8680450424480024274}
-  forwardOffset: 1
   debugAttackFlashTime: 0.1
-  attackDebugSprite: {fileID: 0}
+  attackDebugSprite: {fileID: 2033826879968861806}
+  drawAllComboStepGizmos: 1
+  gizmoPreviewStepIndex: 0
+  debugHitColor: {r: 0.3, g: 1, b: 0.4, a: 0.45}
+  debugMissColor: {r: 1, g: 0.9, b: 0.2, a: 0.35}
 --- !u!114 &5577232498746554883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,7 +523,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerController: {fileID: 8680450424480024274}
   visualRoot: {fileID: 3356359235559394618}
-  maxHp: 5
   invincibleDuration: 0.8
   hurtLockDuration: 0.12
   knockbackForce: {x: 8, y: 6}
