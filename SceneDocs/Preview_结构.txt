@@ -1,0 +1,16 @@
+﻿# Scene Structure
+# Scene Path: Assets/Scenes/Preview/Preview.unity
+# Scene Name: Preview
+# Export Time: 2026-03-16 15:37:17
+
+[Root Count] 3
+
+Global Light 2D
+│  ├─ @Transform
+│  └─ @Light2D
+Main Camera
+│  ├─ @Transform
+│  ├─ @Camera orthographic=True size=3.03
+│  ├─ @AudioListener
+│  └─ @UniversalAdditionalCameraData
+Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]

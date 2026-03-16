@@ -250,7 +250,7 @@ Transform:
   m_GameObject: {fileID: 102392864}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.62, y: 4.79, z: 0.0325344}
+  m_LocalPosition: {x: -5.09, y: 4.07, z: 0.0325344}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -664,9 +664,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1024596232029447292, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.94375646
+      objectReference: {fileID: 0}
+    - target: {fileID: 1024596232029447292, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.33064157
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428182298740656050, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.059757054
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428182298740656050, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.998213
+      objectReference: {fileID: 0}
     - target: {fileID: 6478047189409827928, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515333820860574000, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6981516
+      objectReference: {fileID: 0}
+    - target: {fileID: 6515333820860574000, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.71595
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868052767553378136, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.91170526
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868052767553378136, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.41084495
+      objectReference: {fileID: 0}
+    - target: {fileID: 8064822933223183702, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5933316
+      objectReference: {fileID: 0}
+    - target: {fileID: 8064822933223183702, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.80495816
       objectReference: {fileID: 0}
     - target: {fileID: 8824475392468109692, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -707,6 +747,14 @@ PrefabInstance:
     - target: {fileID: 8824475392468109692, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8990215037496807929, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.29122767
+      objectReference: {fileID: 0}
+    - target: {fileID: 8990215037496807929, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.9566538
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1275,7 +1323,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8.808602
+  orthographic size: 3.4
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1439,7 +1487,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 8.808602
+    OrthographicSize: 3.4
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -3457,7 +3505,7 @@ Transform:
   m_GameObject: {fileID: 1891955532}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.08, y: 6.16, z: 0}
+  m_LocalPosition: {x: -2.51, y: 5.56, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -1,0 +1,162 @@
+# Auto-generated from: H:\program files\Unity\Project\DangoMew\Assets
+# Total files: 74
+# Total .cs files: 33
+
+Assets
+├─ 2D
+│  └─ NoFriction.physicsMaterial2D
+├─ AIAssets
+│  ├─ generated
+│  ├─ prompts
+│  └─ reference
+│     ├─ Jummi.png
+│     └─ MainReference.png
+├─ Art
+│  ├─ Animation
+│  │  └─ Jummi
+│  │     ├─ idle
+│  │     │  ├─ idle_base.anim
+│  │     │  ├─ idle_ears.anim
+│  │     │  ├─ idle_hair.anim
+│  │     │  └─ idle_skirt.anim
+│  │     ├─ Jump
+│  │     │  ├─ fall.anim
+│  │     │  ├─ jump.anim
+│  │     │  ├─ jump_start.anim
+│  │     │  └─ land.anim
+│  │     ├─ Run
+│  │     │  └─ run-base.anim
+│  │     └─ Jummi.controller
+│  ├─ Characters
+│  │  └─ Player
+│  │     └─ Jummi-v1.2.psd
+│  ├─ Test
+│  │  ├─ 方形 (1).png
+│  │  ├─ 方形 (2).png
+│  │  ├─ 混凝土贴图.png
+│  │  ├─ 红宝石.png
+│  │  └─ 红色史莱姆.png
+│  ├─ UI
+│  └─ Weapon
+│     ├─ 匕首.png
+│     ├─ 法杖.png
+│     ├─ 短矛.png
+│     ├─ 破损的长剑.png
+│     └─ 长剑.png
+├─ Audio
+├─ Editor
+│  ├─ ExportPrefabHierarchy.cs
+│  └─ ExportSceneHierarchy.cs
+├─ Input
+│  ├─ PlayerInputActions.cs
+│  └─ PlayerInputActions.inputactions
+├─ Prefabs
+│  ├─ Boss
+│  │  └─ MiniBoss.prefab
+│  ├─ Character
+│  │  └─ Jummi-v1.2.prefab
+│  ├─ Enemy
+│  │  └─ DummyEnemy.prefab
+│  ├─ Player
+│  │  └─ Player.prefab
+│  └─ Weapon
+│     └─ BrokenLongsword.prefab
+├─ Resources
+├─ Scenes
+│  ├─ Boot
+│  │  └─ Boot.unity
+│  ├─ Game
+│  │  └─ Game.unity
+│  ├─ Menu
+│  │  └─ MainMenu.unity
+│  └─ Preview
+│     └─ Preview.unity
+├─ ScriptableObjects
+├─ Scripts
+│  ├─ Core
+│  │  └─ IDamageable.cs
+│  ├─ Game
+│  │  ├─ Boss
+│  │  │  ├─ BossContactDamage.cs
+│  │  │  ├─ BossController.cs
+│  │  │  ├─ BossHealth.cs
+│  │  │  ├─ BossKnockback.cs
+│  │  │  └─ BossStaggerReceiver.cs
+│  │  ├─ Enemy
+│  │  │  ├─ EnemyContactDamage.cs
+│  │  │  ├─ EnemyController.cs
+│  │  │  ├─ EnemyHealth.cs
+│  │  │  ├─ EnemyHitFlash.cs
+│  │  │  ├─ EnemyKnockback.cs
+│  │  │  └─ EnemyStaggerReceiver.cs
+│  │  ├─ Pickup
+│  │  │  └─ DoubleJumpPickup.cs
+│  │  └─ Player
+│  │     ├─ AirAttackStepData.cs
+│  │     ├─ AttackStepData.cs
+│  │     ├─ PlayerAnimator.cs
+│  │     ├─ PlayerAttack.cs
+│  │     ├─ PlayerController.cs
+│  │     └─ PlayerHealth.cs
+│  ├─ Infrastructure
+│  │  ├─ BootEntryPoint.cs
+│  │  ├─ BootLifetimeScope.cs
+│  │  ├─ GameLifetimeScope.cs
+│  │  └─ MainMenuLifetimeScope.cs
+│  ├─ Services
+│  │  ├─ PlayerStateService.cs
+│  │  └─ SceneFlowService.cs
+│  └─ UI
+│     ├─ Game
+│     │  ├─ Enemy
+│     │  │  └─ EnemyStatusUIController.cs
+│     │  └─ Scenes
+│     │     ├─ BossUIController.cs
+│     │     ├─ GameUIBootstrap.cs
+│     │     └─ VictoryUIController.cs
+│     └─ MainMenu
+│        └─ MainMenuUI.cs
+├─ Settings
+│  ├─ Scenes
+│  │  └─ URP2DSceneTemplate.unity
+│  ├─ Lit2DSceneTemplate.scenetemplate
+│  ├─ Renderer2D.asset
+│  └─ UniversalRP.asset
+├─ DefaultVolumeProfile.asset
+├─ InputSystem_Actions.inputactions
+└─ UniversalRenderPipelineGlobalSettings.asset
+
+[Types Summary]
+Assets/Editor/ExportPrefabHierarchy.cs -> (未识别到类型定义)
+Assets/Editor/ExportSceneHierarchy.cs -> (未识别到类型定义)
+Assets/Input/PlayerInputActions.cs -> struct PlayerActions, interface IPlayerActions
+Assets/Scripts/Core/IDamageable.cs -> interface IDamageable
+Assets/Scripts/Game/Boss/BossContactDamage.cs -> class BossContactDamage
+Assets/Scripts/Game/Boss/BossController.cs -> class BossController, enum BossState
+Assets/Scripts/Game/Boss/BossHealth.cs -> class BossHealth
+Assets/Scripts/Game/Boss/BossKnockback.cs -> class BossKnockback
+Assets/Scripts/Game/Boss/BossStaggerReceiver.cs -> class BossStaggerReceiver
+Assets/Scripts/Game/Enemy/EnemyContactDamage.cs -> class EnemyContactDamage
+Assets/Scripts/Game/Enemy/EnemyController.cs -> class EnemyController, enum ReactionState
+Assets/Scripts/Game/Enemy/EnemyHealth.cs -> class EnemyHealth
+Assets/Scripts/Game/Enemy/EnemyHitFlash.cs -> class EnemyHitFlash
+Assets/Scripts/Game/Enemy/EnemyKnockback.cs -> class EnemyKnockback
+Assets/Scripts/Game/Enemy/EnemyStaggerReceiver.cs -> class EnemyStaggerReceiver
+Assets/Scripts/Game/Pickup/DoubleJumpPickup.cs -> class DoubleJumpPickup
+Assets/Scripts/Game/Player/AirAttackStepData.cs -> class AirAttackStepData
+Assets/Scripts/Game/Player/AttackStepData.cs -> class AttackStepData
+Assets/Scripts/Game/Player/PlayerAnimator.cs -> class PlayerAnimator
+Assets/Scripts/Game/Player/PlayerAttack.cs -> class PlayerAttack, enum AttackMode
+Assets/Scripts/Game/Player/PlayerController.cs -> class PlayerController
+Assets/Scripts/Game/Player/PlayerHealth.cs -> class PlayerHealth
+Assets/Scripts/Infrastructure/BootEntryPoint.cs -> class BootEntryPoint
+Assets/Scripts/Infrastructure/BootLifetimeScope.cs -> class BootLifetimeScope
+Assets/Scripts/Infrastructure/GameLifetimeScope.cs -> class GameLifetimeScope
+Assets/Scripts/Infrastructure/MainMenuLifetimeScope.cs -> class MainMenuLifetimeScope
+Assets/Scripts/Services/PlayerStateService.cs -> class PlayerStateService
+Assets/Scripts/Services/SceneFlowService.cs -> class SceneFlowService
+Assets/Scripts/UI/Game/Enemy/EnemyStatusUIController.cs -> class EnemyStatusUIController
+Assets/Scripts/UI/Game/Scenes/BossUIController.cs -> class BossUIController
+Assets/Scripts/UI/Game/Scenes/GameUIBootstrap.cs -> class GameUIBootstrap
+Assets/Scripts/UI/Game/Scenes/VictoryUIController.cs -> class VictoryUIController
+Assets/Scripts/UI/MainMenu/MainMenuUI.cs -> class MainMenuUI

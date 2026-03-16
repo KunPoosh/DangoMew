@@ -3,12 +3,14 @@ import re
 
 # ===== 配置区 =====
 ROOT_DIR = Path(".") / "Assets"
-OUTPUT_FILE = "AssetsScripts结构.txt"
+OUTPUT_FILE = "Assets结构.txt"
 
 IGNORE_DIRS = {
     ".git",
     ".vs",
     ".idea",
+    ".cursor",
+    ".dotnet-cli",
     "__pycache__",
     "Library",
     "Logs",
@@ -19,8 +21,28 @@ IGNORE_DIRS = {
     "UserSettings",
 }
 
-TARGET_SUFFIXES = {".cs"}
-SHOW_EMPTY_DIRS_IF_NO_CS = False
+# 精确忽略路径（Unity自带资源等）
+IGNORE_PATHS = {
+    "Assets/TextMesh Pro",
+}
+
+# 文件黑名单
+IGNORE_FILE_NAMES = {
+    ".DS_Store",
+    "Thumbs.db",
+    "desktop.ini",
+}
+
+IGNORE_SUFFIXES = {
+    ".meta",
+    ".pyc",
+    ".pyo",
+    ".tmp",
+    ".log",
+}
+
+# 显示空目录
+SHOW_EMPTY_DIRS = True
 
 TYPE_PATTERN = re.compile(
     r'^\s*(?:public|internal|protected|private|abstract|sealed|static|partial\s+)*\s*'
@@ -30,7 +52,25 @@ TYPE_PATTERN = re.compile(
 
 
 def should_ignore(path: Path) -> bool:
-    return any(part in IGNORE_DIRS for part in path.parts)
+    # 忽略指定完整路径
+    path_str = path.as_posix()
+    for ignore in IGNORE_PATHS:
+        if path_str.startswith(ignore):
+            return True
+
+    # 忽略目录
+    if any(part in IGNORE_DIRS for part in path.parts):
+        return True
+
+    # 忽略文件名
+    if path.is_file() and path.name in IGNORE_FILE_NAMES:
+        return True
+
+    # 忽略后缀
+    if path.is_file() and path.suffix.lower() in IGNORE_SUFFIXES:
+        return True
+
+    return False
 
 
 def build_tree(root: Path):
@@ -39,7 +79,10 @@ def build_tree(root: Path):
     if not root.exists():
         raise FileNotFoundError(f"目录不存在: {root.resolve()}")
 
-    entries = sorted(root.iterdir(), key=lambda p: (p.is_file(), p.name.lower()))
+    entries = sorted(
+        root.iterdir(),
+        key=lambda p: (p.is_file(), p.name.lower())
+    )
 
     for entry in entries:
         if should_ignore(entry):
@@ -47,9 +90,12 @@ def build_tree(root: Path):
 
         if entry.is_dir():
             subtree = build_tree(entry)
-            if subtree["dirs"] or subtree["files"] or SHOW_EMPTY_DIRS_IF_NO_CS:
+
+            # 显示空目录
+            if subtree["dirs"] or subtree["files"] or SHOW_EMPTY_DIRS:
                 tree["dirs"][entry.name] = subtree
-        elif entry.is_file() and entry.suffix.lower() in TARGET_SUFFIXES:
+
+        elif entry.is_file():
             tree["files"].append(entry.name)
 
     return tree
@@ -107,10 +153,10 @@ def render_tree_children(node: dict, prefix: str) -> list[str]:
     return lines
 
 
-def count_cs_files(node: dict) -> int:
+def count_all_files(node: dict) -> int:
     count = len(node["files"])
     for subtree in node["dirs"].values():
-        count += count_cs_files(subtree)
+        count += count_all_files(subtree)
     return count
 
 
@@ -143,9 +189,11 @@ def extract_types(cs_file: Path) -> list[str]:
 def main():
     tree = build_tree(ROOT_DIR)
     lines = render_tree(ROOT_DIR.name, tree)
-    total_cs = count_cs_files(tree)
 
+    total_files = count_all_files(tree)
     cs_files = scan_cs_files(ROOT_DIR)
+    total_cs = len(cs_files)
+
     summary_lines = ["", "[Types Summary]"]
 
     for cs_file in cs_files:
@@ -158,6 +206,7 @@ def main():
 
     header = [
         f"# Auto-generated from: {ROOT_DIR.resolve()}",
+        f"# Total files: {total_files}",
         f"# Total .cs files: {total_cs}",
         "",
     ]
@@ -168,7 +217,8 @@ def main():
         f.write(content)
 
     print(f"已生成: {OUTPUT_FILE}")
-    print(f"共发现 .cs 文件: {total_cs}")
+    print(f"共发现文件: {total_files}")
+    print(f"其中 .cs 文件: {total_cs}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,157 @@
+﻿# Scene Structure
+# Scene Path: Assets/Scenes/Game/Game.unity
+# Scene Name: Game
+# Export Time: 2026-03-16 15:37:17
+
+[Root Count] 10
+
+Canvas
+│  ├─ @Transform
+│  ├─ @Canvas renderMode=ScreenSpaceOverlay
+│  ├─ @CanvasScaler
+│  ├─ @GraphicRaycaster
+│  ├─ BossUIRoot
+│  │  ├─ @Transform
+│  │  ├─ @BossUIController
+│  │  ├─ BossHpSlider
+│  │  │  ├─ @Transform
+│  │  │  ├─ @Slider
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @Image
+│  │  │  └─ Fill Area
+│  │  │     ├─ @Transform
+│  │  │     └─ Fill
+│  │  │        ├─ @Transform
+│  │  │        ├─ @CanvasRenderer
+│  │  │        └─ @Image
+│  │  ├─ BossPoiseSlider
+│  │  │  ├─ @Transform
+│  │  │  ├─ @Slider
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @Image
+│  │  │  └─ Fill Area
+│  │  │     ├─ @Transform
+│  │  │     └─ Fill
+│  │  │        ├─ @Transform
+│  │  │        ├─ @CanvasRenderer
+│  │  │        └─ @Image
+│  │  ├─ BossNameText
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @TextMeshProUGUI
+│  │  └─ BossHpText
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     └─ @TextMeshProUGUI
+│  ├─ GameUIBootstrap
+│  │  ├─ @Transform
+│  │  └─ @GameUIBootstrap
+│  └─ VictoryPanel
+│     ├─ @Transform
+│     ├─ @CanvasRenderer
+│     ├─ @Image
+│     ├─ @VictoryUIController
+│     ├─ TitleText
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  └─ @TextMeshProUGUI
+│     ├─ RestartButton
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  ├─ @Image
+│     │  ├─ @Button
+│     │  └─ Text (TMP)
+│     │     ├─ @Transform
+│     │     ├─ @CanvasRenderer
+│     │     └─ @TextMeshProUGUI
+│     └─ BackToMenuButton
+│        ├─ @Transform
+│        ├─ @CanvasRenderer
+│        ├─ @Image
+│        ├─ @Button
+│        └─ Text (TMP)
+│           ├─ @Transform
+│           ├─ @CanvasRenderer
+│           └─ @TextMeshProUGUI
+CinemachineCamera
+│  ├─ @Transform
+│  ├─ @CinemachineCamera
+│  └─ @CinemachineFollow
+DummyEnemy [PrefabInstance -> DummyEnemy] [Path: Assets/Prefabs/Enemy/DummyEnemy.prefab] [Not Expanded]
+EventSystem
+│  ├─ @Transform
+│  ├─ @EventSystem
+│  └─ @InputSystemUIInputModule
+GameLifetimeScope
+│  ├─ @Transform
+│  └─ @GameLifetimeScope
+Global Light 2D
+│  ├─ @Transform
+│  └─ @Light2D
+Level
+│  ├─ @Transform
+│  ├─ Visual
+│  │  └─ @Transform
+│  ├─ Collision
+│  │  ├─ @Transform
+│  │  ├─ Ground
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (1)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (2)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (4)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (3)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (5)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (6)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  ├─ Ground (7)
+│  │  │  ├─ @Transform
+│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │  │  └─ @BoxCollider2D
+│  │  └─ Ground (8)
+│  │     ├─ @Transform
+│  │     ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
+│  │     └─ @BoxCollider2D
+│  ├─ PatrolPoint
+│  │  ├─ @Transform
+│  │  └─ Point1
+│  │     ├─ @Transform
+│  │     ├─ LeftPoint
+│  │     │  └─ @Transform
+│  │     └─ RightPoint
+│  │        └─ @Transform
+│  └─ DoubleJumpPickup
+│     ├─ @Transform
+│     ├─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
+│     ├─ @CircleCollider2D
+│     └─ @DoubleJumpPickup
+Main Camera
+│  ├─ @Transform
+│  ├─ @Camera orthographic=True size=3.4
+│  ├─ @AudioListener
+│  ├─ @UniversalAdditionalCameraData
+│  └─ @CinemachineBrain
+MiniBoss [PrefabInstance -> MiniBoss] [Path: Assets/Prefabs/Boss/MiniBoss.prefab] [Not Expanded]
+Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]

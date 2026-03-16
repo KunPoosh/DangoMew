@@ -1,0 +1,39 @@
+﻿# Scene Structure
+# Scene Path: Assets/Scenes/Menu/MainMenu.unity
+# Scene Name: MainMenu
+# Export Time: 2026-03-16 15:37:17
+
+[Root Count] 6
+
+Canvas
+│  ├─ @Transform
+│  ├─ @Canvas renderMode=ScreenSpaceOverlay
+│  ├─ @CanvasScaler
+│  ├─ @GraphicRaycaster
+│  └─ StartButton
+│     ├─ @Transform
+│     ├─ @CanvasRenderer
+│     ├─ @Image
+│     ├─ @Button
+│     └─ Text (TMP)
+│        ├─ @Transform
+│        ├─ @CanvasRenderer
+│        └─ @TextMeshProUGUI
+EventSystem
+│  ├─ @Transform
+│  ├─ @EventSystem
+│  └─ @InputSystemUIInputModule
+Global Light 2D
+│  ├─ @Transform
+│  └─ @Light2D
+Main Camera
+│  ├─ @Transform
+│  ├─ @Camera orthographic=True size=5
+│  ├─ @AudioListener
+│  └─ @UniversalAdditionalCameraData
+MainMenuLifetimeScope
+│  ├─ @Transform
+│  └─ @MainMenuLifetimeScope
+MainMenuUI
+   ├─ @Transform
+   └─ @MainMenuUI

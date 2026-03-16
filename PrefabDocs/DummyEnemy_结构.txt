@@ -1,0 +1,47 @@
+﻿# Prefab Structure
+# Prefab Name: DummyEnemy
+# Asset Path: Assets/Prefabs/DummyEnemy.prefab
+# Export Time: 2026-03-11 09:25:04
+
+DummyEnemy
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @BoxCollider2D isTrigger=False
+   ├─ @EnemyHealth
+   ├─ @EnemyHitFlash
+   ├─ @EnemyKnockback
+   ├─ @EnemyController
+   ├─ @EnemyStaggerReceiver
+   ├─ VisualRoot
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=方形 (2)_0 sortingLayer=Default order=0
+   ├─ DamageTrigger
+   │  ├─ @Transform
+   │  ├─ @BoxCollider2D isTrigger=True
+   │  └─ @EnemyContactDamage
+   └─ UIRoot
+      ├─ @Transform
+      ├─ @EnemyStatusUIController
+      └─ StatusCanvas
+         ├─ @Transform
+         ├─ @Canvas renderMode=WorldSpace
+         ├─ @CanvasScaler
+         ├─ @GraphicRaycaster
+         └─ BarRoot
+            ├─ @Transform
+            ├─ HpBg
+            │  ├─ @Transform
+            │  ├─ @CanvasRenderer
+            │  ├─ @Image
+            │  └─ HpFill
+            │     ├─ @Transform
+            │     ├─ @CanvasRenderer
+            │     └─ @Image
+            └─ PoiseBg
+               ├─ @Transform
+               ├─ @CanvasRenderer
+               ├─ @Image
+               └─ PoiseFill
+                  ├─ @Transform
+                  ├─ @CanvasRenderer
+                  └─ @Image

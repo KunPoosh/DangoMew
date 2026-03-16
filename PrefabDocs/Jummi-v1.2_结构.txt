@@ -1,0 +1,205 @@
+﻿# Prefab Structure
+# Prefab Name: Jummi-v1.2
+# Asset Path: Assets/Prefabs/Character/Jummi-v1.2.prefab
+# Export Time: 2026-03-16 15:37:38
+
+Jummi-v1.2
+   ├─ @Transform
+   ├─ @IKManager2D
+   ├─ @Animator controller=Jummi
+   ├─ 右猫耳
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右猫耳 sortingLayer=Default order=34
+   │  └─ @SpriteSkin
+   ├─ 头发
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=头发 sortingLayer=Default order=33
+   │  └─ @SpriteSkin
+   ├─ 左猫耳
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左猫耳 sortingLayer=Default order=31
+   │  └─ @SpriteSkin
+   ├─ 眼睛（眯眼）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=眼睛（眯眼） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 眼睛（闭眼）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=眼睛（闭眼） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 眼睛（普通）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=眼睛（普通） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 嘴（正常-微笑）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=嘴（正常-微笑） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 嘴（张嘴）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=嘴（张嘴） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 嘴（尖尖嘴）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=嘴（尖尖嘴） sortingLayer=Default order=32
+   │  └─ @SpriteSkin
+   ├─ 头模
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=头模 sortingLayer=Default order=31
+   │  └─ @SpriteSkin
+   ├─ 右前臂
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右前臂 sortingLayer=Default order=41
+   │  └─ @SpriteSkin
+   ├─ 右手（耶）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右手（耶） sortingLayer=Default order=40
+   │  └─ @SpriteSkin
+   ├─ 右手（握拳）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右手（握拳） sortingLayer=Default order=40
+   │  └─ @SpriteSkin
+   ├─ 右手（张开）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右手（张开） sortingLayer=Default order=40
+   │  └─ @SpriteSkin
+   ├─ 右上臂
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右上臂 sortingLayer=Default order=40
+   │  └─ @SpriteSkin
+   ├─ 上身
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=上身 sortingLayer=Default order=30
+   │  └─ @SpriteSkin
+   ├─ 下身（裙子）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=下身（裙子） sortingLayer=Default order=29
+   │  └─ @SpriteSkin
+   ├─ 左上臂
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左上臂 sortingLayer=Default order=20
+   │  └─ @SpriteSkin
+   ├─ 左前臂
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左前臂 sortingLayer=Default order=19
+   │  └─ @SpriteSkin
+   ├─ 左手（耶）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左手（耶） sortingLayer=Default order=18
+   │  └─ @SpriteSkin
+   ├─ 左手（握拳）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左手（握拳） sortingLayer=Default order=18
+   │  └─ @SpriteSkin
+   ├─ 左手（张开）
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左手（张开） sortingLayer=Default order=18
+   │  └─ @SpriteSkin
+   ├─ 右脚
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右脚 sortingLayer=Default order=20
+   │  └─ @SpriteSkin
+   ├─ 右小腿
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右小腿 sortingLayer=Default order=19
+   │  └─ @SpriteSkin
+   ├─ 右大腿
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=右大腿 sortingLayer=Default order=18
+   │  └─ @SpriteSkin
+   ├─ 左脚
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左脚 sortingLayer=Default order=10
+   │  └─ @SpriteSkin
+   ├─ 左小腿
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左小腿 sortingLayer=Default order=9
+   │  └─ @SpriteSkin
+   ├─ 左大腿
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=左大腿 sortingLayer=Default order=8
+   │  └─ @SpriteSkin
+   ├─ Root
+   │  ├─ @Transform
+   │  └─ hips
+   │     ├─ @Transform
+   │     ├─ chest
+   │     │  ├─ @Transform
+   │     │  ├─ neck
+   │     │  │  ├─ @Transform
+   │     │  │  └─ head
+   │     │  │     ├─ @Transform
+   │     │  │     ├─ ear_R
+   │     │  │     │  ├─ @Transform
+   │     │  │     │  └─ ear_R_1
+   │     │  │     │     └─ @Transform
+   │     │  │     ├─ ear_L
+   │     │  │     │  ├─ @Transform
+   │     │  │     │  └─ ear_L_2
+   │     │  │     │     └─ @Transform
+   │     │  │     └─ hiar_1
+   │     │  │        ├─ @Transform
+   │     │  │        └─ hair_2
+   │     │  │           └─ @Transform
+   │     │  ├─ upperArm_R
+   │     │  │  ├─ @Transform
+   │     │  │  └─ lowerArm_R
+   │     │  │     ├─ @Transform
+   │     │  │     └─ hand_R
+   │     │  │        └─ @Transform
+   │     │  ├─ upperArm_L
+   │     │  │  ├─ @Transform
+   │     │  │  └─ lowerArm_L
+   │     │  │     ├─ @Transform
+   │     │  │     └─ hand_L
+   │     │  │        └─ @Transform
+   │     │  └─ IK
+   │     │     ├─ @Transform
+   │     │     ├─ Arm_R_Solver
+   │     │     │  ├─ @Transform
+   │     │     │  ├─ @LimbSolver2D
+   │     │     │  └─ Arm_R_Solver_Target
+   │     │     │     └─ @Transform
+   │     │     └─ Arm_L_Solver
+   │     │        ├─ @Transform
+   │     │        ├─ @LimbSolver2D
+   │     │        └─ Arm_L_Solver_Target
+   │     │           └─ @Transform
+   │     ├─ upperLeg_R
+   │     │  ├─ @Transform
+   │     │  └─ lowerLeg_R
+   │     │     ├─ @Transform
+   │     │     └─ foot_R
+   │     │        ├─ @Transform
+   │     │        └─ toe_R
+   │     │           └─ @Transform
+   │     ├─ upperLeg_L
+   │     │  ├─ @Transform
+   │     │  └─ lowerLeg_L
+   │     │     ├─ @Transform
+   │     │     └─ foot_L
+   │     │        ├─ @Transform
+   │     │        └─ toe_L
+   │     │           └─ @Transform
+   │     └─ skirt_root
+   │        ├─ @Transform
+   │        ├─ skirt_front
+   │        │  ├─ @Transform
+   │        │  └─ skirt_front_3
+   │        │     └─ @Transform
+   │        └─ skirt_back
+   │           ├─ @Transform
+   │           └─ skirt_back_4
+   │              └─ @Transform
+   └─ IK
+      ├─ @Transform
+      ├─ Leg_R_Solver
+      │  ├─ @Transform
+      │  ├─ @LimbSolver2D
+      │  └─ Leg_R_Target
+      │     └─ @Transform
+      └─ Leg_L_Solver
+         ├─ @Transform
+         ├─ @LimbSolver2D
+         └─ Leg_L_Solver_Target
+            └─ @Transform

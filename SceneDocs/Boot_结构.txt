@@ -1,0 +1,18 @@
+﻿# Scene Structure
+# Scene Path: Assets/Scenes/Boot/Boot.unity
+# Scene Name: Boot
+# Export Time: 2026-03-16 15:37:16
+
+[Root Count] 3
+
+BootLifetimeScope
+│  ├─ @Transform
+│  └─ @BootLifetimeScope
+Global Light 2D
+│  ├─ @Transform
+│  └─ @Light2D
+Main Camera
+   ├─ @Transform
+   ├─ @Camera orthographic=True size=5
+   ├─ @AudioListener
+   └─ @UniversalAdditionalCameraData

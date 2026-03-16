@@ -47,7 +47,12 @@ public class PlayerController : MonoBehaviour
     // 记录“这一轮离地之后，是否已经使用过二段跳”。
     private bool _hasUsedDoubleJump;
 
+    // 起跳后到确认离地之间的保护标志，防止地面检测延迟导致连跳。
+    private bool _isJumping;
+
     public bool IsFacingRight => _isFacingRight;
+
+    public event System.Action OnJumped;
 
     private float _moveSpeedMultiplier = 1f;
 
@@ -156,12 +161,22 @@ public class PlayerController : MonoBehaviour
 
     private void HandleTimers()
     {
-        if (IsGrounded())
+        bool rawGrounded = IsGrounded();
+
+        // 起跳保护：PerformJump 后物理位置可能还没更新，
+        // IsGrounded 仍为 true，需要等确认离地后才解除保护。
+        if (_isJumping)
+        {
+            if (!rawGrounded)
+                _isJumping = false;
+        }
+
+        bool grounded = rawGrounded && !_isJumping;
+
+        if (grounded)
         {
             _coyoteCounter = coyoteTime;
             _jumpCutApplied = false;
-
-            // 一旦落地，本次腾空期间的二段跳使用状态就重置。
             _hasUsedDoubleJump = false;
         }
         else
@@ -217,9 +232,10 @@ public class PlayerController : MonoBehaviour
 
     private void PerformJump()
     {
-        // 直接设置竖直速度，保证每次起跳的力量都稳定。
         _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, jumpForce);
         _jumpCutApplied = false;
+        _isJumping = true;
+        OnJumped?.Invoke();
     }
 
     private void HandleJumpCut()
@@ -297,7 +313,7 @@ public class PlayerController : MonoBehaviour
 
     public bool IsGroundedNow()
     {
-        return IsGrounded();
+        return IsGrounded() && !_isJumping;
     }
 
     public Vector2 GetVelocity()

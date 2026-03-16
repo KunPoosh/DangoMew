@@ -1,0 +1,25 @@
+﻿# Prefab Structure
+# Prefab Name: MiniBoss
+# Asset Path: Assets/Prefabs/MiniBoss.prefab
+# Export Time: 2026-03-11 09:25:10
+
+MiniBoss
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @CircleCollider2D isTrigger=False
+   ├─ @BossController
+   ├─ @BossHealth
+   ├─ @EnemyHitFlash
+   ├─ @BossStaggerReceiver
+   ├─ @BossKnockback
+   ├─ VisualRoot
+   │  ├─ @Transform
+   │  ├─ Sprite
+   │  │  ├─ @Transform
+   │  │  └─ @SpriteRenderer sprite=方形 (2)_0 sortingLayer=Default order=0
+   │  └─ BodyDamageTrigger
+   │     ├─ @Transform
+   │     ├─ @CircleCollider2D isTrigger=True
+   │     └─ @BossContactDamage
+   └─ MeleePoint
+      └─ @Transform
