@@ -34,6 +34,7 @@ public class BootLifetimeScope : LifetimeScope
         // 适合跨场景共享的服务。
         builder.Register<SceneFlowService>(Lifetime.Singleton);
         builder.Register<PlayerStateService>(Lifetime.Singleton);
+        builder.Register<InventoryService>(Lifetime.Singleton);
 
         // 注册启动入口。容器准备好后会自动执行 BootEntryPoint。
         builder.RegisterEntryPoint<BootEntryPoint>();

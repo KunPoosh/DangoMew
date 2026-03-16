@@ -461,9 +461,9 @@ MonoBehaviour:
   attackPoint: {fileID: 7914415371756435823}
   comboSteps:
   - attackSize: {x: 2.21, y: 1.12}
-    attackDamage: 10
-    poiseDamage: 7
-    impact: 20
+    attackPercent: 1
+    poiseDamagePercent: 1
+    impactPercent: 1.5
     forwardOffset: 1.39
     startup: 0.25
     recovery: 0.15
@@ -471,9 +471,9 @@ MonoBehaviour:
     comboWindowOpenTime: 0.1
     comboWindowCloseTime: 0.4
   - attackSize: {x: 2.21, y: 1.75}
-    attackDamage: 8
-    poiseDamage: 7
-    impact: 20
+    attackPercent: 1
+    poiseDamagePercent: 1
+    impactPercent: 1
     forwardOffset: 1.39
     startup: 0.15
     recovery: 0.15
@@ -481,9 +481,9 @@ MonoBehaviour:
     comboWindowOpenTime: 0.05
     comboWindowCloseTime: 0.3
   - attackSize: {x: 2.96, y: 0.63}
-    attackDamage: 15
-    poiseDamage: 15
-    impact: 35
+    attackPercent: 1.5
+    poiseDamagePercent: 1.5
+    impactPercent: 2
     forwardOffset: 1.77
     startup: 0.35
     recovery: 0.15
@@ -492,9 +492,9 @@ MonoBehaviour:
     comboWindowCloseTime: 0.5
   airComboSteps:
   - attackSize: {x: 2.15, y: 2.04}
-    attackDamage: 8
-    poiseDamage: 6
-    impact: 15
+    attackPercent: 1
+    poiseDamagePercent: 1
+    impactPercent: 1
     forwardOffset: 1.38
     heightOffset: 0
     startup: 0.2
@@ -502,9 +502,9 @@ MonoBehaviour:
     comboWindowOpenTime: 0.1
     comboWindowCloseTime: 0.4
   - attackSize: {x: 2.34, y: 2.43}
-    attackDamage: 10
-    poiseDamage: 8
-    impact: 20
+    attackPercent: 1
+    poiseDamagePercent: 1
+    impactPercent: 1
     forwardOffset: 1.45
     heightOffset: 0
     startup: 0.15

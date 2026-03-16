@@ -4,11 +4,11 @@ using UnityEngine;
 [Serializable]
 public class AttackStepData
 {
-    [Header("Hit")]
+    [Header("Hit (% of base stats)")]
     public Vector2 attackSize = new(2.5f, 1.5f);
-    public int attackDamage = 1;
-    public float poiseDamage = 1f;
-    public float impact = 1f;
+    public float attackPercent = 1.0f;
+    public float poiseDamagePercent = 1.0f;
+    public float impactPercent = 1.0f;
     public float forwardOffset = 1.6f;
 
     [Header("Timing")]

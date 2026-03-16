@@ -1,10 +1,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using VContainer;
 
 /// <summary>
 /// 玩家攻击控制器。
 /// 负责监听攻击输入、处理地面/空中攻击缓冲、连段推进和命中判定。
+/// 伤害计算：PlayerStateService 基础属性 × 招式百分比。
 /// </summary>
 public class PlayerAttack : MonoBehaviour
 {
@@ -38,6 +40,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Color debugHitColor = new(0.3f, 1f, 0.4f, 0.45f);
     [SerializeField] private Color debugMissColor = new(1f, 0.9f, 0.2f, 0.35f);
 
+    private PlayerStateService _playerState;
     private PlayerInputActions _inputActions;
     private bool _isAttacking;
     private bool _queueNextAttack;
@@ -50,6 +53,12 @@ public class PlayerAttack : MonoBehaviour
     private AttackMode _currentAttackMode = AttackMode.Ground;
     private Vector2 _cachedAirAttackVelocity;
     private float _cachedAirAttackGravityScale;
+
+    [Inject]
+    public void Construct(PlayerStateService playerState)
+    {
+        _playerState = playerState;
+    }
 
     private void Awake()
     {
@@ -329,6 +338,10 @@ public class PlayerAttack : MonoBehaviour
             ? Vector2.right
             : Vector2.left;
 
+        int finalDamage = ComputeDamage(step.attackPercent);
+        float finalPoise = ComputePoiseDamage(step.poiseDamagePercent);
+        float finalImpact = ComputeImpact(step.impactPercent);
+
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, step.attackSize, 0f, enemyLayer);
         bool hasHitTarget = hits.Length > 0;
 
@@ -339,7 +352,7 @@ public class PlayerAttack : MonoBehaviour
             IDamageable damageable = hit.GetComponent<IDamageable>();
             if (damageable != null)
             {
-                damageable.TakeDamage(step.attackDamage, step.poiseDamage, step.impact, hitDirection);
+                damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
             }
         }
     }
@@ -354,6 +367,10 @@ public class PlayerAttack : MonoBehaviour
             ? Vector2.right
             : Vector2.left;
 
+        int finalDamage = ComputeDamage(step.attackPercent);
+        float finalPoise = ComputePoiseDamage(step.poiseDamagePercent);
+        float finalImpact = ComputeImpact(step.impactPercent);
+
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, step.attackSize, 0f, enemyLayer);
         bool hasHitTarget = hits.Length > 0;
 
@@ -364,9 +381,27 @@ public class PlayerAttack : MonoBehaviour
             IDamageable damageable = hit.GetComponent<IDamageable>();
             if (damageable != null)
             {
-                damageable.TakeDamage(step.attackDamage, step.poiseDamage, step.impact, hitDirection);
+                damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
             }
         }
+    }
+
+    private int ComputeDamage(float percent)
+    {
+        float baseVal = _playerState != null ? _playerState.GetEffectiveStat(StatType.Attack) : 0f;
+        return Mathf.Max(1, Mathf.RoundToInt(baseVal * percent));
+    }
+
+    private float ComputePoiseDamage(float percent)
+    {
+        float baseVal = _playerState != null ? _playerState.GetEffectiveStat(StatType.PoiseDamage) : 0f;
+        return baseVal * percent;
+    }
+
+    private float ComputeImpact(float percent)
+    {
+        float baseVal = _playerState != null ? _playerState.GetEffectiveStat(StatType.Impact) : 0f;
+        return baseVal * percent;
     }
 
     private void ShowAttackDebug(Vector2 attackSize, Vector2 center, bool hasHitTarget)

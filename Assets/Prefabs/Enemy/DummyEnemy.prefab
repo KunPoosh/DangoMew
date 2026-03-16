@@ -554,7 +554,7 @@ MonoBehaviour:
   toughnessRecoverRate: 20
   hitFlash: {fileID: 2148231623280580696}
   staggerReceiver: {fileID: 7497630900033692454}
-  enemyController: {fileID: 0}
+  enemyController: {fileID: -556613257983003420}
 --- !u!114 &2148231623280580696
 MonoBehaviour:
   m_ObjectHideFlags: 0
