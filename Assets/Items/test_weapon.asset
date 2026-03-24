@@ -17,12 +17,10 @@ MonoBehaviour:
   description: TestWeapon
   icon: {fileID: -8601507108710863794, guid: 353dd7f27a8ffca4496875b1e663be06, type: 3}
   itemType: 2
+  rarity: 1
   stackable: 0
   maxStack: 1
+  worldDropScale: 0.1
   statBonuses:
-  - stat: 0
-    value: 40
-  - stat: 1
-    value: 40
   - stat: 2
-    value: 40
+    value: 20

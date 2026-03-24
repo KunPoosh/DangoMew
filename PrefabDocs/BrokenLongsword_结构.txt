@@ -1,0 +1,8 @@
+﻿# Prefab Structure
+# Prefab Name: BrokenLongsword
+# Asset Path: Assets/Prefabs/Weapon/BrokenLongsword.prefab
+# Export Time: 2026-03-20 22:14:11
+
+BrokenLongsword
+   ├─ @Transform
+   └─ @SpriteRenderer sprite=破损的长剑_0 sortingLayer=Default order=0

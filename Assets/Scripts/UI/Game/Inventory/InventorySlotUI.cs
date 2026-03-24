@@ -21,6 +21,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
     public ItemDefinition CurrentItem => _currentItem;
 
     public event Action<InventorySlotUI> OnSlotClicked;
+    public event Action<InventorySlotUI> OnSlotRightClicked;
     public event Action<InventorySlotUI> OnSlotHoverEnter;
     public event Action<InventorySlotUI> OnSlotHoverExit;
 
@@ -63,7 +64,10 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        OnSlotClicked?.Invoke(this);
+        if (eventData.button == PointerEventData.InputButton.Right)
+            OnSlotRightClicked?.Invoke(this);
+        else
+            OnSlotClicked?.Invoke(this);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

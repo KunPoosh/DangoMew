@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: Jummi-v1.2
 # Asset Path: Assets/Prefabs/Character/Jummi-v1.2.prefab
-# Export Time: 2026-03-16 15:37:38
+# Export Time: 2026-03-20 22:14:11
 
 Jummi-v1.2
    ├─ @Transform

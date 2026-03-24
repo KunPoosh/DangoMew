@@ -17,8 +17,10 @@ MonoBehaviour:
   description: buff_attack_potion_test
   icon: {fileID: 246497691230560769, guid: 42b95022c917f324fa7007478f5447ef, type: 3}
   itemType: 1
+  rarity: 0
   stackable: 1
   maxStack: 999
+  worldDropScale: 0.1
   effectType: 1
   instantValue: 0
   buffStat: 0

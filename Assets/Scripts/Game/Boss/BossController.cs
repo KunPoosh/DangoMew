@@ -63,6 +63,11 @@ public class BossController : MonoBehaviour
     [SerializeField] private float heavyStaggerDuration = 0.3f;
     [SerializeField] private float poiseBreakDuration = 0.6f;
 
+    [Header("Hit Stop")]
+    [SerializeField] private float staggerHitStopDuration = 0.06f;
+    [SerializeField] private float heavyStaggerHitStopDuration = 0.09f;
+    [SerializeField] private float poiseBreakHitStopDuration = 0.14f;
+
     [SerializeField] private float meleeForwardOffset = 1.6f;
     [SerializeField] private float meleeHeightOffset = 0.5f;
 
@@ -447,6 +452,7 @@ public class BossController : MonoBehaviour
         _state = BossState.Stagger;
         _reactionTimer = Mathf.Max(_reactionTimer, staggerDuration);
         bossKnockback?.PlayKnockback(hitDirection);
+        HitStopManager.Instance?.Play(staggerHitStopDuration);
     }
 
     public void OnHeavyStagger(Vector2 hitDirection)
@@ -459,6 +465,7 @@ public class BossController : MonoBehaviour
         _state = BossState.HeavyStagger;
         _reactionTimer = heavyStaggerDuration;
         bossKnockback?.PlayHeavyKnockback(hitDirection);
+        HitStopManager.Instance?.Play(heavyStaggerHitStopDuration);
     }
 
     public void OnPoiseBreak(Vector2 hitDirection)
@@ -468,6 +475,7 @@ public class BossController : MonoBehaviour
         _state = BossState.PoiseBreak;
         _reactionTimer = poiseBreakDuration;
         bossKnockback?.PlayPoiseBreakKnockback(hitDirection);
+        HitStopManager.Instance?.Play(poiseBreakHitStopDuration);
     }
 
     public bool IsInPoiseBreak()

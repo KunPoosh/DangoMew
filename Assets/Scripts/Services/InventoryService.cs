@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 /// <summary>
 /// 背包与装备管理服务。
@@ -28,6 +29,7 @@ public class InventoryService
 
     public event Action OnInventoryChanged;
     public event Action OnEquipmentChanged;
+    public event Action<ItemDefinition, int> OnItemDropped;
 
     public InventoryService(PlayerStateService playerState)
     {
@@ -381,6 +383,155 @@ public class InventoryService
         _quickSlot.Clear();
         OnEquipmentChanged?.Invoke();
         return true;
+    }
+
+    // ── Held-item support: atomic Take / Put ──
+
+    public (ItemDefinition item, int count) TakeFromSlot(int index)
+    {
+        if (index < 0 || index >= InventorySize) return (null, 0);
+        var slot = _slots[index];
+        if (slot.IsEmpty) return (null, 0);
+
+        var result = (slot.Item, slot.Count);
+        slot.Clear();
+        OnInventoryChanged?.Invoke();
+        return result;
+    }
+
+    public (ItemDefinition remaining, int remainingCount) PutInSlot(int index, ItemDefinition item, int count)
+    {
+        if (index < 0 || index >= InventorySize) return (item, count);
+        if (item == null || count <= 0) return (null, 0);
+
+        var slot = _slots[index];
+
+        if (!slot.IsEmpty && slot.Item == item && item.stackable)
+        {
+            int canAdd = item.maxStack - slot.Count;
+            int toAdd = Math.Min(canAdd, count);
+            slot.Count += toAdd;
+            count -= toAdd;
+            OnInventoryChanged?.Invoke();
+            return count > 0 ? (item, count) : (null, 0);
+        }
+
+        if (slot.IsEmpty)
+        {
+            slot.Item = item;
+            slot.Count = count;
+            OnInventoryChanged?.Invoke();
+            return (null, 0);
+        }
+
+        var prevItem = slot.Item;
+        var prevCount = slot.Count;
+        slot.Item = item;
+        slot.Count = count;
+        OnInventoryChanged?.Invoke();
+        return (prevItem, prevCount);
+    }
+
+    public ItemDefinition TakeFromWeaponSlot(int index)
+    {
+        return TakeFromEquipArray(_weaponSlots, index);
+    }
+
+    public ItemDefinition TakeFromArmorSlot(int index)
+    {
+        return TakeFromEquipArray(_armorSlots, index);
+    }
+
+    public ItemDefinition TakeFromAccessorySlot(int index)
+    {
+        if (!IsAccessorySlotUnlocked(index)) return null;
+        return TakeFromEquipArray(_accessorySlots, index);
+    }
+
+    public (bool accepted, ItemDefinition displaced) PutInWeaponSlot(int index, ItemDefinition item)
+    {
+        if (item is not WeaponDefinition) return (false, null);
+        if (index < 0 || index >= WeaponSlotCount) return (false, null);
+        return PutInEquipArray(_weaponSlots, index, item);
+    }
+
+    public (bool accepted, ItemDefinition displaced) PutInArmorSlot(int index, ItemDefinition item)
+    {
+        if (item is not ArmorDefinition armor) return (false, null);
+        if ((int)armor.slotType != index) return (false, null);
+        if (index < 0 || index >= ArmorSlotCount) return (false, null);
+        return PutInEquipArray(_armorSlots, index, item);
+    }
+
+    public (bool accepted, ItemDefinition displaced) PutInAccessorySlot(int index, ItemDefinition item)
+    {
+        if (item is not AccessoryDefinition) return (false, null);
+        if (!IsAccessorySlotUnlocked(index)) return (false, null);
+        return PutInEquipArray(_accessorySlots, index, item);
+    }
+
+    private ItemDefinition TakeFromEquipArray(ItemDefinition[] slots, int index)
+    {
+        if (index < 0 || index >= slots.Length) return null;
+        if (slots[index] == null) return null;
+
+        var item = slots[index];
+        slots[index] = null;
+        RecalculateEquipment();
+        OnEquipmentChanged?.Invoke();
+        return item;
+    }
+
+    private (bool accepted, ItemDefinition displaced) PutInEquipArray(
+        ItemDefinition[] slots, int index, ItemDefinition item)
+    {
+        if (index < 0 || index >= slots.Length) return (false, null);
+
+        var displaced = slots[index];
+        slots[index] = item;
+        RecalculateEquipment();
+        OnEquipmentChanged?.Invoke();
+        return (true, displaced);
+    }
+
+    public (ItemDefinition item, int count) TakeFromQuickSlot()
+    {
+        if (_quickSlot.IsEmpty) return (null, 0);
+        var result = (_quickSlot.Item, _quickSlot.Count);
+        _quickSlot.Clear();
+        OnEquipmentChanged?.Invoke();
+        return result;
+    }
+
+    public (bool accepted, ItemDefinition remaining, int remainingCount) PutInQuickSlot(
+        ItemDefinition item, int count)
+    {
+        if (item is not ConsumableDefinition) return (false, null, 0);
+
+        if (!_quickSlot.IsEmpty && _quickSlot.Item == item)
+        {
+            int canAdd = item.maxStack - _quickSlot.Count;
+            int toAdd = Math.Min(canAdd, count);
+            _quickSlot.Count += toAdd;
+            count -= toAdd;
+            OnEquipmentChanged?.Invoke();
+            return count > 0 ? (true, item, count) : (true, null, 0);
+        }
+
+        var displaced = _quickSlot.IsEmpty ? null : _quickSlot.Item;
+        var displacedCount = _quickSlot.Count;
+        _quickSlot.Item = item;
+        _quickSlot.Count = count;
+        OnEquipmentChanged?.Invoke();
+
+        if (displaced != null)
+            return (true, displaced, displacedCount);
+        return (true, null, 0);
+    }
+
+    public void DropItem(ItemDefinition item, int count)
+    {
+        OnItemDropped?.Invoke(item, count);
     }
 
     // ── Accessory unlock ──

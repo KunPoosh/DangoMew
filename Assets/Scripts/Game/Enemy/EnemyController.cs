@@ -36,6 +36,11 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float heavyStaggerDuration = 0.35f;
     [SerializeField] private float poiseBreakDuration = 0.55f;
 
+    [Header("Hit Stop")]
+    [SerializeField] private float staggerHitStopDuration = 0.06f;
+    [SerializeField] private float heavyStaggerHitStopDuration = 0.09f;
+    [SerializeField] private float poiseBreakHitStopDuration = 0.14f;
+
     private bool _movingToRight = true;
     private float _reactionTimer;
     private ReactionState _reactionState = ReactionState.Normal;
@@ -192,6 +197,7 @@ public class EnemyController : MonoBehaviour
         _reactionState = ReactionState.Stagger;
         _reactionTimer = Mathf.Max(_reactionTimer, staggerDuration);
         enemyKnockback?.PlayKnockback(hitDirection);
+        HitStopManager.Instance?.Play(staggerHitStopDuration);
     }
 
     public void OnHeavyStagger(Vector2 hitDirection)
@@ -202,6 +208,7 @@ public class EnemyController : MonoBehaviour
         _reactionState = ReactionState.HeavyStagger;
         _reactionTimer = heavyStaggerDuration;
         enemyKnockback?.PlayHeavyKnockback(hitDirection);
+        HitStopManager.Instance?.Play(heavyStaggerHitStopDuration);
     }
 
     public void OnPoiseBreak(Vector2 hitDirection)
@@ -209,6 +216,7 @@ public class EnemyController : MonoBehaviour
         _reactionState = ReactionState.PoiseBreak;
         _reactionTimer = poiseBreakDuration;
         enemyKnockback?.PlayPoiseBreakKnockback(hitDirection);
+        HitStopManager.Instance?.Play(poiseBreakHitStopDuration);
     }
 
     public bool ConsumePoiseBreakEnded()

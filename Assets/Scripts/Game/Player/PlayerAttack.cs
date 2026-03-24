@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +40,14 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private int gizmoPreviewStepIndex;
     [SerializeField] private Color debugHitColor = new(0.3f, 1f, 0.4f, 0.45f);
     [SerializeField] private Color debugMissColor = new(1f, 0.9f, 0.2f, 0.35f);
+
+    public event Action OnAttackStarted;
+    public event Action OnAttackEnded;
+
+    public bool IsAttacking => _isAttacking;
+    public int CurrentAttackModeInt => (int)_currentAttackMode;
+    public int CurrentGroundComboIndex => _currentComboIndex;
+    public int CurrentAirComboIndex => _currentAirComboIndex;
 
     private PlayerStateService _playerState;
     private PlayerInputActions _inputActions;
@@ -162,6 +171,7 @@ public class PlayerAttack : MonoBehaviour
         _isAttacking = true;
         _currentAttackMode = AttackMode.Ground;
         _queueNextAttack = false;
+        OnAttackStarted?.Invoke();
 
         if (playerController != null)
         {
@@ -176,9 +186,16 @@ public class PlayerAttack : MonoBehaviour
         float windowOpenTime = Mathf.Clamp(step.comboWindowOpenTime, 0f, totalDuration);
         float windowCloseTime = Mathf.Clamp(step.comboWindowCloseTime, windowOpenTime, totalDuration);
         bool hitTriggered = false;
+        bool lungeTriggered = false;
 
         while (elapsed < totalDuration)
         {
+            if (!lungeTriggered && step.lungeSpeed > 0f && elapsed >= step.lungeTime)
+            {
+                ApplyGroundLunge(step.lungeSpeed);
+                lungeTriggered = true;
+            }
+
             if (!hitTriggered && elapsed >= hitTime)
             {
                 DoGroundAttackHit(step);
@@ -215,6 +232,7 @@ public class PlayerAttack : MonoBehaviour
             yield break;
         }
 
+        OnAttackEnded?.Invoke();
         ResetGroundComboState();
     }
 
@@ -239,6 +257,7 @@ public class PlayerAttack : MonoBehaviour
         _isAttacking = true;
         _currentAttackMode = AttackMode.Air;
         _queueNextAttack = false;
+        OnAttackStarted?.Invoke();
 
         if (playerController != null)
         {
@@ -255,16 +274,23 @@ public class PlayerAttack : MonoBehaviour
         float windowOpenTime = Mathf.Clamp(step.comboWindowOpenTime, 0f, totalDuration);
         float windowCloseTime = Mathf.Clamp(step.comboWindowCloseTime, windowOpenTime, totalDuration);
         bool hitTriggered = false;
+        bool lungeTriggered = false;
 
         while (elapsed < totalDuration)
         {
+            if (!lungeTriggered && step.lungeSpeed > 0f && elapsed >= step.lungeTime)
+            {
+                ApplyAirLunge(step.lungeSpeed);
+                lungeTriggered = true;
+            }
+
             if (!hitTriggered && elapsed >= hitTime)
             {
                 DoAirAttackHit(step);
                 hitTriggered = true;
             }
 
-            if (playerController != null)
+            if (playerController != null && !lungeTriggered)
             {
                 ApplyAirAttackLockedVelocity();
             }
@@ -298,6 +324,7 @@ public class PlayerAttack : MonoBehaviour
             yield break;
         }
 
+        OnAttackEnded?.Invoke();
         EndAirAttackSequence();
     }
 
@@ -326,6 +353,24 @@ public class PlayerAttack : MonoBehaviour
         _currentAirComboIndex = 0;
         _currentAttackMode = AttackMode.Ground;
         _cachedAirAttackGravityScale = 0f;
+    }
+
+    private void ApplyGroundLunge(float speed)
+    {
+        if (playerController == null) return;
+
+        float dir = GetFacingDirection();
+        Vector2 vel = playerController.GetVelocity();
+        playerController.SetVelocity(new Vector2(speed * dir, vel.y));
+    }
+
+    private void ApplyAirLunge(float speed)
+    {
+        if (playerController == null) return;
+
+        float dir = GetFacingDirection();
+        Vector2 vel = playerController.GetVelocity();
+        playerController.SetVelocity(new Vector2(speed * dir, vel.y));
     }
 
     private void DoGroundAttackHit(AttackStepData step)

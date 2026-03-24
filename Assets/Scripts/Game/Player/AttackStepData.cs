@@ -16,6 +16,10 @@ public class AttackStepData
     public float recovery = 0.14f;
     public float moveMultiplier = 0.35f;
 
+    [Header("Lunge")]
+    public float lungeTime = 0f;
+    public float lungeSpeed = 0f;
+
     [Header("Combo Window")]
     public float comboWindowOpenTime = 0.08f;
     public float comboWindowCloseTime = 0.18f;

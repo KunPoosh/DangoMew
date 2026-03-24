@@ -38,6 +38,32 @@ public static class ExportPrefabHierarchy
         return Selection.activeObject != null;
     }
 
+    [MenuItem("Tools/Doc/批量导出 Assets/Prefabs 下全部 Prefab 结构")]
+    public static void ExportAllPrefabs()
+    {
+        const string searchDir = "Assets/Prefabs";
+
+        var guids = AssetDatabase.FindAssets("t:Prefab", new[] { searchDir });
+        if (guids == null || guids.Length == 0)
+        {
+            Debug.LogWarning($"{searchDir} 下未找到 Prefab。");
+            return;
+        }
+
+        int count = 0;
+        foreach (var guid in guids)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (!string.IsNullOrEmpty(path) && path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+            {
+                ExportPrefabAtPath(path, preserveSubDir: true, rootAssetDir: searchDir);
+                count++;
+            }
+        }
+
+        Debug.Log($"全部 Prefab 结构导出完成，共 {count} 个。");
+    }
+
     private static string TryGetPrefabAssetPath(UnityEngine.Object selected)
     {
         // 1) Project 面板里直接选中 prefab 资产
@@ -56,14 +82,29 @@ public static class ExportPrefabHierarchy
         return null;
     }
 
-    private static void ExportPrefabAtPath(string assetPath)
+    private static void ExportPrefabAtPath(string assetPath, bool preserveSubDir = false, string rootAssetDir = null)
     {
         GameObject root = null;
+        bool usedLoadContents = false;
 
         try
         {
             root = PrefabUtility.LoadPrefabContents(assetPath);
+            usedLoadContents = true;
+        }
+        catch (ArgumentException)
+        {
+            root = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+        }
 
+        if (root == null)
+        {
+            Debug.LogWarning($"无法加载 Prefab: {assetPath}");
+            return;
+        }
+
+        try
+        {
             var sb = new StringBuilder();
             sb.AppendLine("# Prefab Structure");
             sb.AppendLine($"# Prefab Name: {root.name}");
@@ -73,10 +114,25 @@ public static class ExportPrefabHierarchy
 
             AppendGameObject(root.transform, sb, "", true, isRoot: true);
 
-            Directory.CreateDirectory(OutputDir);
+            string subDir = "";
+            if (preserveSubDir && !string.IsNullOrEmpty(rootAssetDir))
+            {
+                string assetDir = Path.GetDirectoryName(assetPath);
+                if (assetDir != null && assetDir.StartsWith(rootAssetDir))
+                {
+                    subDir = assetDir.Length > rootAssetDir.Length
+                        ? assetDir.Substring(rootAssetDir.Length + 1)
+                        : "";
+                }
+            }
+
+            string outputDir = string.IsNullOrEmpty(subDir)
+                ? OutputDir
+                : Path.Combine(OutputDir, subDir);
+            Directory.CreateDirectory(outputDir);
 
             string prefabName = Path.GetFileNameWithoutExtension(assetPath);
-            string outputPath = Path.Combine(OutputDir, $"{prefabName}_结构.txt");
+            string outputPath = Path.Combine(outputDir, $"{prefabName}_结构.txt");
 
             File.WriteAllText(outputPath, sb.ToString(), Encoding.UTF8);
             AssetDatabase.Refresh();
@@ -85,10 +141,8 @@ public static class ExportPrefabHierarchy
         }
         finally
         {
-            if (root != null)
-            {
+            if (usedLoadContents && root != null)
                 PrefabUtility.UnloadPrefabContents(root);
-            }
         }
     }
 

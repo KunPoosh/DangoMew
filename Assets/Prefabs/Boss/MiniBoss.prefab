@@ -232,9 +232,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c2edab1900f1d944a63d7c744600d9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 1
-  impact: 1.5
-  attackCooldown: 0.5
+  damage: 10
+  impact: 20
+  attackCooldown: 1
 --- !u!1 &9122258378986363825
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,6 +379,9 @@ MonoBehaviour:
   staggerDuration: 0.6
   heavyStaggerDuration: 1
   poiseBreakDuration: 3
+  staggerHitStopDuration: 0.08
+  heavyStaggerHitStopDuration: 0.12
+  poiseBreakHitStopDuration: 0.2
   meleeForwardOffset: 2.56
   meleeHeightOffset: -0.22
 --- !u!114 &1574039038798354579
@@ -397,6 +400,7 @@ MonoBehaviour:
   baseToughness: 30
   maxPoise: 100
   toughnessRecoverRate: 20
+  hitStopDuration: 0.05
   hitFlash: {fileID: 354400787960606188}
   staggerReceiver: {fileID: 6399419800261538018}
   bossController: {fileID: 6818107960181684464}

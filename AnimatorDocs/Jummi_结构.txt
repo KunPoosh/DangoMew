@@ -1,0 +1,186 @@
+﻿# AnimatorController Structure
+# Name: Jummi
+# Asset Path: Assets/Art/Animation/Jummi/Jummi.controller
+# Export Time: 2026-03-24 15:23:58
+
+## Parameters
+  speed            Float    default=0
+  velocityY        Float    default=0
+  isGrounded       Bool     default=True
+  jumpTrigger      Trigger
+  attackTrigger    Trigger
+  isAttacking      Bool     default=False
+  attackMode       Int      default=0
+  groundComboStep  Int      default=0
+  airComboStep     Int      default=0
+
+## Layer 0: Base Layer (weight=0, blending=Override)
+
+### States
+  [Default] → idle_base
+  idle_base                motion=idle_base
+  run                      motion=run-base
+  jump_start               motion=jump_start
+  land                     motion=land
+  jump                     motion=jump
+  fall                     motion=fall
+  GroundAttack_0           motion=GroundAttack_0
+  GroundAttack_1           motion=(none)
+  GroundAttack_2           motion=(none)
+  AirAttack_0              motion=(none)
+  AirAttack_1              motion=(none)
+
+### Transitions
+  idle_base → run
+    Condition: speed > 0.01
+    HasExitTime=False  ExitTime=0.9479094  Duration=0.1041813  Offset=0.008615502
+
+  idle_base → fall
+    Condition: isGrounded = false
+    Condition: velocityY < 0.01
+    HasExitTime=False  ExitTime=0.875  Duration=0.25  Offset=0
+
+  idle_base → jump
+    Condition: jumpTrigger = true
+    HasExitTime=False  ExitTime=0.9670553  Duration=0.06588948  Offset=0
+
+  run → idle_base
+    Condition: speed < 0.01
+    HasExitTime=False  ExitTime=0.8528339  Duration=0.1420245  Offset=0.001285419
+
+  run → fall
+    Condition: isGrounded = false
+    Condition: velocityY < 0.01
+    HasExitTime=False  ExitTime=0.5  Duration=0.25  Offset=0
+
+  run → jump
+    Condition: jumpTrigger = true
+    HasExitTime=False  ExitTime=0.8999668  Duration=0.06668878  Offset=0
+
+  jump_start → jump
+    Conditions: (none)
+    HasExitTime=True  ExitTime=0.8005358  Duration=0.03239547  Offset=0
+
+  land → idle_base
+    Condition: speed < 0.01
+    HasExitTime=False  ExitTime=0.5752014  Duration=0.1373366  Offset=0.001280561
+
+  land → run
+    Condition: speed > 0.01
+    HasExitTime=False  ExitTime=0.6255812  Duration=0.1213626  Offset=0
+
+  land → jump
+    Condition: jumpTrigger = true
+    HasExitTime=False  ExitTime=1  Duration=0  Offset=0
+
+  jump → fall
+    Condition: velocityY < 0.01
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  jump → jump_start
+    Condition: jumpTrigger = true
+    HasExitTime=False  ExitTime=0.9671544  Duration=0.03201926  Offset=0
+
+  jump → land
+    Condition: isGrounded = true
+    HasExitTime=False  ExitTime=0.8462793  Duration=0.1488162  Offset=0.0201511
+
+  fall → land
+    Condition: isGrounded = true
+    HasExitTime=False  ExitTime=0.9352262  Duration=0.0635916  Offset=0
+
+  fall → jump
+    Condition: jumpTrigger = true
+    HasExitTime=False  ExitTime=0.932244  Duration=0.067756  Offset=0
+
+  GroundAttack_0 → idle_base
+    Condition: isAttacking = false
+    HasExitTime=False  ExitTime=0.5922809  Duration=0.1602304  Offset=0
+
+  GroundAttack_1 → idle_base
+    Condition: isAttacking = false
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  GroundAttack_2 → idle_base
+    Condition: isAttacking = false
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  AirAttack_0 → idle_base
+    Condition: isAttacking = false
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  AirAttack_1 → idle_base
+    Condition: isAttacking = false
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+### Any State Transitions
+  [Any] → GroundAttack_0
+    Condition: attackTrigger = true
+    Condition: attackMode == 0
+    Condition: groundComboStep == 0
+    HasExitTime=False  ExitTime=0.9526945  Duration=0.09391952  Offset=0
+
+  [Any] → GroundAttack_1
+    Condition: attackTrigger = true
+    Condition: attackMode == 0
+    Condition: groundComboStep == 1
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  [Any] → GroundAttack_2
+    Condition: attackTrigger = true
+    Condition: attackMode == 0
+    Condition: groundComboStep == 2
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  [Any] → AirAttack_0
+    Condition: attackTrigger = true
+    Condition: attackMode == 1
+    Condition: airComboStep == 0
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+  [Any] → AirAttack_1
+    Condition: attackTrigger = true
+    Condition: attackMode == 1
+    Condition: airComboStep == 1
+    HasExitTime=False  ExitTime=0.75  Duration=0.25  Offset=0
+
+
+## Layer 1: Ears (weight=1, blending=Override)
+
+### States
+  [Default] → idle_ears
+  idle_ears                motion=idle_ears
+  New State                motion=(none)
+
+
+## Layer 2: hair (weight=1, blending=Override)
+
+### States
+  [Default] → idle_hair
+  idle_hair                motion=idle_hair
+
+
+## Layer 3: skirt (weight=1, blending=Override)
+
+### States
+  [Default] → idle_skirt
+  idle_skirt               motion=idle_skirt
+  Empty                    motion=(none)
+
+### Transitions
+  idle_skirt → Empty
+    Condition: speed > 0.01
+    HasExitTime=False  ExitTime=0.8333333  Duration=0.25  Offset=0
+
+  idle_skirt → Empty
+    Condition: isGrounded = false
+    Condition: velocityY > 0.01
+    HasExitTime=False  ExitTime=0.8333333  Duration=0.25  Offset=0
+
+  Empty → idle_skirt
+    Condition: speed < 0.01
+    Condition: velocityY < 0.01
+    Condition: isGrounded = true
+    HasExitTime=True  ExitTime=0.75  Duration=0.25  Offset=0
+
+

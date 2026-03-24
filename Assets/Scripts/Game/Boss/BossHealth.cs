@@ -15,6 +15,9 @@ public class BossHealth : MonoBehaviour, IDamageable
     [SerializeField] private float maxPoise = 100f;
     [SerializeField] private float toughnessRecoverRate = 15f;
 
+    [Header("Hit Stop")]
+    [SerializeField] private float hitStopDuration = 0.03f;
+
     [Header("Refs")]
     [SerializeField] private EnemyHitFlash hitFlash;
     [SerializeField] private BossStaggerReceiver staggerReceiver;
@@ -91,6 +94,8 @@ public class BossHealth : MonoBehaviour, IDamageable
         {
             hitFlash.PlayFlash();
         }
+
+        HitStopManager.Instance?.Play(hitStopDuration);
 
         OnHpChanged?.Invoke(_currentHp, maxHp);
 

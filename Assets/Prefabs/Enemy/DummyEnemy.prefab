@@ -552,6 +552,7 @@ MonoBehaviour:
   baseToughness: 25
   maxPoise: 30
   toughnessRecoverRate: 20
+  hitStopDuration: 0.05
   hitFlash: {fileID: 2148231623280580696}
   staggerReceiver: {fileID: 7497630900033692454}
   enemyController: {fileID: -556613257983003420}
@@ -618,6 +619,9 @@ MonoBehaviour:
   staggerDuration: 0.8
   heavyStaggerDuration: 1
   poiseBreakDuration: 3
+  staggerHitStopDuration: 0.08
+  heavyStaggerHitStopDuration: 0.12
+  poiseBreakHitStopDuration: 0.2
 --- !u!114 &7497630900033692454
 MonoBehaviour:
   m_ObjectHideFlags: 0

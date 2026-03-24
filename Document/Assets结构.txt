@@ -1,6 +1,6 @@
 # Auto-generated from: H:\program files\Unity\Project\DangoMew\Assets
-# Total files: 74
-# Total .cs files: 33
+# Total files: 87
+# Total .cs files: 44
 
 Assets
 ├─ 2D
@@ -50,6 +50,9 @@ Assets
 ├─ Input
 │  ├─ PlayerInputActions.cs
 │  └─ PlayerInputActions.inputactions
+├─ Items
+│  ├─ buff_attack_potion.asset
+│  └─ test_weapon.asset
 ├─ Prefabs
 │  ├─ Boss
 │  │  └─ MiniBoss.prefab
@@ -75,6 +78,14 @@ Assets
 ├─ Scripts
 │  ├─ Core
 │  │  └─ IDamageable.cs
+│  ├─ Data
+│  │  ├─ Items
+│  │  │  ├─ AccessoryDefinition.cs
+│  │  │  ├─ ArmorDefinition.cs
+│  │  │  ├─ ConsumableDefinition.cs
+│  │  │  ├─ ItemDefinition.cs
+│  │  │  └─ WeaponDefinition.cs
+│  │  └─ StatModifier.cs
 │  ├─ Game
 │  │  ├─ Boss
 │  │  │  ├─ BossContactDamage.cs
@@ -104,12 +115,18 @@ Assets
 │  │  ├─ GameLifetimeScope.cs
 │  │  └─ MainMenuLifetimeScope.cs
 │  ├─ Services
+│  │  ├─ InventoryService.cs
 │  │  ├─ PlayerStateService.cs
 │  │  └─ SceneFlowService.cs
 │  └─ UI
 │     ├─ Game
 │     │  ├─ Enemy
 │     │  │  └─ EnemyStatusUIController.cs
+│     │  ├─ Inventory
+│     │  │  ├─ EquipmentSlotUI.cs
+│     │  │  ├─ InventoryPanelUI.cs
+│     │  │  ├─ InventorySlotUI.cs
+│     │  │  └─ ItemTooltipUI.cs
 │     │  └─ Scenes
 │     │     ├─ BossUIController.cs
 │     │     ├─ GameUIBootstrap.cs
@@ -129,8 +146,14 @@ Assets
 [Types Summary]
 Assets/Editor/ExportPrefabHierarchy.cs -> (未识别到类型定义)
 Assets/Editor/ExportSceneHierarchy.cs -> (未识别到类型定义)
-Assets/Input/PlayerInputActions.cs -> struct PlayerActions, interface IPlayerActions
+Assets/Input/PlayerInputActions.cs -> struct PlayerActions, struct UIActions, interface IPlayerActions, interface IUIActions
 Assets/Scripts/Core/IDamageable.cs -> interface IDamageable
+Assets/Scripts/Data/Items/AccessoryDefinition.cs -> class AccessoryDefinition
+Assets/Scripts/Data/Items/ArmorDefinition.cs -> enum ArmorSlotType, class ArmorDefinition
+Assets/Scripts/Data/Items/ConsumableDefinition.cs -> enum ConsumableEffectType, class ConsumableDefinition
+Assets/Scripts/Data/Items/ItemDefinition.cs -> enum ItemType, class ItemDefinition
+Assets/Scripts/Data/Items/WeaponDefinition.cs -> class WeaponDefinition
+Assets/Scripts/Data/StatModifier.cs -> enum StatType, class StatModifier
 Assets/Scripts/Game/Boss/BossContactDamage.cs -> class BossContactDamage
 Assets/Scripts/Game/Boss/BossController.cs -> class BossController, enum BossState
 Assets/Scripts/Game/Boss/BossHealth.cs -> class BossHealth
@@ -153,9 +176,14 @@ Assets/Scripts/Infrastructure/BootEntryPoint.cs -> class BootEntryPoint
 Assets/Scripts/Infrastructure/BootLifetimeScope.cs -> class BootLifetimeScope
 Assets/Scripts/Infrastructure/GameLifetimeScope.cs -> class GameLifetimeScope
 Assets/Scripts/Infrastructure/MainMenuLifetimeScope.cs -> class MainMenuLifetimeScope
-Assets/Scripts/Services/PlayerStateService.cs -> class PlayerStateService
+Assets/Scripts/Services/InventoryService.cs -> class InventoryService, class InventorySlot
+Assets/Scripts/Services/PlayerStateService.cs -> class PlayerStateService, class ActiveBuff
 Assets/Scripts/Services/SceneFlowService.cs -> class SceneFlowService
 Assets/Scripts/UI/Game/Enemy/EnemyStatusUIController.cs -> class EnemyStatusUIController
+Assets/Scripts/UI/Game/Inventory/EquipmentSlotUI.cs -> enum EquipSlotCategory, class EquipmentSlotUI
+Assets/Scripts/UI/Game/Inventory/InventoryPanelUI.cs -> class InventoryPanelUI
+Assets/Scripts/UI/Game/Inventory/InventorySlotUI.cs -> class InventorySlotUI
+Assets/Scripts/UI/Game/Inventory/ItemTooltipUI.cs -> class ItemTooltipUI
 Assets/Scripts/UI/Game/Scenes/BossUIController.cs -> class BossUIController
 Assets/Scripts/UI/Game/Scenes/GameUIBootstrap.cs -> class GameUIBootstrap
 Assets/Scripts/UI/Game/Scenes/VictoryUIController.cs -> class VictoryUIController

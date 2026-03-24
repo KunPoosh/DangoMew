@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
 using VContainer;
 
 /// <summary>
 /// 背包面板总控。
-/// 管理开关面板、刷新格子、处理点击交互（选中→装备/使用/移动）、排序。
+/// 使用拿起-放置模型：点击格子拿起物品吸附鼠标，再点击目标格子放下/交换。
 /// </summary>
 public class InventoryPanelUI : MonoBehaviour
 {
@@ -20,11 +22,24 @@ public class InventoryPanelUI : MonoBehaviour
     [Header("Tooltip")]
     [SerializeField] private ItemTooltipUI tooltip;
 
+    [Header("Cursor Item")]
+    [SerializeField] private GameObject cursorItemRoot;
+    [SerializeField] private Image cursorItemIcon;
+    [SerializeField] private TextMeshProUGUI cursorItemCount;
+
+    [Header("Context Menu")]
+    [SerializeField] private GameObject contextMenuRoot;
+    [SerializeField] private Button contextMenuDiscard;
+
     private InventoryService _inventory;
     private PlayerInputActions _inputActions;
 
-    private int _selectedSlotIndex = -1;
+    private ItemDefinition _heldItem;
+    private int _heldCount;
     private bool _isOpen;
+    private int _contextMenuSlotIndex = -1;
+
+    private bool IsHolding => _heldItem != null;
 
     [Inject]
     public void Construct(InventoryService inventory)
@@ -41,6 +56,7 @@ public class InventoryPanelUI : MonoBehaviour
             var slot = inventorySlots[i];
             slot.Init(i);
             slot.OnSlotClicked += HandleInventorySlotClicked;
+            slot.OnSlotRightClicked += HandleInventorySlotRightClicked;
             slot.OnSlotHoverEnter += HandleSlotHoverEnter;
             slot.OnSlotHoverExit += HandleSlotHoverExit;
         }
@@ -52,7 +68,13 @@ public class InventoryPanelUI : MonoBehaviour
             eqSlot.OnSlotHoverExit += HandleSlotHoverExit;
         }
 
+        if (contextMenuDiscard != null)
+            contextMenuDiscard.onClick.AddListener(OnContextMenuDiscard);
+
         panelRoot.SetActive(false);
+        if (cursorItemRoot != null)
+            cursorItemRoot.SetActive(false);
+        HideContextMenu();
         _isOpen = false;
     }
 
@@ -82,6 +104,12 @@ public class InventoryPanelUI : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (IsHolding && cursorItemRoot != null && cursorItemRoot.activeSelf)
+            cursorItemRoot.transform.position = Input.mousePosition;
+    }
+
     private void OnInventoryToggle(InputAction.CallbackContext context)
     {
         if (_isOpen)
@@ -100,16 +128,23 @@ public class InventoryPanelUI : MonoBehaviour
     {
         _isOpen = true;
         panelRoot.SetActive(true);
-        ClearSelection();
+        ClearHeldItem();
         RefreshAll();
         Time.timeScale = 0f;
     }
 
     public void Close()
     {
+        if (IsHolding)
+        {
+            if (!_inventory.AddItem(_heldItem, _heldCount))
+                _inventory.DropItem(_heldItem, _heldCount);
+            ClearHeldItem();
+        }
+
+        HideContextMenu();
         _isOpen = false;
         panelRoot.SetActive(false);
-        ClearSelection();
         tooltip.Hide();
         Time.timeScale = 1f;
     }
@@ -117,6 +152,38 @@ public class InventoryPanelUI : MonoBehaviour
     public void OnSortClicked()
     {
         _inventory?.SortInventory();
+    }
+
+    // ── Held item ──
+
+    private void SetHeldItem(ItemDefinition item, int count)
+    {
+        _heldItem = item;
+        _heldCount = count;
+
+        if (item != null && cursorItemRoot != null)
+        {
+            cursorItemRoot.SetActive(true);
+            cursorItemIcon.sprite = item.icon;
+
+            bool showCount = item.stackable && count > 1;
+            cursorItemCount.enabled = showCount;
+            if (showCount) cursorItemCount.text = count.ToString();
+
+            cursorItemRoot.transform.position = Input.mousePosition;
+        }
+        else
+        {
+            ClearHeldItem();
+        }
+    }
+
+    private void ClearHeldItem()
+    {
+        _heldItem = null;
+        _heldCount = 0;
+        if (cursorItemRoot != null)
+            cursorItemRoot.SetActive(false);
     }
 
     // ── Refresh ──
@@ -169,100 +236,143 @@ public class InventoryPanelUI : MonoBehaviour
         }
     }
 
+    // ── Context Menu ──
+
+    private void HandleInventorySlotRightClicked(InventorySlotUI slot)
+    {
+        if (IsHolding) return;
+        if (slot.CurrentItem == null) return;
+
+        _contextMenuSlotIndex = slot.SlotIndex;
+        ShowContextMenu();
+    }
+
+    private void ShowContextMenu()
+    {
+        if (contextMenuRoot == null) return;
+        contextMenuRoot.SetActive(true);
+        contextMenuRoot.transform.position = Input.mousePosition;
+    }
+
+    private void HideContextMenu()
+    {
+        _contextMenuSlotIndex = -1;
+        if (contextMenuRoot != null)
+            contextMenuRoot.SetActive(false);
+    }
+
+    private void OnContextMenuDiscard()
+    {
+        if (_contextMenuSlotIndex < 0) return;
+
+        var (item, count) = _inventory.TakeFromSlot(_contextMenuSlotIndex);
+        if (item != null)
+            _inventory.DropItem(item, count);
+
+        HideContextMenu();
+    }
+
     // ── Interaction: inventory slot clicked ──
 
     private void HandleInventorySlotClicked(InventorySlotUI slot)
     {
-        var data = _inventory.GetSlot(slot.SlotIndex);
-
-        if (_selectedSlotIndex >= 0 && _selectedSlotIndex != slot.SlotIndex)
+        HideContextMenu();
+        if (IsHolding)
         {
-            _inventory.MoveItem(_selectedSlotIndex, slot.SlotIndex);
-            ClearSelection();
-            return;
-        }
+            var (remaining, remainingCount) = _inventory.PutInSlot(
+                slot.SlotIndex, _heldItem, _heldCount);
 
-        if (data == null || data.IsEmpty)
+            if (remaining != null)
+                SetHeldItem(remaining, remainingCount);
+            else
+                ClearHeldItem();
+        }
+        else
         {
-            ClearSelection();
-            return;
+            var (item, count) = _inventory.TakeFromSlot(slot.SlotIndex);
+            if (item != null)
+                SetHeldItem(item, count);
         }
-
-        if (_selectedSlotIndex == slot.SlotIndex)
-        {
-            // Double click on same slot: try equip or use
-            if (data.Item is WeaponDefinition or ArmorDefinition or AccessoryDefinition)
-            {
-                _inventory.EquipItem(slot.SlotIndex);
-                ClearSelection();
-                return;
-            }
-
-            if (data.Item is ConsumableDefinition)
-            {
-                _inventory.UseItem(slot.SlotIndex);
-                ClearSelection();
-                return;
-            }
-
-            ClearSelection();
-            return;
-        }
-
-        // First click: select
-        _selectedSlotIndex = slot.SlotIndex;
-        slot.SetSelected(true);
     }
 
     // ── Interaction: equipment slot clicked ──
 
     private void HandleEquipmentSlotClicked(EquipmentSlotUI eqSlot)
     {
-        // Quick-use slot: place selected consumable or unset
+        HideContextMenu();
+
         if (eqSlot.Category == EquipSlotCategory.QuickUse)
         {
-            if (_selectedSlotIndex >= 0)
-            {
-                var data = _inventory.GetSlot(_selectedSlotIndex);
-                if (data != null && !data.IsEmpty && data.Item is ConsumableDefinition)
-                {
-                    _inventory.SetQuickSlot(_selectedSlotIndex);
-                    ClearSelection();
-                    return;
-                }
-            }
-
-            if (eqSlot.CurrentItem != null)
-            {
-                _inventory.UnsetQuickSlot();
-                ClearSelection();
-            }
+            HandleQuickUseSlotClicked();
             return;
         }
 
-        if (eqSlot.CurrentItem == null) return;
-
-        bool success = eqSlot.Category switch
+        if (IsHolding)
         {
-            EquipSlotCategory.Weapon => _inventory.UnequipWeapon(eqSlot.SlotIndex),
-            EquipSlotCategory.Armor => _inventory.UnequipArmor(eqSlot.SlotIndex),
-            EquipSlotCategory.Accessory => _inventory.UnequipAccessory(eqSlot.SlotIndex),
-            _ => false
-        };
+            var (accepted, displaced) = eqSlot.Category switch
+            {
+                EquipSlotCategory.Weapon => _inventory.PutInWeaponSlot(eqSlot.SlotIndex, _heldItem),
+                EquipSlotCategory.Armor => _inventory.PutInArmorSlot(eqSlot.SlotIndex, _heldItem),
+                EquipSlotCategory.Accessory => _inventory.PutInAccessorySlot(eqSlot.SlotIndex, _heldItem),
+                _ => (false, (ItemDefinition)null)
+            };
 
-        if (success) ClearSelection();
+            if (!accepted) return;
+
+            if (displaced != null)
+                SetHeldItem(displaced, 1);
+            else
+                ClearHeldItem();
+        }
+        else
+        {
+            ItemDefinition taken = eqSlot.Category switch
+            {
+                EquipSlotCategory.Weapon => _inventory.TakeFromWeaponSlot(eqSlot.SlotIndex),
+                EquipSlotCategory.Armor => _inventory.TakeFromArmorSlot(eqSlot.SlotIndex),
+                EquipSlotCategory.Accessory => _inventory.TakeFromAccessorySlot(eqSlot.SlotIndex),
+                _ => null
+            };
+
+            if (taken != null)
+                SetHeldItem(taken, 1);
+        }
+    }
+
+    private void HandleQuickUseSlotClicked()
+    {
+        if (IsHolding)
+        {
+            var (accepted, remaining, remainingCount) =
+                _inventory.PutInQuickSlot(_heldItem, _heldCount);
+
+            if (!accepted) return;
+
+            if (remaining != null)
+                SetHeldItem(remaining, remainingCount);
+            else
+                ClearHeldItem();
+        }
+        else
+        {
+            var (item, count) = _inventory.TakeFromQuickSlot();
+            if (item != null)
+                SetHeldItem(item, count);
+        }
     }
 
     // ── Tooltip ──
 
     private void HandleSlotHoverEnter(InventorySlotUI slot)
     {
+        if (IsHolding) return;
         if (slot.CurrentItem != null)
             tooltip.Show(slot.CurrentItem, Input.mousePosition);
     }
 
     private void HandleEquipSlotHoverEnter(EquipmentSlotUI eqSlot)
     {
+        if (IsHolding) return;
         if (eqSlot.CurrentItem != null)
             tooltip.Show(eqSlot.CurrentItem, Input.mousePosition);
     }
@@ -275,15 +385,5 @@ public class InventoryPanelUI : MonoBehaviour
     private void HandleSlotHoverExit(EquipmentSlotUI eqSlot)
     {
         tooltip.Hide();
-    }
-
-    // ── Selection ──
-
-    private void ClearSelection()
-    {
-        if (_selectedSlotIndex >= 0 && _selectedSlotIndex < inventorySlots.Length)
-            inventorySlots[_selectedSlotIndex].SetSelected(false);
-
-        _selectedSlotIndex = -1;
     }
 }
