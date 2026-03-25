@@ -4,7 +4,7 @@ using UnityEngine;
 /// 普通敌人的控制器。
 /// 当前负责巡逻、追击，以及受击后的硬直/重击状态切换。
 /// </summary>
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, IStaggerable
 {
     private enum ReactionState
     {

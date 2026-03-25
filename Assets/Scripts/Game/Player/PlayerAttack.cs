@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer;
@@ -62,6 +63,7 @@ public class PlayerAttack : MonoBehaviour
     private AttackMode _currentAttackMode = AttackMode.Ground;
     private Vector2 _cachedAirAttackVelocity;
     private float _cachedAirAttackGravityScale;
+    private static readonly HashSet<IDamageable> _hitCache = new();
 
     [Inject]
     public void Construct(PlayerStateService playerState)
@@ -392,10 +394,11 @@ public class PlayerAttack : MonoBehaviour
 
         ShowAttackDebug(step.attackSize, center, hasHitTarget);
 
+        _hitCache.Clear();
         foreach (var hit in hits)
         {
-            IDamageable damageable = hit.GetComponent<IDamageable>();
-            if (damageable != null)
+            IDamageable damageable = hit.GetComponentInParent<IDamageable>();
+            if (damageable != null && _hitCache.Add(damageable))
             {
                 damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
             }
@@ -421,10 +424,11 @@ public class PlayerAttack : MonoBehaviour
 
         ShowAttackDebug(step.attackSize, center, hasHitTarget);
 
+        _hitCache.Clear();
         foreach (var hit in hits)
         {
-            IDamageable damageable = hit.GetComponent<IDamageable>();
-            if (damageable != null)
+            IDamageable damageable = hit.GetComponentInParent<IDamageable>();
+            if (damageable != null && _hitCache.Add(damageable))
             {
                 damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
             }

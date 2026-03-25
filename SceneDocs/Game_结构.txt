@@ -1,9 +1,9 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Game/Game.unity
 # Scene Name: Game
-# Export Time: 2026-03-20 22:15:41
+# Export Time: 2026-03-25 13:14:13
 
-[Root Count] 10
+[Root Count] 12
 
 Canvas
 │  ├─ @Transform
@@ -1439,26 +1439,40 @@ Canvas
 │  │     │     ├─ @Transform
 │  │     │     ├─ @CanvasRenderer
 │  │     │     └─ @TextMeshProUGUI
-│  │     └─ Tooltip
+│  │     ├─ Tooltip
+│  │     │  ├─ @Transform
+│  │     │  ├─ @CanvasRenderer
+│  │     │  ├─ @ItemTooltipUI
+│  │     │  ├─ Background
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @Image
+│  │     │  ├─ NameText
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @TextMeshProUGUI
+│  │     │  ├─ DescriptionText
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @TextMeshProUGUI
+│  │     │  └─ StatsText
+│  │     │     ├─ @Transform
+│  │     │     ├─ @CanvasRenderer
+│  │     │     └─ @TextMeshProUGUI
+│  │     └─ ContextMenu
 │  │        ├─ @Transform
 │  │        ├─ @CanvasRenderer
-│  │        ├─ @ItemTooltipUI
-│  │        ├─ Background
-│  │        │  ├─ @Transform
-│  │        │  ├─ @CanvasRenderer
-│  │        │  └─ @Image
-│  │        ├─ NameText
-│  │        │  ├─ @Transform
-│  │        │  ├─ @CanvasRenderer
-│  │        │  └─ @TextMeshProUGUI
-│  │        ├─ DescriptionText
-│  │        │  ├─ @Transform
-│  │        │  ├─ @CanvasRenderer
-│  │        │  └─ @TextMeshProUGUI
-│  │        └─ StatsText
+│  │        ├─ @Image
+│  │        ├─ @CanvasGroup
+│  │        └─ DiscardButton
 │  │           ├─ @Transform
 │  │           ├─ @CanvasRenderer
-│  │           └─ @TextMeshProUGUI
+│  │           ├─ @Image
+│  │           ├─ @Button
+│  │           └─ Text (TMP)
+│  │              ├─ @Transform
+│  │              ├─ @CanvasRenderer
+│  │              └─ @TextMeshProUGUI
 │  └─ CursorItem
 │     ├─ @Transform
 │     ├─ @CanvasGroup
@@ -1485,6 +1499,9 @@ GameLifetimeScope
 Global Light 2D
 │  ├─ @Transform
 │  └─ @Light2D
+HitStopManager
+│  ├─ @Transform
+│  └─ @HitStopManager
 Level
 │  ├─ @Transform
 │  ├─ Visual
@@ -1548,3 +1565,6 @@ Main Camera
 │  └─ @CinemachineBrain
 MiniBoss [PrefabInstance -> MiniBoss] [Path: Assets/Prefabs/Boss/MiniBoss.prefab] [Not Expanded]
 Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]
+WorldItemSpawner
+   ├─ @Transform
+   └─ @WorldItemSpawner

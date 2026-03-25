@@ -575,7 +575,7 @@ MonoBehaviour:
     recovery: 0.2
     moveMultiplier: 0
     lungeTime: 0.28
-    lungeSpeed: 15
+    lungeSpeed: 10
     comboWindowOpenTime: 0.2
     comboWindowCloseTime: 0.5
   airComboSteps:

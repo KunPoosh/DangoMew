@@ -8,7 +8,6 @@ public class EnemyStaggerReceiver : MonoBehaviour
 {
     [Header("Refs")]
     [SerializeField] private EnemyHealth enemyHealth;
-    [SerializeField] private EnemyController enemyController;
 
     [Header("Threshold")]
     [SerializeField] private float heavyStaggerThreshold = 15f;
@@ -17,10 +16,11 @@ public class EnemyStaggerReceiver : MonoBehaviour
     [SerializeField] private float staggerToughnessBonus = 12f;
     [SerializeField] private float heavyStaggerToughnessBonus = 24f;
 
+    private IStaggerable _staggerable;
+
     private void Reset()
     {
         enemyHealth = GetComponent<EnemyHealth>();
-        enemyController = GetComponent<EnemyController>();
     }
 
     private void Awake()
@@ -28,8 +28,7 @@ public class EnemyStaggerReceiver : MonoBehaviour
         if (enemyHealth == null)
             enemyHealth = GetComponent<EnemyHealth>();
 
-        if (enemyController == null)
-            enemyController = GetComponent<EnemyController>();
+        _staggerable = GetComponent<IStaggerable>();
     }
 
     public void ProcessImpact(float impact, Vector2 hitDirection)
@@ -40,14 +39,14 @@ public class EnemyStaggerReceiver : MonoBehaviour
         if (impact >= enemyHealth.BaseToughness + heavyStaggerThreshold)
         {
             enemyHealth.AddTemporaryToughness(heavyStaggerToughnessBonus);
-            enemyController?.OnHeavyStagger(hitDirection);
+            _staggerable?.OnHeavyStagger(hitDirection);
             return;
         }
 
         if (impact >= enemyHealth.CurrentToughness)
         {
             enemyHealth.AddTemporaryToughness(staggerToughnessBonus);
-            enemyController?.OnStagger(hitDirection);
+            _staggerable?.OnStagger(hitDirection);
         }
     }
 }

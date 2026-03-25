@@ -22,5 +22,6 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<InventoryPanelUI>();
         builder.RegisterComponentInHierarchy<WorldItemSpawner>();
         builder.RegisterComponentInHierarchy<PlayerPickup>();
+        builder.RegisterComponentInHierarchy<PlayerHUDController>();
     }
 }

@@ -24,3 +24,7 @@ MonoBehaviour:
   statBonuses:
   - stat: 2
     value: 20
+  - stat: 0
+    value: 15
+  - stat: 1
+    value: 15

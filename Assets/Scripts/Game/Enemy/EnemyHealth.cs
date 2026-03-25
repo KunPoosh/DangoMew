@@ -21,8 +21,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [Header("Refs")]
     [SerializeField] private EnemyHitFlash hitFlash;
     [SerializeField] private EnemyStaggerReceiver staggerReceiver;
-    [SerializeField] private EnemyController enemyController;
 
+    private IStaggerable _staggerable;
     private int _currentHp;
     private float _currentToughness;
     private float _currentPoise;
@@ -47,9 +47,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if (staggerReceiver == null)
             staggerReceiver = GetComponent<EnemyStaggerReceiver>();
-
-        if (enemyController == null)
-            enemyController = GetComponent<EnemyController>();
     }
 
     private void Awake()
@@ -64,8 +61,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (staggerReceiver == null)
             staggerReceiver = GetComponent<EnemyStaggerReceiver>();
 
-        if (enemyController == null)
-            enemyController = GetComponent<EnemyController>();
+        _staggerable = GetComponent<IStaggerable>();
 
         OnHpChanged?.Invoke(_currentHp, maxHp);
         OnPoiseChanged?.Invoke(_currentPoise, maxPoise);
@@ -103,7 +99,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             return;
         }
 
-        if (enemyController != null && enemyController.IsInPoiseBreak())
+        if (_staggerable != null && _staggerable.IsInPoiseBreak())
         {
             return;
         }
@@ -151,10 +147,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void RestorePoiseAfterBreak()
     {
-        if (_isDead || enemyController == null)
+        if (_isDead || _staggerable == null)
             return;
 
-        if (!enemyController.ConsumePoiseBreakEnded())
+        if (!_staggerable.ConsumePoiseBreakEnded())
             return;
 
         _currentPoise = maxPoise;
@@ -170,6 +166,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void HandlePoiseBreak(Vector2 hitDirection)
     {
-        enemyController?.OnPoiseBreak(hitDirection);
+        _staggerable?.OnPoiseBreak(hitDirection);
     }
 }

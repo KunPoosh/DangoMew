@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +15,8 @@ public class PlayerStateService
     public float CurrentToughness { get; private set; } = 20f;
 
     public bool HasDoubleJump { get; private set; }
+
+    public event Action<int, int> OnHpChanged;
 
     // ── Intrinsic stats (character's own base) ──
 
@@ -94,6 +97,7 @@ public class PlayerStateService
     {
         int effectiveMaxHp = MaxHp + Mathf.RoundToInt(GetEffectiveStat(StatType.MaxHp));
         CurrentHp = Mathf.Clamp(value, 0, effectiveMaxHp);
+        OnHpChanged?.Invoke(CurrentHp, effectiveMaxHp);
     }
 
     public void ChangeHp(int delta)
@@ -137,6 +141,8 @@ public class PlayerStateService
 
         _equipmentBonuses.Clear();
         _activeBuffs.Clear();
+
+        OnHpChanged?.Invoke(CurrentHp, MaxHp);
     }
 }
 

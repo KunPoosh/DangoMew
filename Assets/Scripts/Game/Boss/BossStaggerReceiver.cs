@@ -8,7 +8,6 @@ public class BossStaggerReceiver : MonoBehaviour
 {
     [Header("Refs")]
     [SerializeField] private BossHealth bossHealth;
-    [SerializeField] private BossController bossController;
 
     [Header("Threshold")]
     [SerializeField] private float heavyStaggerThreshold = 20f;
@@ -17,10 +16,11 @@ public class BossStaggerReceiver : MonoBehaviour
     [SerializeField] private float staggerToughnessBonus = 15f;
     [SerializeField] private float heavyStaggerToughnessBonus = 30f;
 
+    private IStaggerable _staggerable;
+
     private void Reset()
     {
         bossHealth = GetComponent<BossHealth>();
-        bossController = GetComponent<BossController>();
     }
 
     private void Awake()
@@ -28,8 +28,7 @@ public class BossStaggerReceiver : MonoBehaviour
         if (bossHealth == null)
             bossHealth = GetComponent<BossHealth>();
 
-        if (bossController == null)
-            bossController = GetComponent<BossController>();
+        _staggerable = GetComponent<IStaggerable>();
     }
 
     public void ProcessImpact(float impact, Vector2 hitDirection)
@@ -40,14 +39,14 @@ public class BossStaggerReceiver : MonoBehaviour
         if (impact >= bossHealth.BaseToughness + heavyStaggerThreshold)
         {
             bossHealth.AddTemporaryToughness(heavyStaggerToughnessBonus);
-            bossController?.OnHeavyStagger(hitDirection);
+            _staggerable?.OnHeavyStagger(hitDirection);
             return;
         }
 
         if (impact >= bossHealth.CurrentToughness)
         {
             bossHealth.AddTemporaryToughness(staggerToughnessBonus);
-            bossController?.OnStagger(hitDirection);
+            _staggerable?.OnStagger(hitDirection);
         }
     }
 }

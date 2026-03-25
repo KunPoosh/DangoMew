@@ -30,6 +30,9 @@ UserSettings/
 # Cursor
 .cursor/
 
+# Claude
+.claude/
+
 # OS generated
 .DS_Store
 Thumbs.db

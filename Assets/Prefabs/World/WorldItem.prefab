@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2358b6e71cb6ad42bd727eae84870e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  protectionDuration: 2
+  protectionDuration: 1
   magnetSpeed: 15
   collectDistance: 0.3
   falloffIntensity: 0.5

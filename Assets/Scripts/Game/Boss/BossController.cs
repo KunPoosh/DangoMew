@@ -5,7 +5,7 @@ using UnityEngine;
 /// Boss 行为控制器。
 /// 当前包含追击、近战攻击、冲刺攻击，以及受击后的硬直/重击/击破状态。
 /// </summary>
-public class BossController : MonoBehaviour
+public class BossController : MonoBehaviour, IStaggerable
 {
     private enum BossState
     {
