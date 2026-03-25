@@ -1,7 +1,7 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Game/Game.unity
 # Scene Name: Game
-# Export Time: 2026-03-25 13:14:13
+# Export Time: 2026-03-25 15:35:24
 
 [Root Count] 12
 
@@ -1473,14 +1473,38 @@ Canvas
 │  │              ├─ @Transform
 │  │              ├─ @CanvasRenderer
 │  │              └─ @TextMeshProUGUI
-│  └─ CursorItem
+│  ├─ CursorItem
+│  │  ├─ @Transform
+│  │  ├─ @CanvasGroup
+│  │  ├─ CursorItemIcon
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @Image
+│  │  └─ CursorItemCount
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     └─ @TextMeshProUGUI
+│  └─ PlayerHUDRoot
 │     ├─ @Transform
-│     ├─ @CanvasGroup
-│     ├─ CursorItemIcon
+│     ├─ @PlayerHUDController
+│     ├─ Portrait
 │     │  ├─ @Transform
 │     │  ├─ @CanvasRenderer
 │     │  └─ @Image
-│     └─ CursorItemCount
+│     ├─ PlayerHpSlider
+│     │  ├─ @Transform
+│     │  ├─ @Slider
+│     │  ├─ Background
+│     │  │  ├─ @Transform
+│     │  │  ├─ @CanvasRenderer
+│     │  │  └─ @Image
+│     │  └─ Fill Area
+│     │     ├─ @Transform
+│     │     └─ Fill
+│     │        ├─ @Transform
+│     │        ├─ @CanvasRenderer
+│     │        └─ @Image
+│     └─ HpText
 │        ├─ @Transform
 │        ├─ @CanvasRenderer
 │        └─ @TextMeshProUGUI

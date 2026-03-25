@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background-Main
+    uniqueID: 1701385179
+    locked: 0
   - name: Player
     uniqueID: 1283581843
     locked: 0
@@ -52,6 +55,9 @@ TagManager:
     locked: 0
   - name: Ground
     uniqueID: 3595294417
+    locked: 0
+  - name: Foreground-Main
+    uniqueID: 2269652519
     locked: 0
   - name: UI
     uniqueID: 2254766995

@@ -30,10 +30,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform visualRoot;
 
     private Rigidbody2D _rb;
+    private Collider2D _collider;
     private PlayerInputActions _inputActions;
     private PlayerStateService _playerState;
 
     private float _moveInput;
+    private float _moveInputY;
     private float _coyoteCounter;
     private float _jumpBufferCounter;
 
@@ -71,6 +73,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _collider = GetComponent<Collider2D>();
         _inputActions = new PlayerInputActions();
 
         // 调试用：如果想直接测试二段跳，可以临时解开下面这行。
@@ -99,11 +102,13 @@ public class PlayerController : MonoBehaviour
         if (_moveLocked)
         {
             _moveInput = 0f;
+            _moveInputY = 0f;
         }
         else
         {
             Vector2 move = _inputActions.Player.Move.ReadValue<Vector2>();
             _moveInput = move.x;
+            _moveInputY = move.y;
         }
 
         // Update 更适合处理输入、计时器、状态判断。
@@ -198,6 +203,12 @@ public class PlayerController : MonoBehaviour
         if (_jumpBufferCounter <= 0f)
             return;
 
+        if (_moveInputY < -0.5f && TryDropThroughPlatform())
+        {
+            _jumpBufferCounter = 0f;
+            return;
+        }
+
         // 1. 地面跳 / 狼跳（Coyote Time）。
         // 玩家离地后短时间内仍可起跳，让操作更宽容。
         if (_coyoteCounter > 0f)
@@ -278,6 +289,21 @@ public class PlayerController : MonoBehaviour
         Vector3 scale = target.localScale;
         scale.x = Mathf.Abs(scale.x) * (_isFacingRight ? 1f : -1f);
         target.localScale = scale;
+    }
+
+    private bool TryDropThroughPlatform()
+    {
+        var hits = Physics2D.OverlapCircleAll(groundCheck.position, groundCheckRadius, groundLayer);
+        foreach (var hit in hits)
+        {
+            var platform = hit.GetComponent<OneWayPlatform>();
+            if (platform != null)
+            {
+                platform.DropThrough(_collider);
+                return true;
+            }
+        }
+        return false;
     }
 
     private bool IsGrounded()

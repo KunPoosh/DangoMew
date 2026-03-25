@@ -240,6 +240,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3356359235559394618}
+  - component: {fileID: 66765088122830520}
   m_Layer: 8
   m_Name: VisualRoot
   m_TagString: Untagged
@@ -264,6 +265,18 @@ Transform:
   - {fileID: 2740006854575591245}
   m_Father: {fileID: 8824475392468109692}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &66765088122830520
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3664922020698143871}
+  m_Enabled: 1
+  m_SortingLayerID: 1283581843
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &4140840838141820801
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,7 +413,7 @@ GameObject:
   - component: {fileID: 500418885639257023}
   m_Layer: 8
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

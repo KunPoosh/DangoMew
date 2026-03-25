@@ -1,0 +1,19 @@
+﻿# Prefab Structure
+# Prefab Name: WorldItem
+# Asset Path: Assets/Prefabs/World/WorldItem.prefab
+# Export Time: 2026-03-25 15:35:20
+
+WorldItem
+   ├─ @Transform
+   ├─ @SpriteRenderer sprite=null sortingLayer=WorldItem order=0
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @CircleCollider2D isTrigger=False
+   ├─ @WorldItem
+   └─ Glow
+      ├─ @Transform
+      ├─ RoundGlow
+      │  ├─ @Transform
+      │  └─ @Light2D
+      └─ SpriteGlow
+         ├─ @Transform
+         └─ @Light2D

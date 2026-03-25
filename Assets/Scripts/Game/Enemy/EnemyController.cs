@@ -46,6 +46,10 @@ public class EnemyController : MonoBehaviour, IStaggerable
     private ReactionState _reactionState = ReactionState.Normal;
     private bool _poiseBreakEndedThisFrame;
 
+    private Vector2 _patrolOrigin;
+    private float _patrolRadius;
+    private bool _useOriginPatrol;
+
     private void Reset()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -131,19 +135,31 @@ public class EnemyController : MonoBehaviour, IStaggerable
 
     private void Patrol()
     {
-        if (leftPoint == null || rightPoint == null)
+        float leftX, rightX;
+
+        if (_useOriginPatrol)
+        {
+            leftX = _patrolOrigin.x - _patrolRadius;
+            rightX = _patrolOrigin.x + _patrolRadius;
+        }
+        else if (leftPoint != null && rightPoint != null)
+        {
+            leftX = leftPoint.position.x;
+            rightX = rightPoint.position.x;
+        }
+        else
         {
             SetHorizontalVelocity(0f);
             return;
         }
 
-        float targetX = _movingToRight ? rightPoint.position.x : leftPoint.position.x;
+        float targetX = _movingToRight ? rightX : leftX;
         float deltaX = targetX - transform.position.x;
 
         if (Mathf.Abs(deltaX) <= patrolArriveThreshold)
         {
             _movingToRight = !_movingToRight;
-            targetX = _movingToRight ? rightPoint.position.x : leftPoint.position.x;
+            targetX = _movingToRight ? rightX : leftX;
             deltaX = targetX - transform.position.x;
         }
 
@@ -187,6 +203,13 @@ public class EnemyController : MonoBehaviour, IStaggerable
     public void SetPlayer(Transform target)
     {
         player = target;
+    }
+
+    public void InitializePatrol(Vector2 origin, float radius)
+    {
+        _patrolOrigin = origin;
+        _patrolRadius = radius;
+        _useOriginPatrol = true;
     }
 
     public void OnStagger(Vector2 hitDirection)

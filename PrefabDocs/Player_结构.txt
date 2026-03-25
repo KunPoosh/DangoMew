@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: Player
 # Asset Path: Assets/Prefabs/Player/Player.prefab
-# Export Time: 2026-03-20 22:14:11
+# Export Time: 2026-03-25 15:35:20
 
 Player
    ├─ @Transform
@@ -22,6 +22,10 @@ Player
    │  └─ @Transform
    ├─ AttackPoint
    │  └─ @Transform
+   ├─ PickupZone
+   │  ├─ @Transform
+   │  ├─ @CircleCollider2D isTrigger=True
+   │  └─ @PlayerPickup
    └─ Debug
       ├─ @Transform
       └─ AttackDebugSprite

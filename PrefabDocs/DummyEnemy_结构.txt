@@ -1,20 +1,23 @@
 ﻿# Prefab Structure
 # Prefab Name: DummyEnemy
 # Asset Path: Assets/Prefabs/Enemy/DummyEnemy.prefab
-# Export Time: 2026-03-20 22:14:11
+# Export Time: 2026-03-25 15:35:20
 
 DummyEnemy
    ├─ @Transform
    ├─ @Rigidbody2D bodyType=Dynamic simulated=True
-   ├─ @BoxCollider2D isTrigger=False
    ├─ @EnemyHealth
    ├─ @EnemyHitFlash
    ├─ @EnemyKnockback
    ├─ @EnemyController
    ├─ @EnemyStaggerReceiver
+   ├─ @EnemyLootDrop
    ├─ VisualRoot
    │  ├─ @Transform
    │  └─ @SpriteRenderer sprite=方形 (2)_0 sortingLayer=Default order=0
+   ├─ Body
+   │  ├─ @Transform
+   │  └─ @BoxCollider2D isTrigger=False
    ├─ DamageTrigger
    │  ├─ @Transform
    │  ├─ @BoxCollider2D isTrigger=True
