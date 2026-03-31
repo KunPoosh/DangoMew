@@ -41,7 +41,22 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Background-Main
+  - name: Map-Background-End
+    uniqueID: 1832011997
+    locked: 0
+  - name: Map-Background-Sky
+    uniqueID: 1010839759
+    locked: 0
+  - name: Map-Background-Far
+    uniqueID: 436216005
+    locked: 0
+  - name: Map-Background-Mid
+    uniqueID: 3197501525
+    locked: 0
+  - name: Map-Background-Near
+    uniqueID: 4125468261
+    locked: 0
+  - name: Map-Background
     uniqueID: 1701385179
     locked: 0
   - name: Player
@@ -56,8 +71,20 @@ TagManager:
   - name: Ground
     uniqueID: 3595294417
     locked: 0
-  - name: Foreground-Main
+  - name: Map-Mainground
+    uniqueID: 1219287435
+    locked: 0
+  - name: Map-Foreground
     uniqueID: 2269652519
+    locked: 0
+  - name: Map-Foreground-Bottom
+    uniqueID: 2472747215
+    locked: 0
+  - name: Map-Foreground-Side
+    uniqueID: 1210892341
+    locked: 0
+  - name: Map-Foreground-Top
+    uniqueID: 1628766873
     locked: 0
   - name: UI
     uniqueID: 2254766995

@@ -1,3 +1,4 @@
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -9,15 +10,24 @@ public class GameLifetimeScope : LifetimeScope
 {
     protected override void Configure(IContainerBuilder builder)
     {
-        // RegisterComponentInHierarchy 会在当前场景层级中查找现有组件并注册。
-        // 适合已经挂在场景对象上的 MonoBehaviour。
+#if UNITY_EDITOR
+        if (BootLifetimeScope.Instance == null)
+        {
+            Debug.Log("[GameLifetimeScope] Boot 未启动，补注册全局服务（仅编辑器测试）");
+            builder.Register<SceneFlowService>(Lifetime.Scoped);
+            builder.Register<PlayerStateService>(Lifetime.Scoped);
+            builder.Register<InventoryService>(Lifetime.Scoped);
+            builder.Register<ProgressService>(Lifetime.Scoped);
+            builder.Register<SaveService>(Lifetime.Scoped);
+        }
+#endif
+        builder.Register<RoomService>(Lifetime.Scoped);
+
         builder.RegisterComponentInHierarchy<PlayerHealth>();
         builder.RegisterComponentInHierarchy<PlayerController>();
         builder.RegisterComponentInHierarchy<PlayerAttack>();
-        builder.RegisterComponentInHierarchy<DoubleJumpPickup>();
 
         builder.RegisterComponentInHierarchy<BossUIController>();
-        builder.RegisterComponentInHierarchy<VictoryUIController>();
         builder.RegisterComponentInHierarchy<GameUIBootstrap>();
         builder.RegisterComponentInHierarchy<InventoryPanelUI>();
         builder.RegisterComponentInHierarchy<WorldItemSpawner>();

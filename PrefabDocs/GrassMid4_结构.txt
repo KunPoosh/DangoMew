@@ -1,0 +1,67 @@
+﻿# Prefab Structure
+# Prefab Name: GrassMid4
+# Asset Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab
+# Export Time: 2026-03-31 19:32:03
+
+GrassMid4
+   ├─ @Transform
+   ├─ Grass_Blade_1_0
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=1
+   ├─ Grass_Blade_1_0 (4)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=1
+   ├─ Grass_Blade_1_0 (3)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=1
+   ├─ Grass_Blade_1_0 (2)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=1
+   ├─ Grass_Blade_1_0 (5)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=1
+   ├─ Grass_Blade_1_0 (1)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_1_0 sortingLayer=Default order=21
+   ├─ Grass_Blade_2_0
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_2_0 (2)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_2_0 (4)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_2_0 (5)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_2_0 (3)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_2_0 (1)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_2_0 sortingLayer=Default order=20
+   ├─ Grass_Blade_3_0
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (5)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (6)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (7)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (4)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (3)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   ├─ Grass_Blade_3_0 (1)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18
+   └─ Grass_Blade_3_0 (2)
+      ├─ @Transform
+      └─ @SpriteRenderer sprite=Grass_Blade_3_0 sortingLayer=Default order=18

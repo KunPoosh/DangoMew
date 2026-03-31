@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6840402871979243641}
   - component: {fileID: 6712858332162936184}
   - component: {fileID: 4797897084340142288}
+  - component: {fileID: 52945134435194886}
   m_Layer: 6
   m_Name: OneWayPlatform
   m_TagString: Untagged
@@ -168,3 +169,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   disableDuration: 0.35
+--- !u!210 &52945134435194886
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5483198718307604966}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_SortAtRoot: 0

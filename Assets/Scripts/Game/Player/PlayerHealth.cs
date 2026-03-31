@@ -29,7 +29,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private SpriteRenderer[] _renderers;
 
     public int CurrentHp => _playerState != null ? _playerState.CurrentHp : 0;
-    public int MaxHp => _playerState != null ? _playerState.MaxHp : 0;
+    public int MaxHp => _playerState != null ? _playerState.GetEffectiveMaxHp() : 0;
     public float CurrentToughness => _playerState != null ? _playerState.CurrentToughness : 0f;
     public float BaseToughness => _playerState != null ? _playerState.BaseToughness : 0f;
 
@@ -153,7 +153,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         Debug.Log("Player Dead");
 
         transform.position = Vector3.zero;
-        _playerState.SetHp(_playerState.MaxHp);
+        _playerState.SetHp(_playerState.GetEffectiveMaxHp());
         _playerState.SetToughness(_playerState.BaseToughness);
 
         _isInvincible = false;

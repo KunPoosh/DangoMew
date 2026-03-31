@@ -1,7 +1,7 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Menu/MainMenu.unity
 # Scene Name: MainMenu
-# Export Time: 2026-03-25 15:35:24
+# Export Time: 2026-03-31 19:31:59
 
 [Root Count] 6
 
@@ -10,15 +10,70 @@ Canvas
 │  ├─ @Canvas renderMode=ScreenSpaceOverlay
 │  ├─ @CanvasScaler
 │  ├─ @GraphicRaycaster
-│  └─ StartButton
+│  ├─ MainPanel
+│  │  ├─ @Transform
+│  │  └─ StartButton
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     ├─ @Image
+│  │     ├─ @Button
+│  │     └─ Text (TMP)
+│  │        ├─ @Transform
+│  │        ├─ @CanvasRenderer
+│  │        └─ @TextMeshProUGUI
+│  └─ SaveSlotPanel [Inactive]
 │     ├─ @Transform
-│     ├─ @CanvasRenderer
-│     ├─ @Image
-│     ├─ @Button
-│     └─ Text (TMP)
+│     ├─ Background
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  └─ @Image
+│     ├─ Title
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  └─ @TextMeshProUGUI
+│     ├─ BackButton
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  ├─ @Image
+│     │  ├─ @Button
+│     │  └─ Text (TMP)
+│     │     ├─ @Transform
+│     │     ├─ @CanvasRenderer
+│     │     └─ @TextMeshProUGUI
+│     ├─ NewGameButton
+│     │  ├─ @Transform
+│     │  ├─ @CanvasRenderer
+│     │  ├─ @Image
+│     │  ├─ @Button
+│     │  └─ Text (TMP)
+│     │     ├─ @Transform
+│     │     ├─ @CanvasRenderer
+│     │     └─ @TextMeshProUGUI
+│     └─ Scroll View
 │        ├─ @Transform
 │        ├─ @CanvasRenderer
-│        └─ @TextMeshProUGUI
+│        ├─ @Image
+│        ├─ @ScrollRect
+│        ├─ Viewport
+│        │  ├─ @Transform
+│        │  ├─ @CanvasRenderer
+│        │  ├─ @Image
+│        │  ├─ @Mask
+│        │  └─ Content
+│        │     ├─ @Transform
+│        │     ├─ @VerticalLayoutGroup
+│        │     └─ @ContentSizeFitter
+│        └─ Scrollbar Vertical
+│           ├─ @Transform
+│           ├─ @CanvasRenderer
+│           ├─ @Image
+│           ├─ @Scrollbar
+│           └─ Sliding Area
+│              ├─ @Transform
+│              └─ Handle
+│                 ├─ @Transform
+│                 ├─ @CanvasRenderer
+│                 └─ @Image
 EventSystem
 │  ├─ @Transform
 │  ├─ @EventSystem

@@ -1,0 +1,8 @@
+﻿# Prefab Structure
+# Prefab Name: SpawnPoint
+# Asset Path: Assets/Prefabs/Room/SpawnPoint.prefab
+# Export Time: 2026-03-31 19:32:03
+
+SpawnPoint
+   ├─ @Transform
+   └─ @SpawnPoint

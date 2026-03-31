@@ -2,10 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer;
 
-/// <summary>
-/// 玩家移动控制器。
-/// 负责读取输入、移动、跳跃、二段跳、翻面，以及受击时的短暂移动锁定。
-/// </summary>
 public class PlayerController : MonoBehaviour
 {
     [Header("Move")]
@@ -45,11 +41,7 @@ public class PlayerController : MonoBehaviour
     private bool _moveLocked;
     private bool _facingLocked;
     private bool _jumpExecutionLocked;
-
-    // 记录“这一轮离地之后，是否已经使用过二段跳”。
     private bool _hasUsedDoubleJump;
-
-    // 起跳后到确认离地之间的保护标志，防止地面检测延迟导致连跳。
     private bool _isJumping;
 
     public bool IsFacingRight => _isFacingRight;
@@ -58,10 +50,6 @@ public class PlayerController : MonoBehaviour
 
     private float _moveSpeedMultiplier = 1f;
 
-    /// <summary>
-    /// 给外部系统临时修改移动速度倍率。
-    /// 例如攻击时减速、蓄力时减速等。
-    /// </summary>
     public void SetMoveSpeedMultiplier(float value) => _moveSpeedMultiplier = value;
 
     [Inject]
@@ -75,17 +63,11 @@ public class PlayerController : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _collider = GetComponent<Collider2D>();
         _inputActions = new PlayerInputActions();
-
-        // 调试用：如果想直接测试二段跳，可以临时解开下面这行。
-        // _playerState.UnlockDoubleJump();
     }
 
     private void OnEnable()
     {
         _inputActions.Enable();
-
-        // performed：动作真正触发时调用。
-        // canceled：对应按键松开时调用。
         _inputActions.Player.Jump.performed += OnJumpPerformed;
         _inputActions.Player.Jump.canceled += OnJumpCanceled;
     }
@@ -111,7 +93,6 @@ public class PlayerController : MonoBehaviour
             _moveInputY = move.y;
         }
 
-        // Update 更适合处理输入、计时器、状态判断。
         HandleTimers();
         HandleFlip();
         HandleJump();
@@ -120,7 +101,6 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // FixedUpdate 更适合处理 Rigidbody2D 速度。
         HandleMove();
     }
 
@@ -137,24 +117,17 @@ public class PlayerController : MonoBehaviour
 
     private void HandleMove()
     {
-        // 目标速度 = 输入方向 * 最大速度 * 当前倍率。
         float targetSpeed = _moveInput * moveSpeed * _moveSpeedMultiplier;
         float currentSpeed = _rb.linearVelocity.x;
 
         bool isGrounded = IsGrounded();
-
         float accelRate;
 
         if (Mathf.Abs(_moveInput) > 0.01f)
-        {
             accelRate = isGrounded ? groundAcceleration : airAcceleration;
-        }
         else
-        {
             accelRate = isGrounded ? groundDeceleration : airDeceleration;
-        }
 
-        // MoveTowards 会以固定速率逼近目标值，做出“有加速度”的感觉。
         float newSpeed = Mathf.MoveTowards(
             currentSpeed,
             targetSpeed,
@@ -168,13 +141,8 @@ public class PlayerController : MonoBehaviour
     {
         bool rawGrounded = IsGrounded();
 
-        // 起跳保护：PerformJump 后物理位置可能还没更新，
-        // IsGrounded 仍为 true，需要等确认离地后才解除保护。
-        if (_isJumping)
-        {
-            if (!rawGrounded)
-                _isJumping = false;
-        }
+        if (_isJumping && !rawGrounded)
+            _isJumping = false;
 
         bool grounded = rawGrounded && !_isJumping;
 
@@ -209,25 +177,19 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // 1. 地面跳 / 狼跳（Coyote Time）。
-        // 玩家离地后短时间内仍可起跳，让操作更宽容。
         if (_coyoteCounter > 0f)
         {
             PerformJump();
-
             _jumpBufferCounter = 0f;
             _coyoteCounter = 0f;
             return;
         }
 
-        // 2. 二段跳：已解锁、尚未使用、且当前不在地面。
         if (CanDoubleJump())
         {
             PerformJump();
-
             _jumpBufferCounter = 0f;
             _hasUsedDoubleJump = true;
-            return;
         }
     }
 
@@ -251,9 +213,6 @@ public class PlayerController : MonoBehaviour
 
     private void HandleJumpCut()
     {
-        // Jump Cut：
-        // 玩家提前松开跳跃键，并且角色仍在上升时，立刻削减向上速度。
-        // 这样就能实现“短按短跳，长按高跳”。
         if (!_jumpHeld && !_jumpCutApplied && _rb.linearVelocity.y > 0f)
         {
             _rb.linearVelocity = new Vector2(
@@ -271,13 +230,9 @@ public class PlayerController : MonoBehaviour
             return;
 
         if (_moveInput > 0f && !_isFacingRight)
-        {
             Flip(true);
-        }
         else if (_moveInput < 0f && _isFacingRight)
-        {
             Flip(false);
-        }
     }
 
     private void Flip(bool faceRight)
@@ -285,7 +240,6 @@ public class PlayerController : MonoBehaviour
         _isFacingRight = faceRight;
 
         Transform target = visualRoot != null ? visualRoot : transform;
-
         Vector3 scale = target.localScale;
         scale.x = Mathf.Abs(scale.x) * (_isFacingRight ? 1f : -1f);
         target.localScale = scale;
@@ -303,12 +257,12 @@ public class PlayerController : MonoBehaviour
                 return true;
             }
         }
+
         return false;
     }
 
     private bool IsGrounded()
     {
-        // OverlapCircle 会检查一个圆形范围内是否碰到了指定 Layer。
         return Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
@@ -317,7 +271,6 @@ public class PlayerController : MonoBehaviour
         if (groundCheck == null)
             return;
 
-        // 在 Scene 视图里画出地面检测范围，方便调参。
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
@@ -370,7 +323,6 @@ public class PlayerController : MonoBehaviour
 
     public void ApplyKnockback(Vector2 force)
     {
-        // 直接覆盖速度，得到明确、稳定的击退反馈。
         _rb.linearVelocity = force;
     }
 }

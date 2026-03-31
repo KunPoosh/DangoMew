@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -18,20 +19,30 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [Header("Hit Stop")]
     [SerializeField] private float hitStopDuration = 0.03f;
 
+    [Header("Death")]
+    [SerializeField] private bool destroyOnDeath = true;
+    [SerializeField] private float deathDestroyDelay = 0f;
+    [SerializeField] private bool disableCollidersOnDeath = true;
+    [SerializeField] private bool disableRigidbodySimulationOnDeath = true;
+    [SerializeField] private MonoBehaviour[] extraDisableOnDeath = Array.Empty<MonoBehaviour>();
+
     [Header("Refs")]
     [SerializeField] private EnemyHitFlash hitFlash;
     [SerializeField] private EnemyStaggerReceiver staggerReceiver;
 
     private IStaggerable _staggerable;
+    private Rigidbody2D _rb;
     private int _currentHp;
     private float _currentToughness;
+    private float _actionToughnessBonus;
     private float _currentPoise;
     private bool _isDead;
+    private Coroutine _destroyRoutine;
 
     public int CurrentHp => _currentHp;
     public int MaxHp => maxHp;
     public float BaseToughness => baseToughness;
-    public float CurrentToughness => _currentToughness;
+    public float CurrentToughness => _currentToughness + _actionToughnessBonus;
     public float CurrentPoise => _currentPoise;
     public float MaxPoise => maxPoise;
     public bool IsDead => _isDead;
@@ -53,6 +64,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         _currentHp = maxHp;
         _currentToughness = baseToughness;
+        _actionToughnessBonus = 0f;
         _currentPoise = maxPoise;
 
         if (hitFlash == null)
@@ -62,6 +74,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             staggerReceiver = GetComponent<EnemyStaggerReceiver>();
 
         _staggerable = GetComponent<IStaggerable>();
+        _rb = GetComponent<Rigidbody2D>();
 
         OnHpChanged?.Invoke(_currentHp, maxHp);
         OnPoiseChanged?.Invoke(_currentPoise, maxPoise);
@@ -127,6 +140,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         _currentToughness += amount;
     }
 
+    /// <summary>
+    /// 行为期间的额外韧性加成（例如 Boss 攻击前摇霸体）。
+    /// </summary>
+    public void SetActionToughnessBonus(float amount)
+    {
+        _actionToughnessBonus = Mathf.Max(0f, amount);
+    }
+
     private void RecoverToughness()
     {
         if (_isDead)
@@ -159,13 +180,69 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     private void Die()
     {
+        if (_isDead)
+            return;
+
         _isDead = true;
+        SetActionToughnessBonus(0f);
+
+        DisableDeathCollisionAndMotion();
+        DisableExtraBehavioursOnDeath();
+
         OnDead?.Invoke();
-        Destroy(gameObject);
+
+        if (!destroyOnDeath)
+            return;
+
+        if (deathDestroyDelay <= 0f)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        if (_destroyRoutine != null)
+            StopCoroutine(_destroyRoutine);
+        _destroyRoutine = StartCoroutine(DestroyAfterDelay(deathDestroyDelay));
     }
 
     private void HandlePoiseBreak(Vector2 hitDirection)
     {
         _staggerable?.OnPoiseBreak(hitDirection);
+    }
+
+    private void DisableDeathCollisionAndMotion()
+    {
+        if (disableCollidersOnDeath)
+        {
+            var colliders = GetComponentsInChildren<Collider2D>(true);
+            foreach (var col in colliders)
+                col.enabled = false;
+        }
+
+        if (disableRigidbodySimulationOnDeath && _rb != null)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            _rb.simulated = false;
+        }
+    }
+
+    private void DisableExtraBehavioursOnDeath()
+    {
+        if (extraDisableOnDeath == null)
+            return;
+
+        foreach (var behaviour in extraDisableOnDeath)
+        {
+            if (behaviour == null || behaviour == this)
+                continue;
+
+            behaviour.enabled = false;
+        }
+    }
+
+    private IEnumerator DestroyAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        Destroy(gameObject);
     }
 }

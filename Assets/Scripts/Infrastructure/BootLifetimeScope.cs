@@ -8,7 +8,8 @@ using VContainer.Unity;
 /// </summary>
 public class BootLifetimeScope : LifetimeScope
 {
-    // 提供一个全局访问点，方便后续切场景时把它作为父容器传递下去。
+    [SerializeField] private ItemDatabase itemDatabase;
+
     public static BootLifetimeScope Instance { get; private set; }
 
     protected override void Awake()
@@ -35,8 +36,12 @@ public class BootLifetimeScope : LifetimeScope
         builder.Register<SceneFlowService>(Lifetime.Singleton);
         builder.Register<PlayerStateService>(Lifetime.Singleton);
         builder.Register<InventoryService>(Lifetime.Singleton);
+        builder.Register<ProgressService>(Lifetime.Singleton);
+        builder.Register<SaveService>(Lifetime.Singleton);
 
-        // 注册启动入口。容器准备好后会自动执行 BootEntryPoint。
+        if (itemDatabase != null)
+            builder.RegisterInstance(itemDatabase);
+
         builder.RegisterEntryPoint<BootEntryPoint>();
     }
 }

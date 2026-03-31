@@ -547,20 +547,42 @@ public class InventoryService
     private void RecalculateEquipment()
     {
         var allModifiers = new List<StatModifier>();
+        var allAbilities = new HashSet<PlayerAbility>();
 
         foreach (var weapon in _weaponSlots)
             if (weapon is WeaponDefinition w)
-                allModifiers.AddRange(w.statBonuses);
+            {
+                if (w.statBonuses != null)
+                    allModifiers.AddRange(w.statBonuses);
+                AddAbilities(allAbilities, w.grantedAbilities);
+            }
 
         foreach (var armor in _armorSlots)
             if (armor is ArmorDefinition a)
-                allModifiers.AddRange(a.statBonuses);
+            {
+                if (a.statBonuses != null)
+                    allModifiers.AddRange(a.statBonuses);
+                AddAbilities(allAbilities, a.grantedAbilities);
+            }
 
         for (int i = 0; i < UnlockedAccessorySlots; i++)
             if (_accessorySlots[i] is AccessoryDefinition acc)
-                allModifiers.AddRange(acc.statBonuses);
+            {
+                if (acc.statBonuses != null)
+                    allModifiers.AddRange(acc.statBonuses);
+                AddAbilities(allAbilities, acc.grantedAbilities);
+            }
 
-        _playerState.RecalculateEquipment(allModifiers);
+        _playerState.RecalculateEquipment(allModifiers, allAbilities);
+    }
+
+    private static void AddAbilities(HashSet<PlayerAbility> target, PlayerAbility[] source)
+    {
+        if (target == null || source == null) return;
+
+        foreach (var ability in source)
+            if (ability != PlayerAbility.None)
+                target.Add(ability);
     }
 
     // ── Helpers ──
@@ -571,6 +593,118 @@ public class InventoryService
             if (_slots[i].IsEmpty)
                 return i;
         return -1;
+    }
+
+    // ── Save / Load ──
+
+    public InventorySaveData ExportSaveData()
+    {
+        var data = new InventorySaveData
+        {
+            bagSlots = new SlotSaveData[InventorySize],
+            weaponSlotItemIds = new string[WeaponSlotCount],
+            armorSlotItemIds = new string[ArmorSlotCount],
+            accessorySlotItemIds = new string[AccessorySlotCount],
+            quickSlot = new SlotSaveData(),
+            unlockedAccessorySlots = UnlockedAccessorySlots
+        };
+
+        for (int i = 0; i < InventorySize; i++)
+        {
+            data.bagSlots[i] = new SlotSaveData
+            {
+                itemId = _slots[i].IsEmpty ? null : _slots[i].Item.itemId,
+                count = _slots[i].Count
+            };
+        }
+
+        for (int i = 0; i < WeaponSlotCount; i++)
+            data.weaponSlotItemIds[i] = _weaponSlots[i] != null ? _weaponSlots[i].itemId : null;
+
+        for (int i = 0; i < ArmorSlotCount; i++)
+            data.armorSlotItemIds[i] = _armorSlots[i] != null ? _armorSlots[i].itemId : null;
+
+        for (int i = 0; i < AccessorySlotCount; i++)
+            data.accessorySlotItemIds[i] = _accessorySlots[i] != null ? _accessorySlots[i].itemId : null;
+
+        data.quickSlot.itemId = _quickSlot.IsEmpty ? null : _quickSlot.Item.itemId;
+        data.quickSlot.count = _quickSlot.Count;
+
+        return data;
+    }
+
+    public void ImportSaveData(InventorySaveData data, ItemDatabase itemDb)
+    {
+        if (data == null || itemDb == null) return;
+
+        for (int i = 0; i < InventorySize; i++)
+            _slots[i].Clear();
+
+        for (int i = 0; i < WeaponSlotCount; i++)
+            _weaponSlots[i] = null;
+
+        for (int i = 0; i < ArmorSlotCount; i++)
+            _armorSlots[i] = null;
+
+        for (int i = 0; i < AccessorySlotCount; i++)
+            _accessorySlots[i] = null;
+
+        _quickSlot.Clear();
+
+        if (data.bagSlots != null)
+        {
+            int count = System.Math.Min(data.bagSlots.Length, InventorySize);
+            for (int i = 0; i < count; i++)
+            {
+                var slot = data.bagSlots[i];
+                if (string.IsNullOrEmpty(slot?.itemId)) continue;
+
+                var item = itemDb.FindById(slot.itemId);
+                if (item == null) continue;
+
+                _slots[i].Item = item;
+                _slots[i].Count = slot.count;
+            }
+        }
+
+        if (data.weaponSlotItemIds != null)
+        {
+            int count = System.Math.Min(data.weaponSlotItemIds.Length, WeaponSlotCount);
+            for (int i = 0; i < count; i++)
+                _weaponSlots[i] = itemDb.FindById(data.weaponSlotItemIds[i]);
+        }
+
+        if (data.armorSlotItemIds != null)
+        {
+            int count = System.Math.Min(data.armorSlotItemIds.Length, ArmorSlotCount);
+            for (int i = 0; i < count; i++)
+                _armorSlots[i] = itemDb.FindById(data.armorSlotItemIds[i]);
+        }
+
+        if (data.accessorySlotItemIds != null)
+        {
+            int count = System.Math.Min(data.accessorySlotItemIds.Length, AccessorySlotCount);
+            for (int i = 0; i < count; i++)
+                _accessorySlots[i] = itemDb.FindById(data.accessorySlotItemIds[i]);
+        }
+
+        if (data.quickSlot != null && !string.IsNullOrEmpty(data.quickSlot.itemId))
+        {
+            var qItem = itemDb.FindById(data.quickSlot.itemId);
+            if (qItem != null)
+            {
+                _quickSlot.Item = qItem;
+                _quickSlot.Count = data.quickSlot.count;
+            }
+        }
+
+        UnlockedAccessorySlots = data.unlockedAccessorySlots > 0
+            ? data.unlockedAccessorySlots
+            : DefaultUnlockedAccessorySlots;
+
+        RecalculateEquipment();
+        OnInventoryChanged?.Invoke();
+        OnEquipmentChanged?.Invoke();
     }
 
     // ── Reset ──

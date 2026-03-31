@@ -373,6 +373,7 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  itemDatabase: {fileID: 11400000, guid: 7e65bf13a952281449c1986a557f4d53, type: 2}
 --- !u!4 &1543047943
 Transform:
   m_ObjectHideFlags: 0

@@ -1,0 +1,18 @@
+﻿# Prefab Structure
+# Prefab Name: Checkpoint
+# Asset Path: Assets/Prefabs/Room/Checkpoint.prefab
+# Export Time: 2026-03-31 19:32:03
+
+Checkpoint
+   ├─ @Transform
+   ├─ @Checkpoint
+   ├─ @BoxCollider2D isTrigger=True
+   ├─ Visual
+   │  ├─ @Transform
+   │  ├─ @SortingGroup
+   │  └─ TestSprite
+   │     ├─ @Transform
+   │     └─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
+   └─ Collider
+      ├─ @Transform
+      └─ @BoxCollider2D isTrigger=True

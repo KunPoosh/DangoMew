@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: MiniBoss
 # Asset Path: Assets/Prefabs/Boss/MiniBoss.prefab
-# Export Time: 2026-03-25 15:35:20
+# Export Time: 2026-03-31 19:32:03
 
 MiniBoss
    ├─ @Transform

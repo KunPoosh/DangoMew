@@ -3,20 +3,25 @@ using UnityEngine;
 
 /// <summary>
 /// Boss 行为控制器。
-/// 当前包含追击、近战攻击、冲刺攻击，以及受击后的硬直/重击/击破状态。
+/// 结构与 EnemyController 保持一致：移动决策 + 反应状态 + 技能协程。
 /// </summary>
 public class BossController : MonoBehaviour, IStaggerable
 {
-    private enum BossState
+    private enum ReactionState
+    {
+        Normal,
+        Stagger,
+        HeavyStagger,
+        PoiseBreak
+    }
+
+    private enum ActionState
     {
         Idle,
         Chase,
         MeleeAttack,
         DashAttack,
         Recover,
-        Stagger,
-        HeavyStagger,
-        PoiseBreak,
         Dead
     }
 
@@ -24,8 +29,8 @@ public class BossController : MonoBehaviour, IStaggerable
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform visualRoot;
     [SerializeField] private Transform player;
-    [SerializeField] private BossHealth bossHealth;
-    [SerializeField] private BossKnockback bossKnockback;
+    [SerializeField] private EnemyHealth combatHealth;
+    [SerializeField] private EnemyKnockback knockback;
 
     [Header("Move")]
     [SerializeField] private float moveSpeed = 2.5f;
@@ -42,7 +47,8 @@ public class BossController : MonoBehaviour, IStaggerable
     [SerializeField] private float meleeWindup = 0.35f;
     [SerializeField] private float meleeRecover = 0.4f;
     [SerializeField] private float meleeToughnessBonus = 10f;
-    [SerializeField] private Transform meleePoint;
+    [SerializeField] private float meleeForwardOffset = 1.6f;
+    [SerializeField] private float meleeHeightOffset = 0.5f;
 
     [Header("Dash Attack")]
     [SerializeField] private int dashDamage = 1;
@@ -54,8 +60,6 @@ public class BossController : MonoBehaviour, IStaggerable
     [SerializeField] private float dashRecover = 0.6f;
     [SerializeField] private float dashCooldown = 3.5f;
     [SerializeField] private float dashToughnessBonus = 16f;
-
-    [Header("Contact Damage")]
     [SerializeField] private float dashHitCooldown = 0.3f;
 
     [Header("Reaction")]
@@ -68,13 +72,15 @@ public class BossController : MonoBehaviour, IStaggerable
     [SerializeField] private float heavyStaggerHitStopDuration = 0.09f;
     [SerializeField] private float poiseBreakHitStopDuration = 0.14f;
 
-    [SerializeField] private float meleeForwardOffset = 1.6f;
-    [SerializeField] private float meleeHeightOffset = 0.5f;
+    [Header("Safety")]
+    [SerializeField] private bool autoDisableEnemyController = true;
 
-    private BossState _state = BossState.Idle;
+    private ActionState _actionState = ActionState.Idle;
+    private ReactionState _reactionState = ReactionState.Normal;
     private bool _isFacingRight = true;
     private bool _isBusy;
     private bool _isDashing;
+    private bool _isDead;
     private float _lastDashTime = -999f;
     private float _lastDashHitTime = -999f;
     private float _reactionTimer;
@@ -84,8 +90,8 @@ public class BossController : MonoBehaviour, IStaggerable
     private void Reset()
     {
         rb = GetComponent<Rigidbody2D>();
-        bossHealth = GetComponent<BossHealth>();
-        bossKnockback = GetComponent<BossKnockback>();
+        combatHealth = GetComponent<EnemyHealth>();
+        knockback = GetComponent<EnemyKnockback>();
     }
 
     private void Awake()
@@ -96,37 +102,42 @@ public class BossController : MonoBehaviour, IStaggerable
         if (visualRoot == null)
             visualRoot = transform;
 
-        if (bossHealth == null)
-            bossHealth = GetComponent<BossHealth>();
+        if (combatHealth == null)
+            combatHealth = GetComponent<EnemyHealth>();
 
-        if (bossKnockback == null)
-            bossKnockback = GetComponent<BossKnockback>();
+        if (knockback == null)
+            knockback = GetComponent<EnemyKnockback>();
+
+        if (autoDisableEnemyController)
+        {
+            var conflict = GetComponent<EnemyController>();
+            if (conflict != null && conflict.enabled)
+            {
+                conflict.enabled = false;
+                Debug.LogWarning($"[BossController] Disabled EnemyController on '{name}' to avoid movement conflicts.");
+            }
+        }
     }
 
     private void OnEnable()
     {
-        if (bossHealth != null)
-        {
-            bossHealth.OnDead += HandleDead;
-        }
+        _isDead = false;
+
+        if (combatHealth != null)
+            combatHealth.OnDead += HandleDead;
+
+        TryResolvePlayer();
     }
 
     private void OnDisable()
     {
-        if (bossHealth != null)
-        {
-            bossHealth.OnDead -= HandleDead;
-        }
+        if (combatHealth != null)
+            combatHealth.OnDead -= HandleDead;
     }
 
-    private void Start()
+    public void SetPlayer(Transform target)
     {
-        if (player == null)
-        {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-                player = playerObj.transform;
-        }
+        player = target;
     }
 
     private void Update()
@@ -137,10 +148,10 @@ public class BossController : MonoBehaviour, IStaggerable
 
     private void FixedUpdate()
     {
-        if (_state == BossState.Dead)
+        if (_isDead || _actionState == ActionState.Dead)
             return;
 
-        if (bossKnockback != null && bossKnockback.IsInKnockback)
+        if (knockback != null && knockback.IsInKnockback)
             return;
 
         if (IsInReaction())
@@ -153,9 +164,12 @@ public class BossController : MonoBehaviour, IStaggerable
             return;
 
         if (player == null)
+            TryResolvePlayer();
+
+        if (player == null)
         {
             SetHorizontalVelocity(0f);
-            _state = BossState.Idle;
+            _actionState = ActionState.Idle;
             return;
         }
 
@@ -164,11 +178,21 @@ public class BossController : MonoBehaviour, IStaggerable
         if (distance > detectRange)
         {
             SetHorizontalVelocity(0f);
-            _state = BossState.Idle;
+            _actionState = ActionState.Idle;
             return;
         }
 
         DecideAction(distance);
+    }
+
+    private void TryResolvePlayer()
+    {
+        if (player != null)
+            return;
+
+        var playerController = FindFirstObjectByType<PlayerController>();
+        if (playerController != null)
+            player = playerController.transform;
     }
 
     private void UpdateReactionState()
@@ -177,23 +201,20 @@ public class BossController : MonoBehaviour, IStaggerable
             return;
 
         _reactionTimer -= Time.deltaTime;
-        if (_reactionTimer <= 0f)
-        {
-            if (_state == BossState.PoiseBreak)
-            {
-                _poiseBreakEndedThisFrame = true;
-            }
+        if (_reactionTimer > 0f)
+            return;
 
-            _reactionTimer = 0f;
-            _state = BossState.Idle;
-        }
+        if (_reactionState == ReactionState.PoiseBreak)
+            _poiseBreakEndedThisFrame = true;
+
+        _reactionTimer = 0f;
+        _reactionState = ReactionState.Normal;
+        _actionState = ActionState.Idle;
     }
 
     private bool IsInReaction()
     {
-        return _state == BossState.Stagger
-            || _state == BossState.HeavyStagger
-            || _state == BossState.PoiseBreak;
+        return _reactionState != ReactionState.Normal;
     }
 
     private void DecideAction(float distance)
@@ -201,7 +222,6 @@ public class BossController : MonoBehaviour, IStaggerable
         FaceToPlayerImmediate();
 
         bool canDash = Time.time >= _lastDashTime + dashCooldown;
-
         if (canDash && distance >= dashMinRange && distance <= detectRange)
         {
             StartActionRoutine(DashAttackRoutine());
@@ -214,7 +234,7 @@ public class BossController : MonoBehaviour, IStaggerable
             return;
         }
 
-        _state = BossState.Chase;
+        _actionState = ActionState.Chase;
         ChasePlayer();
     }
 
@@ -237,30 +257,26 @@ public class BossController : MonoBehaviour, IStaggerable
             return;
         }
 
-        bool faceRight = deltaX > 0f;
-        SetFacing(faceRight);
-
-        float dir = faceRight ? 1f : -1f;
+        float dir = Mathf.Sign(deltaX);
+        SetFacing(dir > 0f);
         SetHorizontalVelocity(dir * moveSpeed);
     }
 
     private IEnumerator MeleeAttackRoutine()
     {
         _isBusy = true;
-        _state = BossState.MeleeAttack;
+        _actionState = ActionState.MeleeAttack;
         SetHorizontalVelocity(0f);
-        bossHealth?.SetActionToughnessBonus(meleeToughnessBonus);
+        SetActionToughnessBonus(meleeToughnessBonus);
 
         FaceToPlayerImmediate();
-
         yield return new WaitForSeconds(meleeWindup);
 
         DoMeleeHit();
-
         yield return new WaitForSeconds(meleeRecover);
 
-        bossHealth?.SetActionToughnessBonus(0f);
-        _state = BossState.Recover;
+        SetActionToughnessBonus(0f);
+        _actionState = ActionState.Recover;
         _isBusy = false;
         _currentActionRoutine = null;
     }
@@ -275,7 +291,7 @@ public class BossController : MonoBehaviour, IStaggerable
             if (!hit.TryGetComponent<IDamageable>(out var damageable))
                 continue;
 
-            if (player == null || hit.transform != player)
+            if (!hit.GetComponentInParent<PlayerController>())
                 continue;
 
             Vector2 hitDirection = _isFacingRight ? Vector2.right : Vector2.left;
@@ -286,12 +302,11 @@ public class BossController : MonoBehaviour, IStaggerable
     private IEnumerator DashAttackRoutine()
     {
         _isBusy = true;
-        _state = BossState.DashAttack;
+        _actionState = ActionState.DashAttack;
         SetHorizontalVelocity(0f);
-        bossHealth?.SetActionToughnessBonus(dashToughnessBonus);
+        SetActionToughnessBonus(dashToughnessBonus);
 
         FaceToPlayerImmediate();
-
         yield return new WaitForSeconds(dashWindup);
 
         _lastDashTime = Time.time;
@@ -299,54 +314,28 @@ public class BossController : MonoBehaviour, IStaggerable
 
         float dir = _isFacingRight ? 1f : -1f;
         rb.linearVelocity = new Vector2(dir * dashSpeed, rb.linearVelocity.y);
-
         yield return new WaitForSeconds(dashDuration);
 
         _isDashing = false;
         SetHorizontalVelocity(0f);
-
         yield return new WaitForSeconds(dashRecover);
 
-        bossHealth?.SetActionToughnessBonus(0f);
-        _state = BossState.Recover;
+        SetActionToughnessBonus(0f);
+        _actionState = ActionState.Recover;
         _isBusy = false;
         _currentActionRoutine = null;
     }
 
-    private void HandleDead()
-    {
-        StopCurrentAction();
-
-        _state = BossState.Dead;
-        _isBusy = false;
-        _isDashing = false;
-
-        SetHorizontalVelocity(0f);
-
-        Collider2D[] colliders = GetComponents<Collider2D>();
-        foreach (var col in colliders)
-        {
-            col.enabled = false;
-        }
-
-        rb.simulated = false;
-        gameObject.SetActive(false);
-    }
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!_isDashing)
-            return;
-
-        TryDashDamage(collision.collider);
+        if (_isDashing)
+            TryDashDamage(collision.collider);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!_isDashing)
-            return;
-
-        TryDashDamage(other);
+        if (_isDashing)
+            TryDashDamage(other);
     }
 
     private void TryDashDamage(Collider2D other)
@@ -354,22 +343,21 @@ public class BossController : MonoBehaviour, IStaggerable
         if (Time.time < _lastDashHitTime + dashHitCooldown)
             return;
 
-        if (player == null || other.transform != player)
+        if (!other.GetComponentInParent<PlayerController>())
             return;
 
-        if (!other.TryGetComponent<IDamageable>(out var damageable))
+        IDamageable damageable = other.GetComponentInParent<IDamageable>();
+        if (damageable == null)
             return;
 
         Vector2 hitDirection = _isFacingRight ? Vector2.right : Vector2.left;
         damageable.TakeDamage(dashDamage, 0f, dashImpact, hitDirection);
-
         _lastDashHitTime = Time.time;
     }
 
     private Vector2 GetMeleeCenter()
     {
         float dir = _isFacingRight ? 1f : -1f;
-
         return new Vector2(
             transform.position.x + meleeForwardOffset * dir,
             transform.position.y + meleeHeightOffset
@@ -378,6 +366,9 @@ public class BossController : MonoBehaviour, IStaggerable
 
     private void SetHorizontalVelocity(float x)
     {
+        if (rb == null)
+            return;
+
         rb.linearVelocity = new Vector2(x, rb.linearVelocity.y);
     }
 
@@ -389,10 +380,99 @@ public class BossController : MonoBehaviour, IStaggerable
             _currentActionRoutine = null;
         }
 
-        bossHealth?.SetActionToughnessBonus(0f);
+        SetActionToughnessBonus(0f);
         _isBusy = false;
         _isDashing = false;
         SetHorizontalVelocity(0f);
+    }
+
+    private void HandleDead()
+    {
+        StopCurrentAction();
+        _isDead = true;
+        _actionState = ActionState.Dead;
+        _reactionState = ReactionState.Normal;
+        _reactionTimer = 0f;
+        _poiseBreakEndedThisFrame = false;
+
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+    }
+
+    private void FaceToPlayerImmediate()
+    {
+        if (player == null)
+            return;
+
+        float deltaX = player.position.x - transform.position.x;
+        if (Mathf.Abs(deltaX) <= 0.01f)
+            return;
+
+        SetFacing(deltaX > 0f);
+    }
+
+    private void SetFacing(bool faceRight)
+    {
+        _isFacingRight = faceRight;
+        if (visualRoot == null)
+            return;
+
+        Vector3 scale = visualRoot.localScale;
+        scale.x = Mathf.Abs(scale.x) * (_isFacingRight ? 1f : -1f);
+        visualRoot.localScale = scale;
+    }
+
+    private void SetActionToughnessBonus(float value)
+    {
+        if (combatHealth != null)
+            combatHealth.SetActionToughnessBonus(value);
+    }
+
+    public void OnStagger(Vector2 hitDirection)
+    {
+        if (_reactionState == ReactionState.HeavyStagger || _reactionState == ReactionState.PoiseBreak)
+            return;
+
+        StopCurrentAction();
+        _reactionState = ReactionState.Stagger;
+        _reactionTimer = Mathf.Max(_reactionTimer, staggerDuration);
+        knockback?.PlayKnockback(hitDirection);
+        HitStopManager.Instance?.Play(staggerHitStopDuration);
+    }
+
+    public void OnHeavyStagger(Vector2 hitDirection)
+    {
+        if (_reactionState == ReactionState.PoiseBreak)
+            return;
+
+        StopCurrentAction();
+        _reactionState = ReactionState.HeavyStagger;
+        _reactionTimer = heavyStaggerDuration;
+        knockback?.PlayHeavyKnockback(hitDirection);
+        HitStopManager.Instance?.Play(heavyStaggerHitStopDuration);
+    }
+
+    public void OnPoiseBreak(Vector2 hitDirection)
+    {
+        StopCurrentAction();
+        _reactionState = ReactionState.PoiseBreak;
+        _reactionTimer = poiseBreakDuration;
+        knockback?.PlayPoiseBreakKnockback(hitDirection);
+        HitStopManager.Instance?.Play(poiseBreakHitStopDuration);
+    }
+
+    public bool IsInPoiseBreak()
+    {
+        return _reactionState == ReactionState.PoiseBreak;
+    }
+
+    public bool ConsumePoiseBreakEnded()
+    {
+        if (!_poiseBreakEndedThisFrame)
+            return false;
+
+        _poiseBreakEndedThisFrame = false;
+        return true;
     }
 
     private void OnDrawGizmos()
@@ -404,91 +484,6 @@ public class BossController : MonoBehaviour, IStaggerable
         Gizmos.DrawWireSphere(transform.position, dashMinRange);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(GetMeleeCenterForGizmos(), meleeRadius);
-    }
-
-    private void FaceToPlayerImmediate()
-    {
-        if (player == null)
-            return;
-
-        float deltaX = player.position.x - transform.position.x;
-
-        if (Mathf.Abs(deltaX) <= 0.01f)
-            return;
-
-        SetFacing(deltaX > 0f);
-    }
-
-    private void SetFacing(bool faceRight)
-    {
-        _isFacingRight = faceRight;
-
-        if (visualRoot == null)
-            return;
-
-        Vector3 scale = visualRoot.localScale;
-        scale.x = Mathf.Abs(scale.x) * (_isFacingRight ? 1f : -1f);
-        visualRoot.localScale = scale;
-    }
-
-    private Vector2 GetMeleeCenterForGizmos()
-    {
-        float dir = _isFacingRight ? 1f : -1f;
-
-        return new Vector2(
-            transform.position.x + meleeForwardOffset * dir,
-            transform.position.y + meleeHeightOffset
-        );
-    }
-
-    public void OnStagger(Vector2 hitDirection)
-    {
-        if (_state == BossState.HeavyStagger || _state == BossState.PoiseBreak)
-            return;
-
-        StopCurrentAction();
-
-        _state = BossState.Stagger;
-        _reactionTimer = Mathf.Max(_reactionTimer, staggerDuration);
-        bossKnockback?.PlayKnockback(hitDirection);
-        HitStopManager.Instance?.Play(staggerHitStopDuration);
-    }
-
-    public void OnHeavyStagger(Vector2 hitDirection)
-    {
-        if (_state == BossState.PoiseBreak)
-            return;
-
-        StopCurrentAction();
-
-        _state = BossState.HeavyStagger;
-        _reactionTimer = heavyStaggerDuration;
-        bossKnockback?.PlayHeavyKnockback(hitDirection);
-        HitStopManager.Instance?.Play(heavyStaggerHitStopDuration);
-    }
-
-    public void OnPoiseBreak(Vector2 hitDirection)
-    {
-        StopCurrentAction();
-
-        _state = BossState.PoiseBreak;
-        _reactionTimer = poiseBreakDuration;
-        bossKnockback?.PlayPoiseBreakKnockback(hitDirection);
-        HitStopManager.Instance?.Play(poiseBreakHitStopDuration);
-    }
-
-    public bool IsInPoiseBreak()
-    {
-        return _state == BossState.PoiseBreak;
-    }
-
-    public bool ConsumePoiseBreakEnded()
-    {
-        if (!_poiseBreakEndedThisFrame)
-            return false;
-
-        _poiseBreakEndedThisFrame = false;
-        return true;
+        Gizmos.DrawWireSphere(GetMeleeCenter(), meleeRadius);
     }
 }

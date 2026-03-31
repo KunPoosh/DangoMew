@@ -274,7 +274,7 @@ SortingGroup:
   m_GameObject: {fileID: 3664922020698143871}
   m_Enabled: 1
   m_SortingLayerID: 1283581843
-  m_SortingLayer: 2
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &4140840838141820801
@@ -960,6 +960,22 @@ PrefabInstance:
     - target: {fileID: 7561084195042249527, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.0024461092
+      objectReference: {fileID: 0}
+    - target: {fileID: 7841747771204844676, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.028896365
+      objectReference: {fileID: 0}
+    - target: {fileID: 7841747771204844676, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7841747771204844676, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.9995824
+      objectReference: {fileID: 0}
+    - target: {fileID: 7841747771204844676, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 536.688
       objectReference: {fileID: 0}
     - target: {fileID: 8339062646671983831, guid: b9ba30f69ca5a08478cfff29ec7fcdba, type: 3}
       propertyPath: m_LocalRotation.w

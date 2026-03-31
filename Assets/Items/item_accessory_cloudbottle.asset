@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f89e95577128a489197b8c8559d6be, type: 3}
+  m_Name: item_accessory_cloudbottle
+  m_EditorClassIdentifier: 
+  itemId: item_accessory_cloudbottle
+  itemName: "\u6D4B\u8BD5\u9970\u54C1-\u4E91\u6735\u74F6"
+  description: "\u80FD\u4E8C\u6BB5\u8DF3\uFF01"
+  icon: {fileID: -6159920166541596442, guid: fb9930b9610868e4eafcd744674649d2, type: 3}
+  itemType: 3
+  rarity: 0
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 0.1
+  statBonuses:
+  - stat: 0
+    value: 10
+  grantedAbilities: 01000000

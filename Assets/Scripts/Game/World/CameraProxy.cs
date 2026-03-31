@@ -1,47 +1,34 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 /// <summary>
-/// 摄像机代理目标。瞬时追踪玩家位置，同时被房间边界约束（考虑视口尺寸）。
-/// CinemachineCamera 的 Follow 目标设为本对象，由 Follow Damping 提供平滑感。
-/// 房间切换时仅更新边界引用，代理瞬移到新合法位置，主摄像机平滑追过来。
+/// 摄像机代理。自身挂载 Camera + CinemachineBrain，由独立的 ProxyVCam
+/// (CinemachineCamera + CinemachineConfiner2D) 驱动位置，始终处于房间边界内的合法位置。
+/// 主 CinemachineCamera 追踪本对象实现平滑跟随，房间切换时主摄像头无感知地过渡。
+/// 每帧同步主摄像头的宽高比，确保 Confiner2D 计算的视口内缩与实际渲染一致。
 /// </summary>
-[DefaultExecutionOrder(-50)]
 public class CameraProxy : MonoBehaviour
 {
-    [SerializeField] private Transform target;
+    [SerializeField] private CinemachineConfiner2D confiner;
     [SerializeField] private Camera mainCamera;
 
-    private Collider2D _boundary;
+    private Camera _proxyCamera;
 
-    public void SetTarget(Transform t) => target = t;
-
-    public void SetBoundary(Collider2D boundary)
+    private void Awake()
     {
-        _boundary = boundary;
+        _proxyCamera = GetComponent<Camera>();
     }
 
     private void LateUpdate()
     {
-        if (target == null) return;
+        if (_proxyCamera != null && mainCamera != null)
+            _proxyCamera.aspect = mainCamera.aspect;
+    }
 
-        Vector3 pos = target.position;
-
-        if (_boundary != null && mainCamera != null)
-        {
-            Bounds bounds = _boundary.bounds;
-            float halfH = mainCamera.orthographicSize;
-            float halfW = halfH * mainCamera.aspect;
-
-            float minX = bounds.min.x + halfW;
-            float maxX = bounds.max.x - halfW;
-            float minY = bounds.min.y + halfH;
-            float maxY = bounds.max.y - halfH;
-
-            pos.x = minX > maxX ? bounds.center.x : Mathf.Clamp(pos.x, minX, maxX);
-            pos.y = minY > maxY ? bounds.center.y : Mathf.Clamp(pos.y, minY, maxY);
-        }
-
-        pos.z = transform.position.z;
-        transform.position = pos;
+    public void SetBoundary(Collider2D boundary)
+    {
+        if (confiner == null) return;
+        confiner.BoundingShape2D = boundary;
+        confiner.InvalidateBoundingShapeCache();
     }
 }

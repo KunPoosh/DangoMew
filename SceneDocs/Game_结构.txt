@@ -1,15 +1,22 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Game/Game.unity
 # Scene Name: Game
-# Export Time: 2026-03-25 15:35:24
+# Export Time: 2026-03-31 19:31:59
 
-[Root Count] 12
+[Root Count] 16
 
+CameraProxy
+│  ├─ @Transform
+│  ├─ @CameraProxy
+│  ├─ @Camera orthographic=True size=6
+│  ├─ @UniversalAdditionalCameraData
+│  └─ @CinemachineBrain
 Canvas
 │  ├─ @Transform
 │  ├─ @Canvas renderMode=ScreenSpaceOverlay
 │  ├─ @CanvasScaler
 │  ├─ @GraphicRaycaster
+│  ├─ @SortingGroup
 │  ├─ BossUIRoot
 │  │  ├─ @Transform
 │  │  ├─ @BossUIController
@@ -1512,7 +1519,9 @@ CinemachineCamera
 │  ├─ @Transform
 │  ├─ @CinemachineCamera
 │  └─ @CinemachineFollow
-DummyEnemy [PrefabInstance -> DummyEnemy] [Path: Assets/Prefabs/Enemy/DummyEnemy.prefab] [Not Expanded]
+EnemySpawner
+│  ├─ @Transform
+│  └─ @EnemySpawner
 EventSystem
 │  ├─ @Transform
 │  ├─ @EventSystem
@@ -1528,67 +1537,2584 @@ HitStopManager
 │  └─ @HitStopManager
 Level
 │  ├─ @Transform
-│  ├─ Visual
-│  │  └─ @Transform
-│  ├─ Collision
+│  ├─ RoomTemplate
 │  │  ├─ @Transform
-│  │  ├─ Ground
+│  │  ├─ @RoomController
+│  │  ├─ CameraBound
 │  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (1)
+│  │  │  └─ @PolygonCollider2D
+│  │  ├─ Tilemaps
 │  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (2)
+│  │  │  ├─ @Grid
+│  │  │  ├─ @SortingGroup
+│  │  │  ├─ platform
+│  │  │  │  └─ @Transform
+│  │  │  └─ Collision
+│  │  │     ├─ @Transform
+│  │  │     ├─ @Tilemap
+│  │  │     ├─ @TilemapRenderer
+│  │  │     ├─ @TilemapCollider2D
+│  │  │     ├─ @Rigidbody2D
+│  │  │     ├─ @CompositeCollider2D
+│  │  │     └─ @SortingGroup
+│  │  ├─ Visual
+│  │  │  └─ @Transform
+│  │  ├─ Connections
 │  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (4)
-│  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (3)
-│  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (5)
-│  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (6)
-│  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  ├─ Ground (7)
-│  │  │  ├─ @Transform
-│  │  │  ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │  │  └─ @BoxCollider2D
-│  │  └─ Ground (8)
-│  │     ├─ @Transform
-│  │     ├─ @SpriteRenderer sprite=方形 (1)_0 sortingLayer=Default order=0
-│  │     └─ @BoxCollider2D
-│  ├─ PatrolPoint
+│  │  │  └─ Door [PrefabInstance -> Door] [Path: Assets/Prefabs/Room/Door.prefab] [Not Expanded]
+│  │  ├─ SpawnPoints
+│  │  │  └─ @Transform
+│  │  └─ Interactables
+│  │     └─ @Transform
+│  ├─ RoomGrassland
 │  │  ├─ @Transform
-│  │  └─ Point1
+│  │  ├─ @RoomController
+│  │  ├─ CameraBound
+│  │  │  ├─ @Transform
+│  │  │  └─ @PolygonCollider2D
+│  │  ├─ Tilemaps
+│  │  │  ├─ @Transform
+│  │  │  ├─ @Grid
+│  │  │  ├─ @SortingGroup
+│  │  │  ├─ platform
+│  │  │  │  └─ @Transform
+│  │  │  └─ Collision
+│  │  │     ├─ @Transform
+│  │  │     ├─ @Tilemap
+│  │  │     ├─ @TilemapRenderer
+│  │  │     ├─ @TilemapCollider2D
+│  │  │     ├─ @Rigidbody2D
+│  │  │     ├─ @CompositeCollider2D
+│  │  │     └─ @SortingGroup
+│  │  ├─ Visual
+│  │  │  ├─ @Transform
+│  │  │  ├─ ParallaxCenter
+│  │  │  │  └─ @Transform
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ EndShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  └─ Background
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     └─ Grassland-End_0
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Grassland-End_0 sortingLayer=Default order=0
+│  │  │  │  ├─ SkyShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  └─ Background
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     └─ Grassland-Sky_0
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Grassland-Sky_0 sortingLayer=Default order=0
+│  │  │  │  ├─ FarShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  └─ Piot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_2_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_2_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_3_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Far_CaveStone_blur_mid_37_0 (1)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  ├─ MidShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  └─ Piot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_Grass_blur_mid_6_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Far_CaveStone_blur_mid_37_0 (3)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  └─ NearFoliage
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @ParallaxLayer
+│  │  │  │     ├─ @SortingGroup
+│  │  │  │     ├─ Grass
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SpriteGroupTint
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ GrassMid5 [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid3 [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid3 (4) [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid5 (1) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (1) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (3) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (4) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid3 (1) [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid3 (2) [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid2 [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid2 (4) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid2 (1) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid1 [PrefabInstance -> GrassMid1] [Path: Assets/Prefabs/Room/Grass/GrassMid1.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid2 (2) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (2) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (5) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (6) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid4 (7) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid5 (2) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │     │  ├─ GrassMid3 (3) [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │     │  └─ GrassMid2 (3) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │     └─ Plot
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ @SpriteGroupTint
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_8_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_8_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_1_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_39_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Vine_3
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Vine_3 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_25_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_25_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_StoneColumn_blur_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_StoneColumn_blur_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_7_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_7_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_1_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_1_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_4_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_4_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_4_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_5_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_5_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_6_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_6_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_3_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_3_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_Grass_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_Grass_2_0 sortingLayer=Default order=0
+│  │  │  │        └─ Plot_Close_Grass_2_0 (1)
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Plot_Close_Grass_2_0 sortingLayer=Default order=0
+│  │  │  ├─ Midground
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ BackPiot
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  ├─ Plot_Close_Stone_5_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Stone_5_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Stone_1
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Stone_1 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_StoneColumn_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_StoneColumn_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_4_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_8_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_8_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_5_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_2_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_2_0 sortingLayer=Default order=0
+│  │  │  │  │  └─ Plot_Close_Grass_3_0
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  ├─ BackGrass
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  ├─ GrassMid1 (1) [PrefabInstance -> GrassMid1] [Path: Assets/Prefabs/Room/Grass/GrassMid1.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid4 [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid2 (1) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid5 [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid2 [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid4 (1) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid2 (1) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid5 (4) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  ├─ GrassMid2 (2) [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │  │  └─ GrassMid1 (2) [PrefabInstance -> GrassMid1] [Path: Assets/Prefabs/Room/Grass/GrassMid1.prefab] [Not Expanded]
+│  │  │  │  ├─ MaingroundTilemap
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @Grid
+│  │  │  │  │  ├─ GroundFull
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @Tilemap
+│  │  │  │  │  │  ├─ @TilemapRenderer
+│  │  │  │  │  │  └─ @SortingGroup
+│  │  │  │  │  ├─ GroundMain
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @Tilemap
+│  │  │  │  │  │  ├─ @TilemapRenderer
+│  │  │  │  │  │  └─ @SortingGroup
+│  │  │  │  │  └─ GroundTop
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @Tilemap
+│  │  │  │  │     ├─ @TilemapRenderer
+│  │  │  │  │     └─ @SortingGroup
+│  │  │  │  ├─ FrontPiot
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  ├─ Plot_Close_Grass_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_1_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_4_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_8_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_8_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_5_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_7_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_7_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Stone_2
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Stone_2 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_6_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_6_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Stone_5_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Stone_5_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_2_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_2_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Grass_8_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Grass_8_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_2_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_2_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_3_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_36_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_39_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_39_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │  │  └─ Plot_Close_StoneColumn_1_0
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     └─ @SpriteRenderer sprite=Plot_Close_StoneColumn_1_0 sortingLayer=Default order=0
+│  │  │  │  └─ GroundContactDarkening
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ Shadow
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ Shadow-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (4)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (5)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-point-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-point-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-point-1_0 (4)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-point-1_0 (5)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ Shadow-point-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ Shadow-point-1_0 (2)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │     └─ ForegroundGrass
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ Foreground_grass_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (11)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (12)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (13)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (14)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (15)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (16)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (17)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (19)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (20)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (18)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (6)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (7)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (8)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (9)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Foreground_grass_2_0 (10)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  │        └─ Foreground_grass_2_0 (21)
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Foreground_grass_2_0 sortingLayer=Default order=0
+│  │  │  ├─ Foreground
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ BottomShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  ├─ Grass
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  │  ├─ GrassMid5 [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid5 (1) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid5 (2) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid5 (3) [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid4 [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid4 (3) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid4 (2) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid4 (1) [PrefabInstance -> GrassMid4] [Path: Assets/Prefabs/Room/Grass/GrassMid4.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid3 [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid2 [PrefabInstance -> GrassMid2] [Path: Assets/Prefabs/Room/Grass/GrassMid2.prefab] [Not Expanded]
+│  │  │  │  │  │  ├─ GrassMid3 [PrefabInstance -> GrassMid3] [Path: Assets/Prefabs/Room/Grass/GrassMid3.prefab] [Not Expanded]
+│  │  │  │  │  │  └─ GrassMid5 [PrefabInstance -> GrassMid5] [Path: Assets/Prefabs/Room/Grass/GrassMid5.prefab] [Not Expanded]
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Stone_2
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Stone_2 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_StoneColumn_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_StoneColumn_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_6_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_6_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_4_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_4_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_4_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_4_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_1_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_1_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_2_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_3_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_5_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_23_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_23_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Close_CaveStone_36_0 (9)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  ├─ SideShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Piot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (8)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_5_0 (9)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_5_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_8_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_8_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Stone_blur_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Stone_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Stone_blur_1
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Stone_blur_1 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_StoneColumn_blur_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_StoneColumn_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_1_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_1_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_7_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_7_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_4_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_6_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_6_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_6_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_6_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_2_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Grass_blur_2_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Grass_blur_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Close_CaveStone_blur_3_0 (1)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  └─ TopShapes
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @ParallaxLayer
+│  │  │  │     ├─ @SpriteGroupTint
+│  │  │  │     └─ Piot
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ Plot_Far_StoneColumn_blur_mid_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_StoneColumn_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_1_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_1_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_1_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_3_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Grass_blur_mid_6_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Grass_blur_mid_6_0 sortingLayer=Default order=0
+│  │  │  │        └─ Plot_Far_CaveStone_blur_mid_3_0
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  ├─ Atmosphere
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  └─ Fog
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ EndShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (2)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ SkyShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ FarShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (2)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ MidShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ NearShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (3)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ MidgroundFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (4)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (1)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ BottomShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (4)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (5)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (1)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ SideShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (3)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     └─ TopShapesFog
+│  │  │  │        ├─ @Transform
+│  │  │  │        └─ @SortingGroup
+│  │  │  └─ FX
+│  │  │     └─ @Transform
+│  │  ├─ Connections
+│  │  │  └─ @Transform
+│  │  ├─ SpawnPoints
+│  │  │  └─ @Transform
+│  │  └─ Interactables
 │  │     ├─ @Transform
-│  │     ├─ LeftPoint
-│  │     │  └─ @Transform
-│  │     └─ RightPoint
-│  │        └─ @Transform
-│  └─ DoubleJumpPickup
+│  │     └─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│  ├─ RoomHallway
+│  │  ├─ @Transform
+│  │  ├─ @RoomController
+│  │  ├─ CameraBound
+│  │  │  ├─ @Transform
+│  │  │  └─ @PolygonCollider2D
+│  │  ├─ Tilemaps
+│  │  │  ├─ @Transform
+│  │  │  ├─ @Grid
+│  │  │  ├─ @SortingGroup
+│  │  │  ├─ platform
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ OneWayPlatform [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
+│  │  │  │  └─ OneWayPlatform (1) [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
+│  │  │  └─ Collision
+│  │  │     ├─ @Transform
+│  │  │     ├─ @Tilemap
+│  │  │     ├─ @TilemapRenderer
+│  │  │     ├─ @TilemapCollider2D
+│  │  │     ├─ @Rigidbody2D
+│  │  │     ├─ @CompositeCollider2D
+│  │  │     └─ @SortingGroup
+│  │  ├─ Visual
+│  │  │  ├─ @Transform
+│  │  │  ├─ ParallaxCenter
+│  │  │  │  └─ @Transform
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ EndShapes
+│  │  │  │  │  └─ @Transform
+│  │  │  │  ├─ SkyShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (8)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (15)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (16)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (17)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (18)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (19)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (20)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (9)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (12)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (13)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (14)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_3_0 (10)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Far_CaveStone_blur_mid_3_0 (11)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │  ├─ FarShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_13_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_13_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_13_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_13_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_23_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_23_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_15_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_15_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_15_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_15_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_35_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_37_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Far_CaveStone_blur_mid_39_0
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_39_0 sortingLayer=Default order=0
+│  │  │  │  ├─ MidShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @RoomClipTarget
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_22_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_22_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_11_0 (8)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_39_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_39_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_35_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_35_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_22_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_22_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Far_CaveStone_blur_mid_22_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_22_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (8)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (9)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (10)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (11)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (14)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (15)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (16)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (12)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (17)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (18)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (19)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (13)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (20)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Close_CaveStone_blur_37_0 (21)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  └─ NearFoliage
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @ParallaxLayer
+│  │  │  │     ├─ @SpriteGroupTint
+│  │  │  │     └─ Plot
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_18_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_4_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_4_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_4_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_4_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (6)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (7)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (8)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (9)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (10)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (6)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (12)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_15_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_35_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_35_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_35_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_35_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_35_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_35_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_35_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_35_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_36_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_3_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_3_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_3_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_3_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_39_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_39_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_39_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_22_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_22_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_39_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_39_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_16_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_20_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_20_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (5)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (7)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (8)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (9)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (10)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_37_0 (11)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_21_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_21_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_9_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_9_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_3_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_33_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_34_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_22_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_22_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Close_CaveStone_19_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │        └─ Plot_Close_CaveStone_19_0 (4)
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  ├─ Midground
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ BackPiot
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  ├─ Plot_Close_CaveStone_19_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_28_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_27_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_27_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_30_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_30_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_30_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_30_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_32
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_32 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_32 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_32 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_31
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_31 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_31 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_31 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (2)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (4)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (3)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (3)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (4)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (2)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (5)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (6)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_3
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_3 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_22_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_22_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_4_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_4_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_17_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_17_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_10_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_10_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_17_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_17_0 sortingLayer=Default order=0
+│  │  │  │  │  └─ Plot_Close_CaveStone_10_0
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     └─ @SpriteRenderer sprite=Plot_Close_CaveStone_10_0 sortingLayer=Default order=0
+│  │  │  │  ├─ MaingroundTilemap
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @Grid
+│  │  │  │  │  ├─ GroundFull
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @Tilemap
+│  │  │  │  │  │  ├─ @TilemapRenderer
+│  │  │  │  │  │  └─ @SortingGroup
+│  │  │  │  │  ├─ GroundMain
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @Tilemap
+│  │  │  │  │  │  ├─ @TilemapRenderer
+│  │  │  │  │  │  └─ @SortingGroup
+│  │  │  │  │  └─ GroundTop
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @Tilemap
+│  │  │  │  │     ├─ @TilemapRenderer
+│  │  │  │  │     └─ @SortingGroup
+│  │  │  │  ├─ FrontPiot
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @SortingGroup
+│  │  │  │  │  ├─ Plot_Close_CaveStone_38_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_38_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_19_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_19_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_33_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_9_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_9_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_30_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_30_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_22_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_22_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_26_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_26_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_28_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (2)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (3)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_23_0 (4)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_23_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (2)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (3)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (4)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_24_0 (5)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_24_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_18_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_18_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0 (2)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_1_0 (3)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_3
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_3 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_2_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_2_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_Vine_2_0 (1)
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_Vine_2_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_13_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_13_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_11_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_11_0 sortingLayer=Default order=0
+│  │  │  │  │  ├─ Plot_Close_CaveStone_16_0
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │  └─ Plot_Close_CaveStone_17_0
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     └─ @SpriteRenderer sprite=Plot_Close_CaveStone_17_0 sortingLayer=Default order=0
+│  │  │  │  └─ GroundContactDarkening
+│  │  │  │     ├─ @Transform
+│  │  │  │     └─ Shadouw
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ Shadow-1_0 (8)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-1_0 (10)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-1_0 (9)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (6)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (9)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (10)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (11)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (12)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (13)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (14)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (15)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (34)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (16)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (17)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (18)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (19)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (20)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (21)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (35)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (36)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (37)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (38)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (39)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (40)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (41)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (22)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (23)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (24)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (25)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (26)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (27)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (28)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (29)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (42)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (43)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (30)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (31)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (32)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (33)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (7)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Shadow-point-1_0 (8)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Shadow-point-1_0 sortingLayer=Default order=0
+│  │  │  │        └─ Shadow-1_0 (8)
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Shadow-1_0 sortingLayer=Default order=0
+│  │  │  ├─ Foreground
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ BottomShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Close_Vine_2_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_2_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_1_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_18_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_18_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_18_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_18_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_18_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_27_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_27_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_27_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_27_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_27_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_27_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_14_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_14_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_14_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_14_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_14_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_14_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_4_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_4_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_11_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_11_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_11_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_2_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_2_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_2_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_13_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_38_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_38_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_19_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_34_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_34_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_34_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_28_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_19_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_33_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_33_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_33_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_33_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_33_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_33_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_12_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_12_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_15_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_15_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_22_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_22_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_19_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_19_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_16_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_34_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_34_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (16)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (17)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (18)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (20)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (19)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (12)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (13)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (14)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (15)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (21)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (7)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (8)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (9)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (10)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (11)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_37_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Close_CaveStone_37_0 (5)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Close_CaveStone_37_0 sortingLayer=Default order=0
+│  │  │  │  ├─ SideShapes
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @ParallaxLayer
+│  │  │  │  │  ├─ @SpriteGroupTint
+│  │  │  │  │  └─ Plot
+│  │  │  │  │     ├─ @Transform
+│  │  │  │  │     ├─ @SortingGroup
+│  │  │  │  │     ├─ Plot_Close_Vine_blur_1_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_blur_1_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_blur_1_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_blur_1_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_blur_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_Vine_blur_3_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_Vine_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_18_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_18_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_18_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_23_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_23_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_23_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_23_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_23_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_3_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_3_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_3_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_22_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_22_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_28_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_28_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_28_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_28_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_19_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_19_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_19_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_19_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_12_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_12_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_14_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_14_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_16_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_16_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_16_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_16_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_16_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_13_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_13_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_13_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_34_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_34_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_34_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_36_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_36_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (1)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (2)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (3)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (4)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (5)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     ├─ Plot_Close_CaveStone_blur_37_0 (6)
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  │     └─ Plot_Close_CaveStone_blur_37_0 (7)
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        └─ @SpriteRenderer sprite=Plot_Close_CaveStone_blur_37_0 sortingLayer=Default order=0
+│  │  │  │  └─ TopShapes
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @ParallaxLayer
+│  │  │  │     ├─ @SpriteGroupTint
+│  │  │  │     └─ Plot
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_1_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_1_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_1_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_1_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_3
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_3 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_3 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_3 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_3 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_3 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_2_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_Vine_blur_mid_2_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_Vine_blur_mid_2_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_18_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_18_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_18_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_18_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_19_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_19_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_19_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_19_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_23_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_23_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_23_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_23_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_23_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_23_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_28_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_28_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_28_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_28_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_28_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_28_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_28_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_28_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_3_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_3_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_3_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_16_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_16_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_16_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_16_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_16_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_16_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_37_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_37_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_36_0
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_36_0 (1)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_36_0 (2)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_36_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_37_0 (3)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │        ├─ Plot_Far_CaveStone_blur_mid_37_0 (4)
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  │        └─ Plot_Far_CaveStone_blur_mid_37_0 (2)
+│  │  │  │           ├─ @Transform
+│  │  │  │           └─ @SpriteRenderer sprite=Plot_Far_CaveStone_blur_mid_37_0 sortingLayer=Default order=0
+│  │  │  ├─ Atmosphere
+│  │  │  │  ├─ @Transform
+│  │  │  │  └─ Fog
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ EndShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  └─ @SortingGroup
+│  │  │  │     ├─ SkyShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ @ParallaxLayer
+│  │  │  │     │  ├─ @RoomClipTarget
+│  │  │  │     │  ├─ fog-2_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (7)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ FarShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ @ParallaxLayer
+│  │  │  │     │  ├─ @RoomClipTarget
+│  │  │  │     │  ├─ fog-2_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (8)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (9)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (10)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ MidShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ @ParallaxLayer
+│  │  │  │     │  ├─ @RoomClipTarget
+│  │  │  │     │  ├─ fog-1_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (8)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-1_0 (9)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     ├─ NearShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ @ParallaxLayer
+│  │  │  │     │  ├─ fog-2_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (8)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (9)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ MidgroundFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ fog-1_0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (1)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (2)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (3)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (4)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-1_0 (5)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     ├─ BottomShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  ├─ @ParallaxLayer
+│  │  │  │     │  ├─ fog-1_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (8)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-1_0 (9)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-1_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (6)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (10)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (7)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (9)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  ├─ fog-2_0 (8)
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     │  └─ fog-2_0 (11)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     └─ @SpriteRenderer sprite=fog-2_0 sortingLayer=Default order=0
+│  │  │  │     ├─ SideShapesFog
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @SortingGroup
+│  │  │  │     │  └─ @ParallaxLayer
+│  │  │  │     └─ TopShapesFog
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @SortingGroup
+│  │  │  │        └─ @ParallaxLayer
+│  │  │  └─ FX
+│  │  │     └─ @Transform
+│  │  ├─ Connections
+│  │  │  └─ @Transform
+│  │  ├─ SpawnPoints
+│  │  │  ├─ @Transform
+│  │  │  ├─ SpawnPoint (5) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  ├─ SpawnPoint (2) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  └─ SpawnPoint (1) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  └─ Interactables
+│  │     └─ @Transform
+│  └─ RoomStart
 │     ├─ @Transform
-│     ├─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
-│     ├─ @CircleCollider2D
-│     └─ @DoubleJumpPickup
+│     ├─ @RoomController
+│     ├─ CameraBound
+│     │  ├─ @Transform
+│     │  └─ @PolygonCollider2D
+│     ├─ Tilemaps
+│     │  ├─ @Transform
+│     │  ├─ @Grid
+│     │  ├─ @SortingGroup
+│     │  ├─ platform
+│     │  │  ├─ @Transform
+│     │  │  ├─ OneWayPlatform [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
+│     │  │  └─ OneWayPlatform [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
+│     │  └─ Collision
+│     │     ├─ @Transform
+│     │     ├─ @Tilemap
+│     │     ├─ @TilemapRenderer
+│     │     ├─ @TilemapCollider2D
+│     │     ├─ @Rigidbody2D
+│     │     ├─ @CompositeCollider2D
+│     │     └─ @SortingGroup
+│     ├─ Visual
+│     │  └─ @Transform
+│     ├─ Connections
+│     │  ├─ @Transform
+│     │  └─ Door [PrefabInstance -> Door] [Path: Assets/Prefabs/Room/Door.prefab] [Not Expanded]
+│     ├─ SpawnPoints
+│     │  ├─ @Transform
+│     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  ├─ SpawnPoint (1) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  ├─ SpawnPoint (2) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  ├─ SpawnPoint (3) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     │  └─ SpawnPoint (4) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│     └─ Interactables
+│        ├─ @Transform
+│        └─ DoubleJumpPickup
+│           ├─ @Transform
+│           ├─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
+│           ├─ @CircleCollider2D
+│           └─ @DoubleJumpPickup
 Main Camera
 │  ├─ @Transform
-│  ├─ @Camera orthographic=True size=4.5
+│  ├─ @Camera orthographic=True size=6
 │  ├─ @AudioListener
 │  ├─ @UniversalAdditionalCameraData
 │  └─ @CinemachineBrain
 MiniBoss [PrefabInstance -> MiniBoss] [Path: Assets/Prefabs/Boss/MiniBoss.prefab] [Not Expanded]
 Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]
+ProxyVCam
+│  ├─ @Transform
+│  ├─ @CinemachineCamera
+│  ├─ @CinemachineFollow
+│  └─ @CinemachineConfiner2D
+RoomManager
+│  ├─ @Transform
+│  └─ @RoomManager
 WorldItemSpawner
+│  ├─ @Transform
+│  └─ @WorldItemSpawner
+_DEBUG
    ├─ @Transform
-   └─ @WorldItemSpawner
+   └─ @DebugStartingItemsGiver

@@ -21,6 +21,7 @@ public class EnemyController : MonoBehaviour, IStaggerable
     [SerializeField] private Transform rightPoint;
     [SerializeField] private Transform player;
     [SerializeField] private EnemyKnockback enemyKnockback;
+    [SerializeField] private EnemyHealth enemyHealth;
 
     [Header("Move")]
     [SerializeField] private float moveSpeed = 2f;
@@ -45,6 +46,7 @@ public class EnemyController : MonoBehaviour, IStaggerable
     private float _reactionTimer;
     private ReactionState _reactionState = ReactionState.Normal;
     private bool _poiseBreakEndedThisFrame;
+    private bool _isDead;
 
     private Vector2 _patrolOrigin;
     private float _patrolRadius;
@@ -54,6 +56,7 @@ public class EnemyController : MonoBehaviour, IStaggerable
     {
         rb = GetComponent<Rigidbody2D>();
         enemyKnockback = GetComponent<EnemyKnockback>();
+        enemyHealth = GetComponent<EnemyHealth>();
     }
 
     private void Awake()
@@ -66,16 +69,39 @@ public class EnemyController : MonoBehaviour, IStaggerable
 
         if (enemyKnockback == null)
             enemyKnockback = GetComponent<EnemyKnockback>();
+
+        if (enemyHealth == null)
+            enemyHealth = GetComponent<EnemyHealth>();
+    }
+
+    private void OnEnable()
+    {
+        _isDead = false;
+
+        if (enemyHealth != null)
+            enemyHealth.OnDead += HandleDead;
+    }
+
+    private void OnDisable()
+    {
+        if (enemyHealth != null)
+            enemyHealth.OnDead -= HandleDead;
     }
 
     private void Update()
     {
+        if (_isDead)
+            return;
+
         _poiseBreakEndedThisFrame = false;
         UpdateReactionState();
     }
 
     private void FixedUpdate()
     {
+        if (_isDead)
+            return;
+
         if (enemyKnockback != null && enemyKnockback.IsInKnockback)
         {
             return;
@@ -249,5 +275,16 @@ public class EnemyController : MonoBehaviour, IStaggerable
 
         _poiseBreakEndedThisFrame = false;
         return true;
+    }
+
+    private void HandleDead()
+    {
+        _isDead = true;
+        _reactionTimer = 0f;
+        _reactionState = ReactionState.Normal;
+        _poiseBreakEndedThisFrame = false;
+
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
     }
 }

@@ -304,7 +304,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1373544673
   m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &1049125271647656339
@@ -587,6 +587,7 @@ MonoBehaviour:
   rightPoint: {fileID: 0}
   player: {fileID: 8824475392468109692, guid: ed71bfe3351ef4045baf369a77f3a70c, type: 3}
   enemyKnockback: {fileID: 4587340293565959430}
+  enemyHealth: {fileID: 0}
   moveSpeed: 1.3
   chaseSpeed: 1.5
   detectRange: 4
@@ -615,6 +616,11 @@ MonoBehaviour:
   maxPoise: 30
   toughnessRecoverRate: 20
   hitStopDuration: 0.05
+  destroyOnDeath: 1
+  deathDestroyDelay: 0
+  disableCollidersOnDeath: 1
+  disableRigidbodySimulationOnDeath: 1
+  extraDisableOnDeath: []
   hitFlash: {fileID: 2148231623280580696}
   staggerReceiver: {fileID: 7497630900033692454}
 --- !u!114 &2148231623280580696
@@ -704,6 +710,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8244677044614167483}
   - component: {fileID: 3205589211867683858}
+  - component: {fileID: 7652019868533326633}
   m_Layer: 7
   m_Name: VisualRoot
   m_TagString: Untagged
@@ -781,6 +788,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!210 &7652019868533326633
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6617391902454439206}
+  m_Enabled: 1
+  m_SortingLayerID: 1373544673
+  m_SortingLayer: 8
+  m_SortingOrder: 100
+  m_SortAtRoot: 0
 --- !u!1 &6672569403253141177
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,6 +886,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3101897539863164262}
   - component: {fileID: 4694745982051284685}
+  - component: {fileID: 6623285360311132332}
   m_Layer: 0
   m_Name: UIRoot
   m_TagString: Untagged
@@ -907,6 +927,18 @@ MonoBehaviour:
   hpFill: {fileID: 2613636077559854351}
   poiseFill: {fileID: 7092552115703257176}
   visibleDurationAfterHit: 3
+--- !u!210 &6623285360311132332
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7558476006497891977}
+  m_Enabled: 1
+  m_SortingLayerID: 1373544673
+  m_SortingLayer: 8
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &8794075611846714452
 GameObject:
   m_ObjectHideFlags: 0

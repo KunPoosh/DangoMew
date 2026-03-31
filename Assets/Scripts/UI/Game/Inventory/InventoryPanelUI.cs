@@ -31,20 +31,29 @@ public class InventoryPanelUI : MonoBehaviour
     [SerializeField] private GameObject contextMenuRoot;
     [SerializeField] private Button contextMenuDiscard;
 
+    [Header("Sub Menu")]
+    [SerializeField] private Button openSubMenuButton;
+    [SerializeField] private GameObject subMenuRoot;
+    [SerializeField] private Button continueButton;
+    [SerializeField] private Button backToMenuButton;
+
     private InventoryService _inventory;
+    private SceneFlowService _sceneFlow;
     private PlayerInputActions _inputActions;
 
     private ItemDefinition _heldItem;
     private int _heldCount;
     private bool _isOpen;
     private int _contextMenuSlotIndex = -1;
+    private bool _isSubMenuOpen;
 
     private bool IsHolding => _heldItem != null;
 
     [Inject]
-    public void Construct(InventoryService inventory)
+    public void Construct(InventoryService inventory, SceneFlowService sceneFlow)
     {
         _inventory = inventory;
+        _sceneFlow = sceneFlow;
     }
 
     private void Awake()
@@ -70,12 +79,31 @@ public class InventoryPanelUI : MonoBehaviour
 
         if (contextMenuDiscard != null)
             contextMenuDiscard.onClick.AddListener(OnContextMenuDiscard);
+        if (openSubMenuButton != null)
+            openSubMenuButton.onClick.AddListener(OnOpenSubMenuClicked);
+        if (continueButton != null)
+            continueButton.onClick.AddListener(OnSubMenuContinueClicked);
+        if (backToMenuButton != null)
+            backToMenuButton.onClick.AddListener(OnSubMenuBackToMenuClicked);
 
         panelRoot.SetActive(false);
         if (cursorItemRoot != null)
             cursorItemRoot.SetActive(false);
         HideContextMenu();
+        SetSubMenuVisible(false);
         _isOpen = false;
+    }
+
+    private void OnDestroy()
+    {
+        if (contextMenuDiscard != null)
+            contextMenuDiscard.onClick.RemoveListener(OnContextMenuDiscard);
+        if (openSubMenuButton != null)
+            openSubMenuButton.onClick.RemoveListener(OnOpenSubMenuClicked);
+        if (continueButton != null)
+            continueButton.onClick.RemoveListener(OnSubMenuContinueClicked);
+        if (backToMenuButton != null)
+            backToMenuButton.onClick.RemoveListener(OnSubMenuBackToMenuClicked);
     }
 
     private void OnEnable()
@@ -106,7 +134,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void Update()
     {
-        if (IsHolding && cursorItemRoot != null && cursorItemRoot.activeSelf)
+        if (IsHolding && !_isSubMenuOpen && cursorItemRoot != null && cursorItemRoot.activeSelf)
             cursorItemRoot.transform.position = Input.mousePosition;
     }
 
@@ -120,7 +148,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void OnQuickUse(InputAction.CallbackContext context)
     {
-        if (_isOpen) return;
+        if (_isOpen || _isSubMenuOpen) return;
         _inventory?.UseQuickSlot();
     }
 
@@ -128,6 +156,7 @@ public class InventoryPanelUI : MonoBehaviour
     {
         _isOpen = true;
         panelRoot.SetActive(true);
+        SetSubMenuVisible(false);
         ClearHeldItem();
         RefreshAll();
         Time.timeScale = 0f;
@@ -135,6 +164,8 @@ public class InventoryPanelUI : MonoBehaviour
 
     public void Close()
     {
+        SetSubMenuVisible(false);
+
         if (IsHolding)
         {
             if (!_inventory.AddItem(_heldItem, _heldCount))
@@ -151,6 +182,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     public void OnSortClicked()
     {
+        if (_isSubMenuOpen) return;
         _inventory?.SortInventory();
     }
 
@@ -163,7 +195,6 @@ public class InventoryPanelUI : MonoBehaviour
 
         if (item != null && cursorItemRoot != null)
         {
-            cursorItemRoot.SetActive(true);
             cursorItemIcon.sprite = item.icon;
 
             bool showCount = item.stackable && count > 1;
@@ -171,6 +202,7 @@ public class InventoryPanelUI : MonoBehaviour
             if (showCount) cursorItemCount.text = count.ToString();
 
             cursorItemRoot.transform.position = Input.mousePosition;
+            RefreshCursorVisual();
         }
         else
         {
@@ -182,8 +214,16 @@ public class InventoryPanelUI : MonoBehaviour
     {
         _heldItem = null;
         _heldCount = 0;
-        if (cursorItemRoot != null)
-            cursorItemRoot.SetActive(false);
+        RefreshCursorVisual();
+    }
+
+    private void RefreshCursorVisual()
+    {
+        if (cursorItemRoot == null)
+            return;
+
+        bool visible = _isOpen && !_isSubMenuOpen && IsHolding;
+        cursorItemRoot.SetActive(visible);
     }
 
     // ── Refresh ──
@@ -240,6 +280,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void HandleInventorySlotRightClicked(InventorySlotUI slot)
     {
+        if (_isSubMenuOpen) return;
         if (IsHolding) return;
         if (slot.CurrentItem == null) return;
 
@@ -249,6 +290,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void ShowContextMenu()
     {
+        if (_isSubMenuOpen) return;
         if (contextMenuRoot == null) return;
         contextMenuRoot.SetActive(true);
         contextMenuRoot.transform.position = Input.mousePosition;
@@ -263,6 +305,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void OnContextMenuDiscard()
     {
+        if (_isSubMenuOpen) return;
         if (_contextMenuSlotIndex < 0) return;
 
         var (item, count) = _inventory.TakeFromSlot(_contextMenuSlotIndex);
@@ -276,6 +319,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void HandleInventorySlotClicked(InventorySlotUI slot)
     {
+        if (_isSubMenuOpen) return;
         HideContextMenu();
         if (IsHolding)
         {
@@ -299,6 +343,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void HandleEquipmentSlotClicked(EquipmentSlotUI eqSlot)
     {
+        if (_isSubMenuOpen) return;
         HideContextMenu();
 
         if (eqSlot.Category == EquipSlotCategory.QuickUse)
@@ -365,6 +410,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void HandleSlotHoverEnter(InventorySlotUI slot)
     {
+        if (_isSubMenuOpen) return;
         if (IsHolding) return;
         if (slot.CurrentItem != null)
             tooltip.Show(slot.CurrentItem, Input.mousePosition);
@@ -372,6 +418,7 @@ public class InventoryPanelUI : MonoBehaviour
 
     private void HandleEquipSlotHoverEnter(EquipmentSlotUI eqSlot)
     {
+        if (_isSubMenuOpen) return;
         if (IsHolding) return;
         if (eqSlot.CurrentItem != null)
             tooltip.Show(eqSlot.CurrentItem, Input.mousePosition);
@@ -385,5 +432,38 @@ public class InventoryPanelUI : MonoBehaviour
     private void HandleSlotHoverExit(EquipmentSlotUI eqSlot)
     {
         tooltip.Hide();
+    }
+
+    // ── Sub Menu ──
+
+    private void OnOpenSubMenuClicked()
+    {
+        SetSubMenuVisible(true);
+    }
+
+    private void OnSubMenuContinueClicked()
+    {
+        SetSubMenuVisible(false);
+    }
+
+    private async void OnSubMenuBackToMenuClicked()
+    {
+        if (_sceneFlow == null)
+            return;
+
+        Close();
+        await _sceneFlow.LoadMainMenuAsync();
+    }
+
+    private void SetSubMenuVisible(bool visible)
+    {
+        _isSubMenuOpen = visible;
+
+        if (subMenuRoot != null)
+            subMenuRoot.SetActive(visible);
+
+        HideContextMenu();
+        tooltip.Hide();
+        RefreshCursorVisual();
     }
 }

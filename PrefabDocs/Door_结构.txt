@@ -1,0 +1,9 @@
+﻿# Prefab Structure
+# Prefab Name: Door
+# Asset Path: Assets/Prefabs/Room/Door.prefab
+# Export Time: 2026-03-31 19:32:03
+
+Door
+   ├─ @Transform
+   ├─ @BoxCollider2D isTrigger=True
+   └─ @RoomDoor

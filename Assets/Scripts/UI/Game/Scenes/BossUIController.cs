@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Boss 血条 UI 控制器。
-/// 负责监听 BossHealth 的数值变化，并同步到 HP/Poise UI。
+/// 负责监听战斗实体(EnemyHealth)的数值变化，并同步到 HP/Poise UI。
 /// </summary>
 public class BossUIController : MonoBehaviour
 {
@@ -18,7 +18,7 @@ public class BossUIController : MonoBehaviour
     [Header("Display")]
     [SerializeField] private string bossDisplayName = "Gate Keeper";
 
-    private BossHealth _bossHealth;
+    private EnemyHealth _bossHealth;
 
     private void Awake()
     {
@@ -36,7 +36,7 @@ public class BossUIController : MonoBehaviour
         UnbindBoss();
     }
 
-    public void BindBoss(BossHealth bossHealth)
+    public void BindBoss(EnemyHealth bossHealth)
     {
         UnbindBoss();
 

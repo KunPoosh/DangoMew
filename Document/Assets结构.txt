@@ -1,6 +1,6 @@
 # Auto-generated from: H:\program files\Unity\Project\DangoMew\Assets
-# Total files: 87
-# Total .cs files: 44
+# Total files: 425
+# Total .cs files: 71
 
 Assets
 ├─ 2D
@@ -14,6 +14,13 @@ Assets
 ├─ Art
 │  ├─ Animation
 │  │  └─ Jummi
+│  │     ├─ Attack
+│  │     │  └─ longsword
+│  │     │     ├─ AirAttack_0.anim
+│  │     │     ├─ AirAttack_1.anim
+│  │     │     ├─ GroundAttack_0.anim
+│  │     │     ├─ GroundAttack_1.anim
+│  │     │     └─ GroundAttack_2.anim
 │  │     ├─ idle
 │  │     │  ├─ idle_base.anim
 │  │     │  ├─ idle_ears.anim
@@ -30,12 +37,324 @@ Assets
 │  ├─ Characters
 │  │  └─ Player
 │  │     └─ Jummi-v1.2.psd
+│  ├─ front
+│  │  ├─ _思源黑体SourceHanSansCN-Bold SDF.asset
+│  │  ├─ _思源黑体SourceHanSansCN-Bold.otf
+│  │  └─ 思源黑体SourceHanSansCN-Medium.ttf
+│  ├─ Map
+│  │  ├─ Background
+│  │  │  ├─ Grassland-End.png
+│  │  │  ├─ Grassland-Sky.png
+│  │  │  └─ Room-Grassland-Sky.png
+│  │  ├─ Fog
+│  │  │  ├─ fog-1.png
+│  │  │  └─ fog-2.png
+│  │  ├─ ForegroundGrass
+│  │  │  ├─ Materials
+│  │  │  │  └─ Foreground_grass_1.mat
+│  │  │  ├─ Foreground_grass_1.png
+│  │  │  └─ Foreground_grass_2.png
+│  │  ├─ Garss
+│  │  │  ├─ Grass_4.png
+│  │  │  ├─ Grass_Blade_1.png
+│  │  │  ├─ Grass_Blade_2.png
+│  │  │  └─ Grass_Blade_3.png
+│  │  ├─ MainGround
+│  │  │  ├─ Pic
+│  │  │  │  ├─ Grassland-1.png
+│  │  │  │  ├─ Grassland-2.png
+│  │  │  │  ├─ Grassland-3.png
+│  │  │  │  ├─ Grassland-4.png
+│  │  │  │  ├─ Grassland-mid-1.png
+│  │  │  │  ├─ Land-1.png
+│  │  │  │  ├─ Land-2.png
+│  │  │  │  ├─ Land-3.png
+│  │  │  │  ├─ Land-4.png
+│  │  │  │  ├─ Land-mid-1.png
+│  │  │  │  ├─ Land-mid-2.png
+│  │  │  │  ├─ Land-mid-3.png
+│  │  │  │  ├─ Rock-1.png
+│  │  │  │  ├─ Rock-2.png
+│  │  │  │  ├─ Rock-3.png
+│  │  │  │  └─ Rock-4.png
+│  │  │  ├─ Grassland-1_0.asset
+│  │  │  ├─ Grassland-2_0.asset
+│  │  │  ├─ Grassland-3_0.asset
+│  │  │  ├─ Grassland-4_0.asset
+│  │  │  ├─ Grassland-mid-1_0.asset
+│  │  │  ├─ Land-1_0.asset
+│  │  │  ├─ Land-2_0.asset
+│  │  │  ├─ Land-3_0.asset
+│  │  │  ├─ Land-4_0.asset
+│  │  │  ├─ Land-mid-1_0.asset
+│  │  │  ├─ Land-mid-2_0.asset
+│  │  │  ├─ Land-mid-3_0.asset
+│  │  │  ├─ Rock-1_0.asset
+│  │  │  ├─ Rock-2_0.asset
+│  │  │  ├─ Rock-3_0.asset
+│  │  │  └─ Rock-4_0.asset
+│  │  ├─ Plot
+│  │  │  ├─ Close
+│  │  │  │  ├─ Plot_Close_CaveStone_1.png
+│  │  │  │  ├─ Plot_Close_CaveStone_10.png
+│  │  │  │  ├─ Plot_Close_CaveStone_11.png
+│  │  │  │  ├─ Plot_Close_CaveStone_12.png
+│  │  │  │  ├─ Plot_Close_CaveStone_13.png
+│  │  │  │  ├─ Plot_Close_CaveStone_14.png
+│  │  │  │  ├─ Plot_Close_CaveStone_15.png
+│  │  │  │  ├─ Plot_Close_CaveStone_16.png
+│  │  │  │  ├─ Plot_Close_CaveStone_17.png
+│  │  │  │  ├─ Plot_Close_CaveStone_18.png
+│  │  │  │  ├─ Plot_Close_CaveStone_19.png
+│  │  │  │  ├─ Plot_Close_CaveStone_2.png
+│  │  │  │  ├─ Plot_Close_CaveStone_20.png
+│  │  │  │  ├─ Plot_Close_CaveStone_21.png
+│  │  │  │  ├─ Plot_Close_CaveStone_22.png
+│  │  │  │  ├─ Plot_Close_CaveStone_23.png
+│  │  │  │  ├─ Plot_Close_CaveStone_24.png
+│  │  │  │  ├─ Plot_Close_CaveStone_25.png
+│  │  │  │  ├─ Plot_Close_CaveStone_26.png
+│  │  │  │  ├─ Plot_Close_CaveStone_27.png
+│  │  │  │  ├─ Plot_Close_CaveStone_28.png
+│  │  │  │  ├─ Plot_Close_CaveStone_29.png
+│  │  │  │  ├─ Plot_Close_CaveStone_3.png
+│  │  │  │  ├─ Plot_Close_CaveStone_30.png
+│  │  │  │  ├─ Plot_Close_CaveStone_31.png
+│  │  │  │  ├─ Plot_Close_CaveStone_32.png
+│  │  │  │  ├─ Plot_Close_CaveStone_33.png
+│  │  │  │  ├─ Plot_Close_CaveStone_34.png
+│  │  │  │  ├─ Plot_Close_CaveStone_35.png
+│  │  │  │  ├─ Plot_Close_CaveStone_36.png
+│  │  │  │  ├─ Plot_Close_CaveStone_37.png
+│  │  │  │  ├─ Plot_Close_CaveStone_38.png
+│  │  │  │  ├─ Plot_Close_CaveStone_39.png
+│  │  │  │  ├─ Plot_Close_CaveStone_4.png
+│  │  │  │  ├─ Plot_Close_CaveStone_5.png
+│  │  │  │  ├─ Plot_Close_CaveStone_6.png
+│  │  │  │  ├─ Plot_Close_CaveStone_7.png
+│  │  │  │  ├─ Plot_Close_CaveStone_8.png
+│  │  │  │  ├─ Plot_Close_CaveStone_9.png
+│  │  │  │  ├─ Plot_Close_Grass_1.png
+│  │  │  │  ├─ Plot_Close_Grass_2.png
+│  │  │  │  ├─ Plot_Close_Grass_3.png
+│  │  │  │  ├─ Plot_Close_Grass_4.png
+│  │  │  │  ├─ Plot_Close_Grass_5.png
+│  │  │  │  ├─ Plot_Close_Grass_6.png
+│  │  │  │  ├─ Plot_Close_Grass_7.png
+│  │  │  │  ├─ Plot_Close_Grass_8.png
+│  │  │  │  ├─ Plot_Close_Stone_1.png
+│  │  │  │  ├─ Plot_Close_Stone_2.png
+│  │  │  │  ├─ Plot_Close_Stone_3.png
+│  │  │  │  ├─ Plot_Close_Stone_4.png
+│  │  │  │  ├─ Plot_Close_Stone_5.png
+│  │  │  │  ├─ Plot_Close_StoneColumn_1.png
+│  │  │  │  ├─ Plot_Close_StoneColumn_2.png
+│  │  │  │  ├─ Plot_Close_Vine_1.png
+│  │  │  │  ├─ Plot_Close_Vine_2.png
+│  │  │  │  └─ Plot_Close_Vine_3.png
+│  │  │  ├─ CloseBlur
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_1.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_10.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_11.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_12.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_13.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_14.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_15.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_16.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_17.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_18.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_19.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_2.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_20.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_21.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_22.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_23.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_24.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_25.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_26.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_27.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_28.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_29.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_3.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_30.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_31.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_32.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_33.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_34.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_35.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_36.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_37.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_38.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_39.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_4.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_5.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_6.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_7.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_8.png
+│  │  │  │  ├─ Plot_Close_CaveStone_blur_9.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_1.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_2.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_3.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_4.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_5.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_6.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_7.png
+│  │  │  │  ├─ Plot_Close_Grass_blur_8.png
+│  │  │  │  ├─ Plot_Close_Stone_blur_1.png
+│  │  │  │  ├─ Plot_Close_Stone_blur_2.png
+│  │  │  │  ├─ Plot_Close_Stone_blur_3.png
+│  │  │  │  ├─ Plot_Close_Stone_blur_4.png
+│  │  │  │  ├─ Plot_Close_Stone_blur_5.png
+│  │  │  │  ├─ Plot_Close_StoneColumn_blur_1.png
+│  │  │  │  ├─ Plot_Close_StoneColumn_blur_2.png
+│  │  │  │  ├─ Plot_Close_Vine_blur_1.png
+│  │  │  │  ├─ Plot_Close_Vine_blur_2.png
+│  │  │  │  └─ Plot_Close_Vine_blur_3.png
+│  │  │  ├─ Far
+│  │  │  │  ├─ Plot_Far_CaveStone_1.png
+│  │  │  │  ├─ Plot_Far_CaveStone_10.png
+│  │  │  │  ├─ Plot_Far_CaveStone_11.png
+│  │  │  │  ├─ Plot_Far_CaveStone_12.png
+│  │  │  │  ├─ Plot_Far_CaveStone_13.png
+│  │  │  │  ├─ Plot_Far_CaveStone_14.png
+│  │  │  │  ├─ Plot_Far_CaveStone_15.png
+│  │  │  │  ├─ Plot_Far_CaveStone_16.png
+│  │  │  │  ├─ Plot_Far_CaveStone_17.png
+│  │  │  │  ├─ Plot_Far_CaveStone_18.png
+│  │  │  │  ├─ Plot_Far_CaveStone_19.png
+│  │  │  │  ├─ Plot_Far_CaveStone_2.png
+│  │  │  │  ├─ Plot_Far_CaveStone_20.png
+│  │  │  │  ├─ Plot_Far_CaveStone_21.png
+│  │  │  │  ├─ Plot_Far_CaveStone_22.png
+│  │  │  │  ├─ Plot_Far_CaveStone_23.png
+│  │  │  │  ├─ Plot_Far_CaveStone_24.png
+│  │  │  │  ├─ Plot_Far_CaveStone_25.png
+│  │  │  │  ├─ Plot_Far_CaveStone_26.png
+│  │  │  │  ├─ Plot_Far_CaveStone_27.png
+│  │  │  │  ├─ Plot_Far_CaveStone_28.png
+│  │  │  │  ├─ Plot_Far_CaveStone_29.png
+│  │  │  │  ├─ Plot_Far_CaveStone_3.png
+│  │  │  │  ├─ Plot_Far_CaveStone_30.png
+│  │  │  │  ├─ Plot_Far_CaveStone_31.png
+│  │  │  │  ├─ Plot_Far_CaveStone_32.png
+│  │  │  │  ├─ Plot_Far_CaveStone_33.png
+│  │  │  │  ├─ Plot_Far_CaveStone_34.png
+│  │  │  │  ├─ Plot_Far_CaveStone_35.png
+│  │  │  │  ├─ Plot_Far_CaveStone_36.png
+│  │  │  │  ├─ Plot_Far_CaveStone_37.png
+│  │  │  │  ├─ Plot_Far_CaveStone_38.png
+│  │  │  │  ├─ Plot_Far_CaveStone_39.png
+│  │  │  │  ├─ Plot_Far_CaveStone_4.png
+│  │  │  │  ├─ Plot_Far_CaveStone_5.png
+│  │  │  │  ├─ Plot_Far_CaveStone_6.png
+│  │  │  │  ├─ Plot_Far_CaveStone_7.png
+│  │  │  │  ├─ Plot_Far_CaveStone_8.png
+│  │  │  │  ├─ Plot_Far_CaveStone_9.png
+│  │  │  │  ├─ Plot_Far_Grass_1.png
+│  │  │  │  ├─ Plot_Far_Grass_2.png
+│  │  │  │  ├─ Plot_Far_Grass_3.png
+│  │  │  │  ├─ Plot_Far_Grass_4.png
+│  │  │  │  ├─ Plot_Far_Grass_5.png
+│  │  │  │  ├─ Plot_Far_Grass_6.png
+│  │  │  │  ├─ Plot_Far_Grass_7.png
+│  │  │  │  ├─ Plot_Far_Grass_8.png
+│  │  │  │  ├─ Plot_Far_Grass_9.png
+│  │  │  │  ├─ Plot_Far_Stone_1.png
+│  │  │  │  ├─ Plot_Far_Stone_2.png
+│  │  │  │  ├─ Plot_Far_Stone_3.png
+│  │  │  │  ├─ Plot_Far_Stone_4.png
+│  │  │  │  ├─ Plot_Far_Stone_5.png
+│  │  │  │  ├─ Plot_Far_StoneColumn_1.png
+│  │  │  │  ├─ Plot_Far_StoneColumn_2.png
+│  │  │  │  ├─ Plot_Far_Vine_1.png
+│  │  │  │  ├─ Plot_Far_Vine_2.png
+│  │  │  │  └─ Plot_Far_Vine_3.png
+│  │  │  └─ FarBlur
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_1.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_10.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_11.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_12.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_13.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_14.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_15.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_16.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_17.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_18.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_19.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_2.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_20.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_21.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_22.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_23.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_24.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_25.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_26.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_27.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_28.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_29.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_3.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_30.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_31.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_32.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_33.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_34.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_35.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_36.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_37.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_38.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_39.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_4.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_5.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_6.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_7.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_8.png
+│  │  │     ├─ Plot_Far_CaveStone_blur_mid_9.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_1.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_2.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_3.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_4.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_5.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_6.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_7.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_8.png
+│  │  │     ├─ Plot_Far_Grass_blur_mid_9.png
+│  │  │     ├─ Plot_Far_Stone_blur_mid_1.png
+│  │  │     ├─ Plot_Far_Stone_blur_mid_2.png
+│  │  │     ├─ Plot_Far_Stone_blur_mid_3.png
+│  │  │     ├─ Plot_Far_Stone_blur_mid_4.png
+│  │  │     ├─ Plot_Far_Stone_blur_mid_5.png
+│  │  │     ├─ Plot_Far_StoneColumn_blur_mid_1.png
+│  │  │     ├─ Plot_Far_StoneColumn_blur_mid_2.png
+│  │  │     ├─ Plot_Far_Vine_blur_mid_1.png
+│  │  │     ├─ Plot_Far_Vine_blur_mid_2.png
+│  │  │     └─ Plot_Far_Vine_blur_mid_3.png
+│  │  ├─ Shadow
+│  │  │  ├─ Materials
+│  │  │  │  └─ Shadow-1.mat
+│  │  │  ├─ Shadow-1.png
+│  │  │  └─ Shadow-point-1.png
+│  │  └─ Map.prefab
+│  ├─ Physics
+│  │  └─ PhysicsMaterial2D.physicsMaterial2D
+│  ├─ Shaders
+│  │  ├─ Fog
+│  │  │  ├─ Fog.shadergraph
+│  │  │  └─ MainFog.mat
+│  │  ├─ ClipByRect.hlsl
+│  │  ├─ GrassSway.shadergraph
+│  │  ├─ M_GrassSway.mat
+│  │  ├─ M_Sprite-Lit-Clipped.mat
+│  │  └─ Sprite-Lit-Clipped.shadergraph
 │  ├─ Test
 │  │  ├─ 方形 (1).png
 │  │  ├─ 方形 (2).png
 │  │  ├─ 混凝土贴图.png
 │  │  ├─ 红宝石.png
 │  │  └─ 红色史莱姆.png
+│  ├─ tiles
+│  │  ├─ BasicPalette.prefab
+│  │  ├─ 方形 (1)_0.asset
+│  │  └─ 混凝土贴图_0.asset
 │  ├─ UI
 │  └─ Weapon
 │     ├─ 匕首.png
@@ -45,6 +364,7 @@ Assets
 │     └─ 长剑.png
 ├─ Audio
 ├─ Editor
+│  ├─ ExportAnimatorController.cs
 │  ├─ ExportPrefabHierarchy.cs
 │  └─ ExportSceneHierarchy.cs
 ├─ Input
@@ -52,6 +372,8 @@ Assets
 │  └─ PlayerInputActions.inputactions
 ├─ Items
 │  ├─ buff_attack_potion.asset
+│  ├─ ItemDatabase.asset
+│  ├─ test-item.asset
 │  └─ test_weapon.asset
 ├─ Prefabs
 │  ├─ Boss
@@ -62,13 +384,30 @@ Assets
 │  │  └─ DummyEnemy.prefab
 │  ├─ Player
 │  │  └─ Player.prefab
-│  └─ Weapon
-│     └─ BrokenLongsword.prefab
+│  ├─ Room
+│  │  ├─ Grass
+│  │  │  ├─ GrassMid1.prefab
+│  │  │  ├─ GrassMid2.prefab
+│  │  │  ├─ GrassMid3.prefab
+│  │  │  ├─ GrassMid4.prefab
+│  │  │  └─ GrassMid5.prefab
+│  │  ├─ Checkpoint.prefab
+│  │  ├─ Door.prefab
+│  │  ├─ OneWayPlatform.prefab
+│  │  └─ SpawnPoint.prefab
+│  ├─ UI
+│  │  └─ SaveSlotEntry.prefab
+│  ├─ Weapon
+│  │  └─ BrokenLongsword.prefab
+│  └─ World
+│     └─ WorldItem.prefab
 ├─ Resources
 ├─ Scenes
 │  ├─ Boot
 │  │  └─ Boot.unity
 │  ├─ Game
+│  │  ├─ Game
+│  │  │  └─ LightingData.asset
 │  │  └─ Game.unity
 │  ├─ Menu
 │  │  └─ MainMenu.unity
@@ -77,7 +416,8 @@ Assets
 ├─ ScriptableObjects
 ├─ Scripts
 │  ├─ Core
-│  │  └─ IDamageable.cs
+│  │  ├─ IDamageable.cs
+│  │  └─ IStaggerable.cs
 │  ├─ Data
 │  │  ├─ Items
 │  │  │  ├─ AccessoryDefinition.cs
@@ -85,7 +425,11 @@ Assets
 │  │  │  ├─ ConsumableDefinition.cs
 │  │  │  ├─ ItemDefinition.cs
 │  │  │  └─ WeaponDefinition.cs
+│  │  ├─ ItemDatabase.cs
+│  │  ├─ SaveData.cs
 │  │  └─ StatModifier.cs
+│  ├─ Debug
+│  │  └─ DebugStartingItemsGiver.cs
 │  ├─ Game
 │  │  ├─ Boss
 │  │  │  ├─ BossContactDamage.cs
@@ -99,16 +443,35 @@ Assets
 │  │  │  ├─ EnemyHealth.cs
 │  │  │  ├─ EnemyHitFlash.cs
 │  │  │  ├─ EnemyKnockback.cs
-│  │  │  └─ EnemyStaggerReceiver.cs
+│  │  │  ├─ EnemyLootDrop.cs
+│  │  │  ├─ EnemySpawner.cs
+│  │  │  ├─ EnemyStaggerReceiver.cs
+│  │  │  ├─ SpawnedEnemy.cs
+│  │  │  └─ SpawnPoint.cs
+│  │  ├─ Items
+│  │  │  ├─ WorldItem.cs
+│  │  │  └─ WorldItemSpawner.cs
 │  │  ├─ Pickup
 │  │  │  └─ DoubleJumpPickup.cs
-│  │  └─ Player
-│  │     ├─ AirAttackStepData.cs
-│  │     ├─ AttackStepData.cs
-│  │     ├─ PlayerAnimator.cs
-│  │     ├─ PlayerAttack.cs
-│  │     ├─ PlayerController.cs
-│  │     └─ PlayerHealth.cs
+│  │  ├─ Player
+│  │  │  ├─ AirAttackStepData.cs
+│  │  │  ├─ AttackStepData.cs
+│  │  │  ├─ PlayerAnimator.cs
+│  │  │  ├─ PlayerAttack.cs
+│  │  │  ├─ PlayerController.cs
+│  │  │  ├─ PlayerHealth.cs
+│  │  │  └─ PlayerPickup.cs
+│  │  └─ World
+│  │     ├─ CameraProxy.cs
+│  │     ├─ Checkpoint.cs
+│  │     ├─ HitStopManager.cs
+│  │     ├─ OneWayPlatform.cs
+│  │     ├─ ParallaxLayer.cs
+│  │     ├─ RoomClipTarget.cs
+│  │     ├─ RoomController.cs
+│  │     ├─ RoomDoor.cs
+│  │     ├─ RoomManager.cs
+│  │     └─ SpriteGroupTint.cs
 │  ├─ Infrastructure
 │  │  ├─ BootEntryPoint.cs
 │  │  ├─ BootLifetimeScope.cs
@@ -117,11 +480,16 @@ Assets
 │  ├─ Services
 │  │  ├─ InventoryService.cs
 │  │  ├─ PlayerStateService.cs
+│  │  ├─ ProgressService.cs
+│  │  ├─ RoomService.cs
+│  │  ├─ SaveService.cs
 │  │  └─ SceneFlowService.cs
 │  └─ UI
 │     ├─ Game
 │     │  ├─ Enemy
 │     │  │  └─ EnemyStatusUIController.cs
+│     │  ├─ HUD
+│     │  │  └─ PlayerHUDController.cs
 │     │  ├─ Inventory
 │     │  │  ├─ EquipmentSlotUI.cs
 │     │  │  ├─ InventoryPanelUI.cs
@@ -132,7 +500,8 @@ Assets
 │     │     ├─ GameUIBootstrap.cs
 │     │     └─ VictoryUIController.cs
 │     └─ MainMenu
-│        └─ MainMenuUI.cs
+│        ├─ MainMenuUI.cs
+│        └─ SaveSlotEntryUI.cs
 ├─ Settings
 │  ├─ Scenes
 │  │  └─ URP2DSceneTemplate.unity
@@ -144,16 +513,21 @@ Assets
 └─ UniversalRenderPipelineGlobalSettings.asset
 
 [Types Summary]
+Assets/Editor/ExportAnimatorController.cs -> (未识别到类型定义)
 Assets/Editor/ExportPrefabHierarchy.cs -> (未识别到类型定义)
 Assets/Editor/ExportSceneHierarchy.cs -> (未识别到类型定义)
 Assets/Input/PlayerInputActions.cs -> struct PlayerActions, struct UIActions, interface IPlayerActions, interface IUIActions
 Assets/Scripts/Core/IDamageable.cs -> interface IDamageable
+Assets/Scripts/Core/IStaggerable.cs -> interface IStaggerable
+Assets/Scripts/Data/ItemDatabase.cs -> class ItemDatabase
 Assets/Scripts/Data/Items/AccessoryDefinition.cs -> class AccessoryDefinition
 Assets/Scripts/Data/Items/ArmorDefinition.cs -> enum ArmorSlotType, class ArmorDefinition
 Assets/Scripts/Data/Items/ConsumableDefinition.cs -> enum ConsumableEffectType, class ConsumableDefinition
-Assets/Scripts/Data/Items/ItemDefinition.cs -> enum ItemType, class ItemDefinition
+Assets/Scripts/Data/Items/ItemDefinition.cs -> enum ItemType, enum ItemRarity, class ItemDefinition
 Assets/Scripts/Data/Items/WeaponDefinition.cs -> class WeaponDefinition
+Assets/Scripts/Data/SaveData.cs -> class SaveData, class PlayerSaveData, class InventorySaveData, class SlotSaveData, class WorldSaveData, class ProgressSaveData, class ProgressEntry, class SaveHeader
 Assets/Scripts/Data/StatModifier.cs -> enum StatType, class StatModifier
+Assets/Scripts/Debug/DebugStartingItemsGiver.cs -> class DebugStartingItemsGiver
 Assets/Scripts/Game/Boss/BossContactDamage.cs -> class BossContactDamage
 Assets/Scripts/Game/Boss/BossController.cs -> class BossController, enum BossState
 Assets/Scripts/Game/Boss/BossHealth.cs -> class BossHealth
@@ -164,7 +538,13 @@ Assets/Scripts/Game/Enemy/EnemyController.cs -> class EnemyController, enum Reac
 Assets/Scripts/Game/Enemy/EnemyHealth.cs -> class EnemyHealth
 Assets/Scripts/Game/Enemy/EnemyHitFlash.cs -> class EnemyHitFlash
 Assets/Scripts/Game/Enemy/EnemyKnockback.cs -> class EnemyKnockback
+Assets/Scripts/Game/Enemy/EnemyLootDrop.cs -> class LootEntry, class EnemyLootDrop
+Assets/Scripts/Game/Enemy/EnemySpawner.cs -> class EnemySpawner
 Assets/Scripts/Game/Enemy/EnemyStaggerReceiver.cs -> class EnemyStaggerReceiver
+Assets/Scripts/Game/Enemy/SpawnedEnemy.cs -> class SpawnedEnemy
+Assets/Scripts/Game/Enemy/SpawnPoint.cs -> class SpawnEntry, class SpawnPoint
+Assets/Scripts/Game/Items/WorldItem.cs -> struct RarityGlowSettings, struct RaritySpriteGlowSettings, class WorldItem
+Assets/Scripts/Game/Items/WorldItemSpawner.cs -> class WorldItemSpawner
 Assets/Scripts/Game/Pickup/DoubleJumpPickup.cs -> class DoubleJumpPickup
 Assets/Scripts/Game/Player/AirAttackStepData.cs -> class AirAttackStepData
 Assets/Scripts/Game/Player/AttackStepData.cs -> class AttackStepData
@@ -172,14 +552,29 @@ Assets/Scripts/Game/Player/PlayerAnimator.cs -> class PlayerAnimator
 Assets/Scripts/Game/Player/PlayerAttack.cs -> class PlayerAttack, enum AttackMode
 Assets/Scripts/Game/Player/PlayerController.cs -> class PlayerController
 Assets/Scripts/Game/Player/PlayerHealth.cs -> class PlayerHealth
+Assets/Scripts/Game/Player/PlayerPickup.cs -> class PlayerPickup
+Assets/Scripts/Game/World/CameraProxy.cs -> class CameraProxy
+Assets/Scripts/Game/World/Checkpoint.cs -> class Checkpoint
+Assets/Scripts/Game/World/HitStopManager.cs -> class HitStopManager
+Assets/Scripts/Game/World/OneWayPlatform.cs -> class OneWayPlatform
+Assets/Scripts/Game/World/ParallaxLayer.cs -> class ParallaxLayer
+Assets/Scripts/Game/World/RoomClipTarget.cs -> class RoomClipTarget
+Assets/Scripts/Game/World/RoomController.cs -> class RoomController
+Assets/Scripts/Game/World/RoomDoor.cs -> class RoomDoor
+Assets/Scripts/Game/World/RoomManager.cs -> class RoomManager
+Assets/Scripts/Game/World/SpriteGroupTint.cs -> class SpriteGroupTint
 Assets/Scripts/Infrastructure/BootEntryPoint.cs -> class BootEntryPoint
 Assets/Scripts/Infrastructure/BootLifetimeScope.cs -> class BootLifetimeScope
 Assets/Scripts/Infrastructure/GameLifetimeScope.cs -> class GameLifetimeScope
 Assets/Scripts/Infrastructure/MainMenuLifetimeScope.cs -> class MainMenuLifetimeScope
 Assets/Scripts/Services/InventoryService.cs -> class InventoryService, class InventorySlot
 Assets/Scripts/Services/PlayerStateService.cs -> class PlayerStateService, class ActiveBuff
+Assets/Scripts/Services/ProgressService.cs -> class ProgressService
+Assets/Scripts/Services/RoomService.cs -> class RoomService
+Assets/Scripts/Services/SaveService.cs -> class SaveService
 Assets/Scripts/Services/SceneFlowService.cs -> class SceneFlowService
 Assets/Scripts/UI/Game/Enemy/EnemyStatusUIController.cs -> class EnemyStatusUIController
+Assets/Scripts/UI/Game/HUD/PlayerHUDController.cs -> class PlayerHUDController
 Assets/Scripts/UI/Game/Inventory/EquipmentSlotUI.cs -> enum EquipSlotCategory, class EquipmentSlotUI
 Assets/Scripts/UI/Game/Inventory/InventoryPanelUI.cs -> class InventoryPanelUI
 Assets/Scripts/UI/Game/Inventory/InventorySlotUI.cs -> class InventorySlotUI
@@ -188,3 +583,4 @@ Assets/Scripts/UI/Game/Scenes/BossUIController.cs -> class BossUIController
 Assets/Scripts/UI/Game/Scenes/GameUIBootstrap.cs -> class GameUIBootstrap
 Assets/Scripts/UI/Game/Scenes/VictoryUIController.cs -> class VictoryUIController
 Assets/Scripts/UI/MainMenu/MainMenuUI.cs -> class MainMenuUI
+Assets/Scripts/UI/MainMenu/SaveSlotEntryUI.cs -> class SaveSlotEntryUI

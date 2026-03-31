@@ -1,0 +1,39 @@
+﻿# Prefab Structure
+# Prefab Name: SaveSlotEntry
+# Asset Path: Assets/Prefabs/UI/SaveSlotEntry.prefab
+# Export Time: 2026-03-31 19:32:03
+
+SaveSlotEntry
+   ├─ @Transform
+   ├─ @CanvasRenderer
+   ├─ @LayoutElement
+   ├─ @SaveSlotEntryUI
+   ├─ Image
+   │  ├─ @Transform
+   │  ├─ @CanvasRenderer
+   │  └─ @Image
+   ├─ DisplayName
+   │  ├─ @Transform
+   │  ├─ @CanvasRenderer
+   │  └─ @TextMeshProUGUI
+   ├─ SaveTime
+   │  ├─ @Transform
+   │  ├─ @CanvasRenderer
+   │  └─ @TextMeshProUGUI
+   ├─ Info
+   │  ├─ @Transform
+   │  ├─ @CanvasRenderer
+   │  └─ @TextMeshProUGUI
+   ├─ PlayedTimeText
+   │  ├─ @Transform
+   │  ├─ @CanvasRenderer
+   │  └─ @TextMeshProUGUI
+   └─ Button
+      ├─ @Transform
+      ├─ @CanvasRenderer
+      ├─ @Image
+      ├─ @Button
+      └─ Text (TMP) [Inactive]
+         ├─ @Transform
+         ├─ @CanvasRenderer
+         └─ @TextMeshProUGUI

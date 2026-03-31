@@ -2,23 +2,17 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// 玩家跨场景状态服务。
-/// 管理 HP、坚韧值、能力解锁，以及由固有属性 + 装备 + BUFF 合成的有效属性。
-/// </summary>
 public class PlayerStateService
 {
-    public int MaxHp { get; private set; } = 100;
+    public int MaxHp { get; } = 100;
     public int CurrentHp { get; private set; } = 100;
 
-    public float BaseToughness { get; private set; } = 20f;
+    public float BaseToughness { get; } = 20f;
     public float CurrentToughness { get; private set; } = 20f;
 
-    public bool HasDoubleJump { get; private set; }
+    public bool HasDoubleJump => HasAbility(PlayerAbility.DoubleJump);
 
     public event Action<int, int> OnHpChanged;
-
-    // ── Intrinsic stats (character's own base) ──
 
     private readonly Dictionary<StatType, float> _intrinsicStats = new()
     {
@@ -30,17 +24,10 @@ public class PlayerStateService
         { StatType.MoveSpeed, 0f }
     };
 
-    // ── Equipment bonus cache ──
-
     private readonly Dictionary<StatType, float> _equipmentBonuses = new();
-
-    // ── Active buffs ──
-
+    private readonly HashSet<PlayerAbility> _equipmentAbilities = new();
     private readonly List<ActiveBuff> _activeBuffs = new();
 
-    /// <summary>
-    /// 获取某项属性的最终有效值 = 固有 + 装备 + BUFF。
-    /// </summary>
     public float GetEffectiveStat(StatType stat)
     {
         float intrinsic = _intrinsicStats.GetValueOrDefault(stat);
@@ -49,25 +36,30 @@ public class PlayerStateService
         return intrinsic + equip + buff;
     }
 
-    /// <summary>
-    /// 装备变化时由 InventoryService 调用，重新计算装备加成缓存。
-    /// </summary>
-    public void RecalculateEquipment(List<StatModifier> modifiers)
+    public void RecalculateEquipment(List<StatModifier> modifiers, HashSet<PlayerAbility> abilities)
     {
         _equipmentBonuses.Clear();
+        _equipmentAbilities.Clear();
 
-        if (modifiers == null) return;
-
-        foreach (var mod in modifiers)
+        if (modifiers != null)
         {
-            if (!_equipmentBonuses.ContainsKey(mod.stat))
-                _equipmentBonuses[mod.stat] = 0f;
+            foreach (var mod in modifiers)
+            {
+                if (!_equipmentBonuses.ContainsKey(mod.stat))
+                    _equipmentBonuses[mod.stat] = 0f;
 
-            _equipmentBonuses[mod.stat] += mod.value;
+                _equipmentBonuses[mod.stat] += mod.value;
+            }
         }
-    }
 
-    // ── Buff system ──
+        if (abilities != null)
+        {
+            foreach (var ability in abilities)
+                _equipmentAbilities.Add(ability);
+        }
+
+        SetHp(CurrentHp);
+    }
 
     public void AddBuff(StatType stat, float value, float duration)
     {
@@ -91,11 +83,9 @@ public class PlayerStateService
         return total;
     }
 
-    // ── HP ──
-
     public void SetHp(int value)
     {
-        int effectiveMaxHp = MaxHp + Mathf.RoundToInt(GetEffectiveStat(StatType.MaxHp));
+        int effectiveMaxHp = GetEffectiveMaxHp();
         CurrentHp = Mathf.Clamp(value, 0, effectiveMaxHp);
         OnHpChanged?.Invoke(CurrentHp, effectiveMaxHp);
     }
@@ -110,8 +100,6 @@ public class PlayerStateService
         return MaxHp + Mathf.RoundToInt(GetEffectiveStat(StatType.MaxHp));
     }
 
-    // ── Toughness ──
-
     public void SetToughness(float value)
     {
         CurrentToughness = Mathf.Max(0f, value);
@@ -122,27 +110,45 @@ public class PlayerStateService
         SetToughness(CurrentToughness + delta);
     }
 
-    // ── Abilities ──
-
-    public void UnlockDoubleJump()
+    public bool HasAbility(PlayerAbility ability)
     {
-        HasDoubleJump = true;
+        return _equipmentAbilities.Contains(ability);
     }
 
-    // ── Reset ──
+    public PlayerSaveData ExportSaveData()
+    {
+        return new PlayerSaveData
+        {
+            currentHp = CurrentHp,
+            snapshotEffectiveMaxHp = GetEffectiveMaxHp(),
+            currentToughness = CurrentToughness
+        };
+    }
+
+    public void ImportSaveData(PlayerSaveData data)
+    {
+        if (data == null) return;
+
+        CurrentHp = data.currentHp;
+        CurrentToughness = data.currentToughness;
+
+        // Equipment stats/abilities are rebuilt by InventoryService.ImportSaveData.
+        _activeBuffs.Clear();
+
+        SetHp(CurrentHp);
+        SetToughness(CurrentToughness);
+    }
 
     public void ResetForNewGame()
     {
-        MaxHp = 100;
-        CurrentHp = 100;
-        BaseToughness = 20f;
-        CurrentToughness = 20f;
-        HasDoubleJump = false;
+        CurrentHp = MaxHp;
+        CurrentToughness = BaseToughness;
 
         _equipmentBonuses.Clear();
+        _equipmentAbilities.Clear();
         _activeBuffs.Clear();
 
-        OnHpChanged?.Invoke(CurrentHp, MaxHp);
+        SetHp(CurrentHp);
     }
 }
 

@@ -4,6 +4,7 @@ using UnityEngine;
 public class WeaponDefinition : ItemDefinition
 {
     public StatModifier[] statBonuses;
+    public PlayerAbility[] grantedAbilities;
 
     private void OnEnable()
     {
