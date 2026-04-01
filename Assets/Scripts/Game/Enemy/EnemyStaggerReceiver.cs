@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 普通敌人的受击反应判定。
 /// 负责根据 impact 判断普通硬直或重击，并通知控制器。
+/// 返回 HitReaction 供调用方发布命中事件。
 /// </summary>
 public class EnemyStaggerReceiver : MonoBehaviour
 {
@@ -31,22 +32,29 @@ public class EnemyStaggerReceiver : MonoBehaviour
         _staggerable = GetComponent<IStaggerable>();
     }
 
-    public void ProcessImpact(float impact, Vector2 hitDirection)
+    /// <summary>
+    /// 根据冲击值判定硬直等级，并通知 IStaggerable。
+    /// 返回本次判定的 HitReaction 结果。
+    /// </summary>
+    public HitReaction ProcessImpact(float impact, Vector2 hitDirection)
     {
         if (enemyHealth == null || enemyHealth.IsDead || impact <= 0f)
-            return;
+            return HitReaction.None;
 
         if (impact >= enemyHealth.BaseToughness + heavyStaggerThreshold)
         {
             enemyHealth.AddTemporaryToughness(heavyStaggerToughnessBonus);
             _staggerable?.OnHeavyStagger(hitDirection);
-            return;
+            return HitReaction.HeavyStagger;
         }
 
         if (impact >= enemyHealth.CurrentToughness)
         {
             enemyHealth.AddTemporaryToughness(staggerToughnessBonus);
             _staggerable?.OnStagger(hitDirection);
+            return HitReaction.Stagger;
         }
+
+        return HitReaction.None;
     }
 }

@@ -11,6 +11,9 @@ public class AttackStepData
     public float impactPercent = 1.0f;
     public float forwardOffset = 1.6f;
 
+    [Header("Hit Type")]
+    public HitType hitType = HitType.Slash;
+
     [Header("Timing")]
     public float startup = 0.06f;
     public float recovery = 0.14f;

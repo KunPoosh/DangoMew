@@ -1,6 +1,6 @@
 # Auto-generated from: H:\program files\Unity\Project\DangoMew\Assets
-# Total files: 425
-# Total .cs files: 71
+# Total files: 424
+# Total .cs files: 68
 
 Assets
 ├─ 2D
@@ -371,13 +371,14 @@ Assets
 │  ├─ PlayerInputActions.cs
 │  └─ PlayerInputActions.inputactions
 ├─ Items
-│  ├─ buff_attack_potion.asset
-│  ├─ ItemDatabase.asset
-│  ├─ test-item.asset
-│  └─ test_weapon.asset
+│  ├─ _ItemDatabase.asset
+│  ├─ item_accessory_cloudbottle.asset
+│  ├─ item_buff_attack_potion.asset
+│  ├─ item_testitem.asset
+│  └─ item_testweapon.asset
 ├─ Prefabs
 │  ├─ Boss
-│  │  └─ MiniBoss.prefab
+│  │  └─ MIniBoss2.prefab
 │  ├─ Character
 │  │  └─ Jummi-v1.2.prefab
 │  ├─ Enemy
@@ -391,6 +392,7 @@ Assets
 │  │  │  ├─ GrassMid3.prefab
 │  │  │  ├─ GrassMid4.prefab
 │  │  │  └─ GrassMid5.prefab
+│  │  ├─ BossSpawnPoint.prefab
 │  │  ├─ Checkpoint.prefab
 │  │  ├─ Door.prefab
 │  │  ├─ OneWayPlatform.prefab
@@ -426,17 +428,16 @@ Assets
 │  │  │  ├─ ItemDefinition.cs
 │  │  │  └─ WeaponDefinition.cs
 │  │  ├─ ItemDatabase.cs
+│  │  ├─ PlayerAbility.cs
 │  │  ├─ SaveData.cs
 │  │  └─ StatModifier.cs
 │  ├─ Debug
 │  │  └─ DebugStartingItemsGiver.cs
 │  ├─ Game
 │  │  ├─ Boss
-│  │  │  ├─ BossContactDamage.cs
 │  │  │  ├─ BossController.cs
-│  │  │  ├─ BossHealth.cs
-│  │  │  ├─ BossKnockback.cs
-│  │  │  └─ BossStaggerReceiver.cs
+│  │  │  ├─ BossRoom.cs
+│  │  │  └─ BossSpawnPoint.cs
 │  │  ├─ Enemy
 │  │  │  ├─ EnemyContactDamage.cs
 │  │  │  ├─ EnemyController.cs
@@ -452,7 +453,6 @@ Assets
 │  │  │  ├─ WorldItem.cs
 │  │  │  └─ WorldItemSpawner.cs
 │  │  ├─ Pickup
-│  │  │  └─ DoubleJumpPickup.cs
 │  │  ├─ Player
 │  │  │  ├─ AirAttackStepData.cs
 │  │  │  ├─ AttackStepData.cs
@@ -497,8 +497,7 @@ Assets
 │     │  │  └─ ItemTooltipUI.cs
 │     │  └─ Scenes
 │     │     ├─ BossUIController.cs
-│     │     ├─ GameUIBootstrap.cs
-│     │     └─ VictoryUIController.cs
+│     │     └─ GameUIBootstrap.cs
 │     └─ MainMenu
 │        ├─ MainMenuUI.cs
 │        └─ SaveSlotEntryUI.cs
@@ -525,14 +524,13 @@ Assets/Scripts/Data/Items/ArmorDefinition.cs -> enum ArmorSlotType, class ArmorD
 Assets/Scripts/Data/Items/ConsumableDefinition.cs -> enum ConsumableEffectType, class ConsumableDefinition
 Assets/Scripts/Data/Items/ItemDefinition.cs -> enum ItemType, enum ItemRarity, class ItemDefinition
 Assets/Scripts/Data/Items/WeaponDefinition.cs -> class WeaponDefinition
+Assets/Scripts/Data/PlayerAbility.cs -> enum PlayerAbility
 Assets/Scripts/Data/SaveData.cs -> class SaveData, class PlayerSaveData, class InventorySaveData, class SlotSaveData, class WorldSaveData, class ProgressSaveData, class ProgressEntry, class SaveHeader
 Assets/Scripts/Data/StatModifier.cs -> enum StatType, class StatModifier
 Assets/Scripts/Debug/DebugStartingItemsGiver.cs -> class DebugStartingItemsGiver
-Assets/Scripts/Game/Boss/BossContactDamage.cs -> class BossContactDamage
-Assets/Scripts/Game/Boss/BossController.cs -> class BossController, enum BossState
-Assets/Scripts/Game/Boss/BossHealth.cs -> class BossHealth
-Assets/Scripts/Game/Boss/BossKnockback.cs -> class BossKnockback
-Assets/Scripts/Game/Boss/BossStaggerReceiver.cs -> class BossStaggerReceiver
+Assets/Scripts/Game/Boss/BossController.cs -> class BossController, enum ReactionState, enum ActionState
+Assets/Scripts/Game/Boss/BossRoom.cs -> class BossRoom
+Assets/Scripts/Game/Boss/BossSpawnPoint.cs -> class BossSpawnPoint
 Assets/Scripts/Game/Enemy/EnemyContactDamage.cs -> class EnemyContactDamage
 Assets/Scripts/Game/Enemy/EnemyController.cs -> class EnemyController, enum ReactionState
 Assets/Scripts/Game/Enemy/EnemyHealth.cs -> class EnemyHealth
@@ -545,7 +543,6 @@ Assets/Scripts/Game/Enemy/SpawnedEnemy.cs -> class SpawnedEnemy
 Assets/Scripts/Game/Enemy/SpawnPoint.cs -> class SpawnEntry, class SpawnPoint
 Assets/Scripts/Game/Items/WorldItem.cs -> struct RarityGlowSettings, struct RaritySpriteGlowSettings, class WorldItem
 Assets/Scripts/Game/Items/WorldItemSpawner.cs -> class WorldItemSpawner
-Assets/Scripts/Game/Pickup/DoubleJumpPickup.cs -> class DoubleJumpPickup
 Assets/Scripts/Game/Player/AirAttackStepData.cs -> class AirAttackStepData
 Assets/Scripts/Game/Player/AttackStepData.cs -> class AttackStepData
 Assets/Scripts/Game/Player/PlayerAnimator.cs -> class PlayerAnimator
@@ -581,6 +578,5 @@ Assets/Scripts/UI/Game/Inventory/InventorySlotUI.cs -> class InventorySlotUI
 Assets/Scripts/UI/Game/Inventory/ItemTooltipUI.cs -> class ItemTooltipUI
 Assets/Scripts/UI/Game/Scenes/BossUIController.cs -> class BossUIController
 Assets/Scripts/UI/Game/Scenes/GameUIBootstrap.cs -> class GameUIBootstrap
-Assets/Scripts/UI/Game/Scenes/VictoryUIController.cs -> class VictoryUIController
 Assets/Scripts/UI/MainMenu/MainMenuUI.cs -> class MainMenuUI
 Assets/Scripts/UI/MainMenu/SaveSlotEntryUI.cs -> class SaveSlotEntryUI

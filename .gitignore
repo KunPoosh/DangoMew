@@ -36,3 +36,5 @@ UserSettings/
 # OS generated
 .DS_Store
 Thumbs.db
+# Local runtime save files
+Saves/

@@ -12,16 +12,23 @@ public struct RarityGlowSettings
 }
 
 [Serializable]
-public struct RaritySpriteGlowSettings
+public struct RarityHaloSettings
 {
     public ItemRarity rarity;
     public Color color;
-    public float intensity;
 }
 
 /// <summary>
 /// 掉落在世界中的物品实体。
-/// 管理物品显示、稀有度光晕、拾取保护计时、磁吸飞向玩家。
+/// 管理物品显示、稀有度光晕、贴图光晕染色、拾取保护计时、磁吸飞向玩家。
+///
+/// 预制体层级结构：
+/// WorldItem (根节点：本脚本 + Rigidbody2D，不参与缩放)
+/// ├── Sprite (物品贴图 SpriteRenderer —— worldDropScale 缩放)
+/// └── SizeRoot (空对象 —— worldDropSizeScale 缩放)
+///     ├── Halo (SpriteRenderer 圆形渐变贴图光晕，按品质染色)
+///     ├── Collider (CircleCollider2D)
+///     └── RoundGlow (Light2D 点光照)
 /// </summary>
 public class WorldItem : MonoBehaviour
 {
@@ -43,21 +50,22 @@ public class WorldItem : MonoBehaviour
         new RarityGlowSettings { rarity = ItemRarity.Special,   color = new Color(0.2f, 1f, 0.9f),   intensity = 2.5f, radius = 1.0f },
     };
 
-    [Header("Sprite Glow")]
-    [SerializeField] private RaritySpriteGlowSettings[] raritySpriteGlowSettings = new[]
+    [Header("Halo (Sprite Tint)")]
+    [SerializeField] private RarityHaloSettings[] rarityHaloSettings = new[]
     {
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Common,    color = new Color(1f, 1f, 1f),       intensity = 0.8f },
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Rare,      color = new Color(0.3f, 0.5f, 1f),   intensity = 1.2f },
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Scarce,    color = new Color(0.7f, 0.3f, 1f),   intensity = 1.5f },
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Epic,      color = new Color(1f, 0.6f, 0.2f),   intensity = 2.0f },
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Legendary, color = new Color(1f, 0.85f, 0.2f),  intensity = 2.5f },
-        new RaritySpriteGlowSettings { rarity = ItemRarity.Special,   color = new Color(0.2f, 1f, 0.9f),   intensity = 2.0f },
+        new RarityHaloSettings { rarity = ItemRarity.Common,    color = new Color(1f, 1f, 1f, 0.3f)       },
+        new RarityHaloSettings { rarity = ItemRarity.Rare,      color = new Color(0.3f, 0.5f, 1f, 0.45f)  },
+        new RarityHaloSettings { rarity = ItemRarity.Scarce,    color = new Color(0.7f, 0.3f, 1f, 0.5f)   },
+        new RarityHaloSettings { rarity = ItemRarity.Epic,      color = new Color(1f, 0.6f, 0.2f, 0.55f)  },
+        new RarityHaloSettings { rarity = ItemRarity.Legendary, color = new Color(1f, 0.85f, 0.2f, 0.6f)  },
+        new RarityHaloSettings { rarity = ItemRarity.Special,   color = new Color(0.2f, 1f, 0.9f, 0.55f)  },
     };
 
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Transform sizeRoot;
+    [SerializeField] private SpriteRenderer haloRenderer;
     [SerializeField] private Light2D glowLight;
-    [SerializeField] private Light2D spriteGlowLight;
 
     private ItemDefinition _item;
     private int _count;
@@ -80,6 +88,7 @@ public class WorldItem : MonoBehaviour
         if (_rb != null)
             _rb.linearDamping = 3f;
 
+        // 物品贴图缩放
         if (spriteRenderer != null && item.icon != null)
         {
             spriteRenderer.sprite = item.icon;
@@ -87,8 +96,15 @@ public class WorldItem : MonoBehaviour
             spriteRenderer.transform.localScale = new Vector3(s, s, 1f);
         }
 
+        // 物品大小缩放（光晕、碰撞体、点光照统一由 SizeRoot 控制）
+        if (sizeRoot != null)
+        {
+            float sz = Mathf.Max(item.worldDropSizeScale, 0.01f);
+            sizeRoot.localScale = new Vector3(sz, sz, 1f);
+        }
+
         ApplyRarityGlow(item.rarity);
-        ApplySpriteGlow(item);
+        ApplyHaloTint(item.rarity);
     }
 
     public void StartMagnet(Transform target, InventoryService inventory)
@@ -178,27 +194,22 @@ public class WorldItem : MonoBehaviour
         glowLight.SetShapePath(GenerateCirclePath(radius, Mathf.Max(shapeSegments, 4)));
     }
 
-    private void ApplySpriteGlow(ItemDefinition item)
+    private void ApplyHaloTint(ItemRarity rarity)
     {
-        if (spriteGlowLight == null || item.icon == null) return;
+        if (haloRenderer == null) return;
 
-        spriteGlowLight.lightCookieSprite = item.icon;
+        Color color = new Color(1f, 1f, 1f, 0.3f);
 
-        Color color = Color.white;
-        float intensity = 1f;
-
-        foreach (var s in raritySpriteGlowSettings)
+        foreach (var s in rarityHaloSettings)
         {
-            if (s.rarity == item.rarity)
+            if (s.rarity == rarity)
             {
                 color = s.color;
-                intensity = s.intensity;
                 break;
             }
         }
 
-        spriteGlowLight.color = color;
-        spriteGlowLight.intensity = intensity;
+        haloRenderer.color = color;
     }
 
     private static Vector3[] GenerateCirclePath(float radius, int segments)

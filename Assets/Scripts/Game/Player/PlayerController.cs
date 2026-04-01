@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
     private bool _isJumping;
 
     public bool IsFacingRight => _isFacingRight;
+    public float MoveInputX => _moveInput;
 
     public event System.Action OnJumped;
 

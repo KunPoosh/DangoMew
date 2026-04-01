@@ -55,7 +55,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _renderers = visualRoot.GetComponentsInChildren<SpriteRenderer>(true);
     }
 
-    public void TakeDamage(int amount, float poiseDamage, float impact, Vector2 hitDirection)
+    public void TakeDamage(HitContext ctx)
     {
         if (_playerState == null)
         {
@@ -66,13 +66,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (_isDead || _isInvincible)
             return;
 
-        _playerState.ChangeHp(-amount);
+        _playerState.ChangeHp(-ctx.damage);
 
         // 玩家当前先只记录并预留坚韧值/冲击字段，暂不接入冲击判定逻辑。
-        Debug.Log($"Player TakeDamage: damage={amount}, impact={impact}, HP={_playerState.CurrentHp}");
+        Debug.Log($"Player TakeDamage: damage={ctx.damage}, impact={ctx.impact}, HP={_playerState.CurrentHp}");
 
         Vector2 finalKnockback = new Vector2(
-            Mathf.Sign(hitDirection.x) * knockbackForce.x,
+            Mathf.Sign(ctx.hitDirection.x) * knockbackForce.x,
             knockbackForce.y
         );
 

@@ -34,6 +34,9 @@ public class PlayerAttack : MonoBehaviour
     [Header("Facing")]
     [SerializeField] private PlayerController playerController;
 
+    [Header("Hit Position")]
+    [SerializeField] private float hitPositionRandomOffset = 0.1f;
+
     [Header("Debug")]
     [SerializeField] private float debugAttackFlashTime = 0.1f;
     [SerializeField] private SpriteRenderer attackDebugSprite;
@@ -400,7 +403,20 @@ public class PlayerAttack : MonoBehaviour
             IDamageable damageable = hit.GetComponentInParent<IDamageable>();
             if (damageable != null && _hitCache.Add(damageable))
             {
-                damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
+                Vector2 hitPos = CalculateHitPoint(center, step.attackSize, hit);
+
+                HitContext ctx = new HitContext
+                {
+                    damage = finalDamage,
+                    poiseDamage = finalPoise,
+                    impact = finalImpact,
+                    hitDirection = hitDirection,
+                    hitPosition = hitPos,
+                    hitType = step.hitType,
+                    reaction = HitReaction.None
+                };
+
+                damageable.TakeDamage(ctx);
             }
         }
     }
@@ -430,7 +446,20 @@ public class PlayerAttack : MonoBehaviour
             IDamageable damageable = hit.GetComponentInParent<IDamageable>();
             if (damageable != null && _hitCache.Add(damageable))
             {
-                damageable.TakeDamage(finalDamage, finalPoise, finalImpact, hitDirection);
+                Vector2 hitPos = CalculateHitPoint(center, step.attackSize, hit);
+
+                HitContext ctx = new HitContext
+                {
+                    damage = finalDamage,
+                    poiseDamage = finalPoise,
+                    impact = finalImpact,
+                    hitDirection = hitDirection,
+                    hitPosition = hitPos,
+                    hitType = step.hitType,
+                    reaction = HitReaction.None
+                };
+
+                damageable.TakeDamage(ctx);
             }
         }
     }
@@ -694,5 +723,27 @@ public class PlayerAttack : MonoBehaviour
             2 => new Color(0.9f, 0.4f, 1f, 1f),
             _ => new Color(1f, 0.7f, 0.4f, 1f)
         };
+    }
+
+    /// <summary>
+    /// 计算攻击矩形与敌人碰撞体的交集中心，并附加随机偏移。
+    /// </summary>
+    private Vector2 CalculateHitPoint(Vector2 attackCenter, Vector2 attackSize, Collider2D enemyCol)
+    {
+        Bounds atkBounds = new Bounds(attackCenter, attackSize);
+        Bounds enemyBounds = enemyCol.bounds;
+
+        float minX = Mathf.Max(atkBounds.min.x, enemyBounds.min.x);
+        float maxX = Mathf.Min(atkBounds.max.x, enemyBounds.max.x);
+        float minY = Mathf.Max(atkBounds.min.y, enemyBounds.min.y);
+        float maxY = Mathf.Min(atkBounds.max.y, enemyBounds.max.y);
+
+        Vector2 center = new Vector2((minX + maxX) * 0.5f, (minY + maxY) * 0.5f);
+
+        // 随机偏移避免每次命中同一点
+        center.x += UnityEngine.Random.Range(-hitPositionRandomOffset, hitPositionRandomOffset);
+        center.y += UnityEngine.Random.Range(-hitPositionRandomOffset, hitPositionRandomOffset);
+
+        return center;
     }
 }

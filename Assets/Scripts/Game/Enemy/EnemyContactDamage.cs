@@ -32,7 +32,20 @@ public class EnemyContactDamage : MonoBehaviour
             return;
 
         Vector2 hitDirection = (other.transform.position - transform.position).normalized;
-        damageable.TakeDamage(damage, 0f, impact, hitDirection);
+        Vector2 contactPos = other.ClosestPoint(transform.position);
+
+        HitContext ctx = new HitContext
+        {
+            damage = damage,
+            poiseDamage = 0f,
+            impact = impact,
+            hitDirection = hitDirection,
+            hitPosition = contactPos,
+            hitType = HitType.Blunt,
+            reaction = HitReaction.None
+        };
+
+        damageable.TakeDamage(ctx);
 
         _lastAttackTime = Time.time;
     }

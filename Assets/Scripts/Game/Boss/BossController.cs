@@ -295,7 +295,20 @@ public class BossController : MonoBehaviour, IStaggerable
                 continue;
 
             Vector2 hitDirection = _isFacingRight ? Vector2.right : Vector2.left;
-            damageable.TakeDamage(meleeDamage, 0f, meleeImpact, hitDirection);
+            Vector2 contactPos = hit.ClosestPoint(center);
+
+            HitContext ctx = new HitContext
+            {
+                damage = meleeDamage,
+                poiseDamage = 0f,
+                impact = meleeImpact,
+                hitDirection = hitDirection,
+                hitPosition = contactPos,
+                hitType = HitType.Blunt,
+                reaction = HitReaction.None
+            };
+
+            damageable.TakeDamage(ctx);
         }
     }
 
@@ -351,7 +364,20 @@ public class BossController : MonoBehaviour, IStaggerable
             return;
 
         Vector2 hitDirection = _isFacingRight ? Vector2.right : Vector2.left;
-        damageable.TakeDamage(dashDamage, 0f, dashImpact, hitDirection);
+        Vector2 contactPos = other.ClosestPoint(transform.position);
+
+        HitContext ctx = new HitContext
+        {
+            damage = dashDamage,
+            poiseDamage = 0f,
+            impact = dashImpact,
+            hitDirection = hitDirection,
+            hitPosition = contactPos,
+            hitType = HitType.Blunt,
+            reaction = HitReaction.None
+        };
+
+        damageable.TakeDamage(ctx);
         _lastDashHitTime = Time.time;
     }
 

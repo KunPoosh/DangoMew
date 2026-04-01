@@ -31,6 +31,9 @@ public class ItemDefinition : ScriptableObject
     public ItemRarity rarity = ItemRarity.Common;
     public bool stackable = true;
     public int maxStack = 99;
-    [Tooltip("掉落到世界中时的显示缩放")]
+    [Tooltip("掉落到世界中时物品贴图的缩放")]
     public float worldDropScale = 1f;
+
+    [Tooltip("掉落到世界中时物品整体大小的缩放（光晕、碰撞体等）")]
+    public float worldDropSizeScale = 1f;
 }

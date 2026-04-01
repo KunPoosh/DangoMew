@@ -59,14 +59,14 @@ TagManager:
   - name: Map-Background
     uniqueID: 1701385179
     locked: 0
-  - name: Player
-    uniqueID: 1283581843
-    locked: 0
   - name: Enemy
     uniqueID: 1373544673
     locked: 0
   - name: WorldItem
     uniqueID: 2018470655
+    locked: 0
+  - name: Player
+    uniqueID: 1283581843
     locked: 0
   - name: Ground
     uniqueID: 3595294417

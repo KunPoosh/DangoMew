@@ -20,7 +20,8 @@ MonoBehaviour:
   rarity: 0
   stackable: 1
   maxStack: 999
-  worldDropScale: 0.1
+  worldDropScale: 0.5
+  worldDropSizeScale: 1
   effectType: 1
   instantValue: 0
   buffStat: 0

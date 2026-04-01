@@ -1,0 +1,52 @@
+﻿# Prefab Structure
+# Prefab Name: MIniBoss2
+# Asset Path: Assets/Prefabs/Boss/MIniBoss2.prefab
+# Export Time: 2026-03-31 22:39:55
+
+MIniBoss2
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @BossController
+   ├─ @EnemyHealth
+   ├─ @EnemyHitFlash
+   ├─ @EnemyKnockback
+   ├─ @EnemyStaggerReceiver
+   ├─ @EnemyLootDrop
+   ├─ VisualRoot
+   │  ├─ @Transform
+   │  ├─ @SpriteRenderer sprite=方形 (2)_0 sortingLayer=Default order=0
+   │  └─ @SortingGroup
+   ├─ Body
+   │  ├─ @Transform
+   │  └─ @BoxCollider2D isTrigger=False
+   ├─ DamageTrigger
+   │  ├─ @Transform
+   │  ├─ @BoxCollider2D isTrigger=True
+   │  └─ @EnemyContactDamage
+   └─ UIRoot
+      ├─ @Transform
+      ├─ @EnemyStatusUIController
+      ├─ @SortingGroup
+      └─ StatusCanvas
+         ├─ @Transform
+         ├─ @Canvas renderMode=WorldSpace
+         ├─ @CanvasScaler
+         ├─ @GraphicRaycaster
+         └─ BarRoot
+            ├─ @Transform
+            ├─ HpBg
+            │  ├─ @Transform
+            │  ├─ @CanvasRenderer
+            │  ├─ @Image
+            │  └─ HpFill
+            │     ├─ @Transform
+            │     ├─ @CanvasRenderer
+            │     └─ @Image
+            └─ PoiseBg
+               ├─ @Transform
+               ├─ @CanvasRenderer
+               ├─ @Image
+               └─ PoiseFill
+                  ├─ @Transform
+                  ├─ @CanvasRenderer
+                  └─ @Image

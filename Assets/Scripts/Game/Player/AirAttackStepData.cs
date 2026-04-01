@@ -12,6 +12,9 @@ public class AirAttackStepData
     public float forwardOffset = 1.2f;
     public float heightOffset = 0.2f;
 
+    [Header("Hit Type")]
+    public HitType hitType = HitType.Slash;
+
     [Header("Timing")]
     public float startup = 0.06f;
     public float recovery = 0.18f;

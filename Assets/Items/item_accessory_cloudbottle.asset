@@ -17,10 +17,11 @@ MonoBehaviour:
   description: "\u80FD\u4E8C\u6BB5\u8DF3\uFF01"
   icon: {fileID: -6159920166541596442, guid: fb9930b9610868e4eafcd744674649d2, type: 3}
   itemType: 3
-  rarity: 0
+  rarity: 2
   stackable: 0
   maxStack: 1
-  worldDropScale: 0.1
+  worldDropScale: 0.03
+  worldDropSizeScale: 1
   statBonuses:
   - stat: 0
     value: 10

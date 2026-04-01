@@ -20,7 +20,8 @@ MonoBehaviour:
   rarity: 1
   stackable: 0
   maxStack: 1
-  worldDropScale: 0.1
+  worldDropScale: 0.15
+  worldDropSizeScale: 1.3
   statBonuses:
   - stat: 2
     value: 20
@@ -28,3 +29,4 @@ MonoBehaviour:
     value: 15
   - stat: 1
     value: 15
+  grantedAbilities: 

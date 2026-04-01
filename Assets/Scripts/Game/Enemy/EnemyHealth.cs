@@ -86,16 +86,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         RecoverToughness();
     }
 
-    public void TakeDamage(int amount, float poiseDamage, float impact, Vector2 hitDirection)
+    public void TakeDamage(HitContext ctx)
     {
         if (_isDead)
             return;
 
-        _currentHp -= amount;
+        _currentHp -= ctx.damage;
         if (_currentHp < 0)
             _currentHp = 0;
 
-        Debug.Log($"{gameObject.name} took damage={amount}, poiseDamage={poiseDamage}, impact={impact}, HP={_currentHp}");
+        Debug.Log($"{gameObject.name} took damage={ctx.damage}, poiseDamage={ctx.poiseDamage}, impact={ctx.impact}, HP={_currentHp}");
 
         if (hitFlash != null)
         {
@@ -108,27 +108,42 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if (_currentHp <= 0)
         {
+            // 死亡时也发布命中事件（reaction 保持 None）
+            ctx.reaction = HitReaction.None;
+            HitEventBus.Publish(ctx);
             Die();
             return;
         }
 
         if (_staggerable != null && _staggerable.IsInPoiseBreak())
         {
+            // 已处于破防中，不重复判定，发布普通命中
+            ctx.reaction = HitReaction.None;
+            HitEventBus.Publish(ctx);
             return;
         }
 
-        _currentPoise = Mathf.Max(0f, _currentPoise - poiseDamage);
+        _currentPoise = Mathf.Max(0f, _currentPoise - ctx.poiseDamage);
         OnPoiseChanged?.Invoke(_currentPoise, maxPoise);
 
         if (_currentPoise <= 0f)
         {
-            HandlePoiseBreak(hitDirection);
+            ctx.reaction = HitReaction.PoiseBreak;
+            HitEventBus.Publish(ctx);
+            HandlePoiseBreak(ctx.hitDirection);
             return;
         }
 
         if (staggerReceiver != null)
         {
-            staggerReceiver.ProcessImpact(impact, hitDirection);
+            HitReaction reaction = staggerReceiver.ProcessImpact(ctx.impact, ctx.hitDirection);
+            ctx.reaction = reaction;
+            HitEventBus.Publish(ctx);
+        }
+        else
+        {
+            ctx.reaction = HitReaction.None;
+            HitEventBus.Publish(ctx);
         }
     }
 
