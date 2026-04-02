@@ -13,6 +13,16 @@ public class EnemyContactDamage : MonoBehaviour
 
     private float _lastAttackTime = -999f;
 
+    /// <summary>
+    /// 运行时覆盖伤害值（用于变体敌人初始化）。
+    /// </summary>
+    public void SetDamage(int value) => damage = Mathf.Max(1, value);
+
+    /// <summary>
+    /// 运行时覆盖冲击值（用于变体敌人初始化）。
+    /// </summary>
+    public void SetImpact(float value) => impact = Mathf.Max(0f, value);
+
     private void OnCollisionStay2D(Collision2D collision)
     {
         TryDamage(collision.collider);

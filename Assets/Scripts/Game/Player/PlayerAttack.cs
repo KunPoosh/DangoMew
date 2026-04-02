@@ -53,6 +53,12 @@ public class PlayerAttack : MonoBehaviour
     public int CurrentGroundComboIndex => _currentComboIndex;
     public int CurrentAirComboIndex => _currentAirComboIndex;
 
+    /// <summary>
+    /// 地面攻击序列正在进行中（从第一段开始到整个连段结束）。
+    /// 为 true 期间禁止触发空中攻击，防止走出平台边缘时攻击模式混乱。
+    /// </summary>
+    private bool _groundComboActive;
+
     private PlayerStateService _playerState;
     private PlayerInputActions _inputActions;
     private bool _isAttacking;
@@ -158,6 +164,10 @@ public class PlayerAttack : MonoBehaviour
         if (playerController.IsGroundedNow())
             return false;
 
+        // 地面连段进行中，禁止切换到空中攻击
+        if (_groundComboActive)
+            return false;
+
         if (_hasUsedAirAttackThisAirborne && !_airAttackSequenceActive)
             return false;
 
@@ -174,6 +184,7 @@ public class PlayerAttack : MonoBehaviour
         }
 
         _isAttacking = true;
+        _groundComboActive = true;
         _currentAttackMode = AttackMode.Ground;
         _queueNextAttack = false;
         OnAttackStarted?.Invoke();
@@ -246,7 +257,7 @@ public class PlayerAttack : MonoBehaviour
         AirAttackStepData step = GetAirStep(comboIndex);
         if (step == null)
         {
-            EndAirAttackSequence();
+                EndAirAttackSequence();
             yield break;
         }
 
@@ -563,6 +574,7 @@ public class PlayerAttack : MonoBehaviour
         _queueNextAttack = false;
         _currentComboIndex = 0;
         _currentAttackMode = AttackMode.Ground;
+        _groundComboActive = false;
     }
 
     private void UnlockAttackRestrictions()

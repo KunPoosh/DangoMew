@@ -47,6 +47,26 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public float MaxPoise => maxPoise;
     public bool IsDead => _isDead;
 
+    /// <summary>
+    /// 按比例修正生命和韧性相关数值（用于变体敌人初始化）。
+    /// 应在 Awake 之后、战斗开始前调用。
+    /// </summary>
+    public void ApplyModifier(float modifier)
+    {
+        modifier = Mathf.Max(modifier, 0.01f);
+
+        maxHp = Mathf.Max(1, Mathf.RoundToInt(maxHp * modifier));
+        maxPoise = maxPoise * modifier;
+        baseToughness = baseToughness * modifier;
+
+        _currentHp = maxHp;
+        _currentPoise = maxPoise;
+        _currentToughness = baseToughness;
+
+        OnHpChanged?.Invoke(_currentHp, maxHp);
+        OnPoiseChanged?.Invoke(_currentPoise, maxPoise);
+    }
+
     public event Action<int, int> OnHpChanged;
     public event Action<float, float> OnPoiseChanged;
     public event Action OnDead;

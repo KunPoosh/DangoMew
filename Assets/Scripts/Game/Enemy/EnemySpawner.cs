@@ -126,11 +126,10 @@ public class EnemySpawner : MonoBehaviour
     {
         var enemy = Instantiate(prefab, position, Quaternion.identity);
 
-        var controller = enemy.GetComponent<EnemyController>();
-        if (controller != null)
+        var spawnable = enemy.GetComponent<ISpawnable>();
+        if (spawnable != null)
         {
-            controller.SetPlayer(player);
-            controller.InitializePatrol(position, defaultPatrolRadius);
+            spawnable.OnSpawned(player, position);
         }
 
         var tracker = enemy.AddComponent<SpawnedEnemy>();

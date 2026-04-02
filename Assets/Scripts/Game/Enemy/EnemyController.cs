@@ -4,7 +4,7 @@ using UnityEngine;
 /// 普通敌人的控制器。
 /// 当前负责巡逻、追击，以及受击后的硬直/重击状态切换。
 /// </summary>
-public class EnemyController : MonoBehaviour, IStaggerable
+public class EnemyController : MonoBehaviour, IStaggerable, ISpawnable
 {
     private enum ReactionState
     {
@@ -236,6 +236,12 @@ public class EnemyController : MonoBehaviour, IStaggerable
         _patrolOrigin = origin;
         _patrolRadius = radius;
         _useOriginPatrol = true;
+    }
+
+    public void OnSpawned(Transform playerTarget, Vector2 spawnPosition)
+    {
+        SetPlayer(playerTarget);
+        InitializePatrol(spawnPosition, 3f);
     }
 
     public void OnStagger(Vector2 hitDirection)

@@ -119,4 +119,26 @@ public class BossSpawnPoint : MonoBehaviour
         if (_bossHealth != null)
             _bossHealth.OnDead -= HandleBossDead;
     }
+
+    private void OnDrawGizmos()
+    {
+        Vector3 pos = spawnAnchor != null ? spawnAnchor.position : transform.position;
+
+        Gizmos.color = new Color(0.8f, 0.1f, 0.1f, 0.7f);
+        Gizmos.DrawWireSphere(pos, 0.45f);
+
+        // 十字标记
+        float cross = 0.3f;
+        Gizmos.DrawLine(pos + Vector3.left * cross, pos + Vector3.right * cross);
+        Gizmos.DrawLine(pos + Vector3.down * cross, pos + Vector3.up * cross);
+
+        Gizmos.DrawIcon(pos, "d_AnimatorController Icon", true);
+
+        // 如果 spawnAnchor 不是自身，画一条连线标识偏移
+        if (spawnAnchor != null && spawnAnchor != transform)
+        {
+            Gizmos.color = new Color(0.8f, 0.1f, 0.1f, 0.35f);
+            Gizmos.DrawLine(transform.position, spawnAnchor.position);
+        }
+    }
 }

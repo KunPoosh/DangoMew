@@ -59,6 +59,11 @@ public class PlayerAnimator : MonoBehaviour
     {
         if (animator == null || _attack == null) return;
 
+        // 冻结 isGrounded 之前，先强制刷新到当前真实值，
+        // 避免脚本执行顺序导致 isGrounded 停留在上一帧的旧值。
+        if (_controller != null)
+            animator.SetBool(HashIsGrounded, _controller.IsGroundedNow());
+
         animator.SetInteger(HashAttackMode, _attack.CurrentAttackModeInt);
         animator.SetInteger(HashGroundComboStep, _attack.CurrentGroundComboIndex);
         animator.SetInteger(HashAirComboStep, _attack.CurrentAirComboIndex);
@@ -77,10 +82,16 @@ public class PlayerAnimator : MonoBehaviour
     {
         if (animator == null || _controller == null) return;
 
-        Vector2 vel = _controller.GetVelocity();
-
-        animator.SetFloat(HashSpeed, Mathf.Abs(vel.x));
-        animator.SetFloat(HashVelocityY, vel.y);
-        animator.SetBool(HashIsGrounded, _controller.IsGroundedNow());
+        // 攻击进行中时冻结所有运动参数（speed / velocityY / isGrounded），
+        // 防止被锁定的微小速度值触发 Animator 的非攻击状态转换，
+        // 导致攻击动画被混合打断或变形。
+        bool isAttacking = _attack != null && _attack.IsAttacking;
+        if (!isAttacking)
+        {
+            Vector2 vel = _controller.GetVelocity();
+            animator.SetFloat(HashSpeed, Mathf.Abs(vel.x));
+            animator.SetFloat(HashVelocityY, vel.y);
+            animator.SetBool(HashIsGrounded, _controller.IsGroundedNow());
+        }
     }
 }
