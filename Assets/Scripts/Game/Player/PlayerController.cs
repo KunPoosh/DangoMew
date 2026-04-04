@@ -97,12 +97,18 @@ public class PlayerController : MonoBehaviour
         HandleTimers();
         HandleFlip();
         HandleJump();
-        HandleJumpCut();
+
+        // moveLocked 期间跳过 JumpCut，否则击退/击飞的Y轴速度
+        // 会被 jumpCutMultiplier 反复衰减导致无法离地
+        if (!_moveLocked)
+            HandleJumpCut();
     }
 
     private void FixedUpdate()
     {
-        HandleMove();
+        // moveLocked 期间跳过移动计算，保留击退/击飞的惯性速度
+        if (!_moveLocked)
+            HandleMove();
     }
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
@@ -322,8 +328,20 @@ public class PlayerController : MonoBehaviour
         _rb.gravityScale = value;
     }
 
+    /// <summary>清除跳跃状态标记，供死亡时调用确保 IsGroundedNow 正常更新。</summary>
+    public void ClearJumpState()
+    {
+        _isJumping = false;
+    }
+
     public void ApplyKnockback(Vector2 force)
     {
         _rb.linearVelocity = force;
+    }
+
+    /// <summary>仅水平微击退，保留当前Y轴速度。</summary>
+    public void ApplyLightKnockback(float forceX)
+    {
+        _rb.linearVelocity = new Vector2(forceX, _rb.linearVelocity.y);
     }
 }

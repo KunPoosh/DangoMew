@@ -19,6 +19,8 @@ public class GameLifetimeScope : LifetimeScope
             builder.Register<InventoryService>(Lifetime.Scoped);
             builder.Register<ProgressService>(Lifetime.Scoped);
             builder.Register<SaveService>(Lifetime.Scoped);
+            builder.Register<AudioService>(Lifetime.Scoped);
+            builder.Register<DeathSequenceService>(Lifetime.Scoped);
         }
 #endif
         builder.Register<RoomService>(Lifetime.Scoped);
@@ -26,6 +28,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<PlayerHealth>();
         builder.RegisterComponentInHierarchy<PlayerController>();
         builder.RegisterComponentInHierarchy<PlayerAttack>();
+        builder.RegisterComponentInHierarchy<PlayerAudioController>();
 
         builder.RegisterComponentInHierarchy<BossUIController>();
         builder.RegisterComponentInHierarchy<GameUIBootstrap>();
@@ -34,5 +37,8 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<PlayerPickup>();
         builder.RegisterComponentInHierarchy<PlayerHUDController>();
         builder.RegisterComponentInHierarchy<RoomManager>();
+        builder.RegisterComponentInHierarchy<GameAudioController>();
+        builder.RegisterComponentInHierarchy<DeathCameraEffect>();
+        builder.RegisterComponentInHierarchy<DeathScreenUI>();
     }
 }

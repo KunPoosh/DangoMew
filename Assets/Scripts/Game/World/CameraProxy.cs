@@ -28,6 +28,7 @@ public class CameraProxy : MonoBehaviour
     public void SetBoundary(Collider2D boundary)
     {
         if (confiner == null) return;
+
         confiner.BoundingShape2D = boundary;
         confiner.InvalidateBoundingShapeCache();
     }

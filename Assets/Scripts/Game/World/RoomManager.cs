@@ -24,18 +24,25 @@ public class RoomManager : MonoBehaviour
 
     public RoomController CurrentRoom { get; private set; }
 
+    /// <summary>只读访问 RoomService，供 RoomAmbience 等组件订阅房间切换事件。</summary>
+    public RoomService RoomService => _roomService;
+
     private RoomService _roomService;
     private SaveService _saveService;
     private Transform _playerTransform;
 
     private readonly HashSet<RoomController> _activeRooms = new();
 
+    private DeathSequenceService _deathSequence;
+
     [Inject]
-    public void Construct(RoomService roomService, PlayerController playerController, SaveService saveService)
+    public void Construct(RoomService roomService, PlayerController playerController,
+        SaveService saveService, DeathSequenceService deathSequence)
     {
         _roomService = roomService;
         _playerTransform = playerController != null ? playerController.transform : null;
         _saveService = saveService;
+        _deathSequence = deathSequence;
     }
 
     private void Awake()
@@ -45,10 +52,26 @@ public class RoomManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_deathSequence != null)
+            _deathSequence.OnPhaseChanged -= HandleDeathPhase;
+
         _saveService?.StopPlaySession();
 
         if (Instance == this)
             Instance = null;
+    }
+
+    private void HandleDeathPhase(DeathPhase phase)
+    {
+        if (phase != DeathPhase.FadeIn) return;
+
+        // 死亡重载后 Cinemachine 需要经过完整初始化周期，
+        // FadeIn 时距场景加载已过数帧，此时重新设置边界一定生效。
+        if (CurrentRoom != null && cameraProxy != null && CurrentRoom.CameraBound != null)
+        {
+            Debug.Log($"[RoomManager] FadeIn: re-applying camera boundary for room={CurrentRoom.RoomId}, frame={Time.frameCount}");
+            cameraProxy.SetBoundary(CurrentRoom.CameraBound);
+        }
     }
 
     private void Start()
@@ -71,6 +94,9 @@ public class RoomManager : MonoBehaviour
         }
 
         _saveService?.StartPlaySession();
+
+        if (_deathSequence != null)
+            _deathSequence.OnPhaseChanged += HandleDeathPhase;
     }
 
     private void Update()

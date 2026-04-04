@@ -9,6 +9,9 @@ using VContainer.Unity;
 public class BootLifetimeScope : LifetimeScope
 {
     [SerializeField] private ItemDatabase itemDatabase;
+    [SerializeField] private MusicLibrary musicLibrary;
+    [SerializeField] private SFXLibrary sfxLibrary;
+    [SerializeField] private CVLibrary cvLibrary;
 
     public static BootLifetimeScope Instance { get; private set; }
 
@@ -41,6 +44,16 @@ public class BootLifetimeScope : LifetimeScope
 
         if (itemDatabase != null)
             builder.RegisterInstance(itemDatabase);
+
+        if (musicLibrary != null)
+            builder.RegisterInstance(musicLibrary);
+        if (sfxLibrary != null)
+            builder.RegisterInstance(sfxLibrary);
+        if (cvLibrary != null)
+            builder.RegisterInstance(cvLibrary);
+
+        builder.Register<AudioService>(Lifetime.Singleton);
+        builder.Register<DeathSequenceService>(Lifetime.Singleton);
 
         builder.RegisterEntryPoint<BootEntryPoint>();
     }
