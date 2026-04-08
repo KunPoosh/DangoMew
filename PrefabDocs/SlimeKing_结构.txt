@@ -1,0 +1,58 @@
+﻿# Prefab Structure
+# Prefab Name: SlimeKing
+# Asset Path: Assets/Prefabs/Boss/SlimeKing.prefab
+# Export Time: 2026-04-08 19:24:23
+
+SlimeKing
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @BoxCollider2D isTrigger=False
+   ├─ @SlimeKingController
+   ├─ @EnemyHealth
+   ├─ @EnemyStaggerReceiver
+   ├─ @EnemyKnockback
+   ├─ @EnemyHitFlash
+   ├─ @DeathDebrisSpawner
+   ├─ @EnemyLootDrop
+   ├─ VisualRoot
+   │  ├─ @Transform
+   │  ├─ @SortingGroup
+   │  └─ Sprite
+   │     ├─ @Transform
+   │     ├─ @Animator controller=SlimeKing_AC
+   │     └─ SlimeKing [NestedPrefab -> SlimeKing]
+   ├─ DamageTrigger
+   │  ├─ @Transform
+   │  ├─ @CircleCollider2D isTrigger=False
+   │  └─ @EnemyContactDamage
+   ├─ GroundCheck
+   │  └─ @Transform
+   ├─ ThrowPoint
+   │  └─ @Transform
+   └─ UIRoot [Inactive]
+      ├─ @Transform
+      ├─ @EnemyStatusUIController
+      ├─ @SortingGroup
+      └─ StatusCanvas
+         ├─ @Transform
+         ├─ @Canvas renderMode=WorldSpace
+         ├─ @CanvasScaler
+         ├─ @GraphicRaycaster
+         └─ BarRoot
+            ├─ @Transform
+            ├─ HpBg
+            │  ├─ @Transform
+            │  ├─ @CanvasRenderer
+            │  ├─ @Image
+            │  └─ HpFill
+            │     ├─ @Transform
+            │     ├─ @CanvasRenderer
+            │     └─ @Image
+            └─ PoiseBg
+               ├─ @Transform
+               ├─ @CanvasRenderer
+               ├─ @Image
+               └─ PoiseFill
+                  ├─ @Transform
+                  ├─ @CanvasRenderer
+                  └─ @Image

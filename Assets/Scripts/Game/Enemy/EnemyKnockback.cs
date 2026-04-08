@@ -25,6 +25,13 @@ public class EnemyKnockback : MonoBehaviour
     [SerializeField] private float poiseBreakKnockbackY = 2.5f;
     [SerializeField] private float poiseBreakKnockbackDuration = 0.28f;
 
+    [Header("Air Extend")]
+    [Tooltip("勾选后击退计时结束时若仍在空中，延长到落地才结束")]
+    [SerializeField] private bool extendUntilGrounded;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private float groundCheckRadius = 0.1f;
+    [SerializeField] private LayerMask groundLayer;
+
     private Coroutine _knockbackRoutine;
     private bool _isInKnockback;
 
@@ -84,6 +91,13 @@ public class EnemyKnockback : MonoBehaviour
         rb.linearVelocity = new Vector2(dirX * forceX, forceY);
 
         yield return new WaitForSeconds(duration);
+
+        // 空中延长：等待落地后再结束击退
+        if (extendUntilGrounded && groundCheck != null)
+        {
+            while (!Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
+                yield return null;
+        }
 
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 

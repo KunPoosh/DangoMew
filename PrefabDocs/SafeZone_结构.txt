@@ -1,0 +1,9 @@
+﻿# Prefab Structure
+# Prefab Name: SafeZone
+# Asset Path: Assets/Prefabs/Room/SafeZone.prefab
+# Export Time: 2026-04-08 19:24:24
+
+SafeZone
+   ├─ @Transform
+   ├─ @BoxCollider2D isTrigger=True
+   └─ @SafeZone

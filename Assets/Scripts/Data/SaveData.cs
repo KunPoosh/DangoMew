@@ -16,6 +16,8 @@ public class SaveData
     public InventorySaveData inventory;
     public WorldSaveData world;
     public ProgressSaveData progress;
+    public BossProgressSaveData bossProgress;
+    public ChestProgressSaveData chestProgress;
 }
 
 [Serializable]
@@ -63,6 +65,25 @@ public class ProgressEntry
 {
     public string key;
     public bool value;
+}
+
+[Serializable]
+public class BossProgressSaveData
+{
+    public List<BossKillEntry> kills = new();
+}
+
+[Serializable]
+public class BossKillEntry
+{
+    public string bossId;
+    public int count;
+}
+
+[Serializable]
+public class ChestProgressSaveData
+{
+    public List<string> openedChestIds = new();
 }
 
 /// <summary>

@@ -606,6 +606,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1543047943}
   - component: {fileID: 1543047942}
+  - component: {fileID: 1543047944}
   m_Layer: 0
   m_Name: BootLifetimeScope
   m_TagString: Untagged
@@ -648,6 +649,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1543047944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543047941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d5c241e3e7f0144b0f9ea66094676f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cursorNormal: {fileID: 2800000, guid: f368debec8d214f4fb9bdf474ff39fa2, type: 3}
+  cursorPress: {fileID: 2800000, guid: 7f70518d869d93946882b5aaa59fa04a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

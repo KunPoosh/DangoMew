@@ -1,18 +1,66 @@
 ﻿# Prefab Structure
 # Prefab Name: Checkpoint
 # Asset Path: Assets/Prefabs/Room/Checkpoint.prefab
-# Export Time: 2026-04-07 14:39:46
+# Export Time: 2026-04-08 19:24:24
 
 Checkpoint
    ├─ @Transform
    ├─ @Checkpoint
    ├─ @BoxCollider2D isTrigger=True
-   ├─ Visual
+   ├─ VisualRoot
    │  ├─ @Transform
-   │  ├─ @SortingGroup
-   │  └─ TestSprite
+   │  ├─ TestSprite [Inactive]
+   │  │  ├─ @Transform
+   │  │  └─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
+   │  ├─ Visual
+   │  │  ├─ @Transform
+   │  │  ├─ Tent_1_0
+   │  │  │  ├─ @Transform
+   │  │  │  ├─ @SpriteRenderer sprite=Tent_1_0 sortingLayer=Default order=0
+   │  │  │  └─ @SortingGroup
+   │  │  ├─ Log_1_0
+   │  │  │  ├─ @Transform
+   │  │  │  ├─ @SpriteRenderer sprite=Log_1_0 sortingLayer=Default order=0
+   │  │  │  └─ @SortingGroup
+   │  │  ├─ Bonfire_2_0
+   │  │  │  ├─ @Transform
+   │  │  │  ├─ @SpriteRenderer sprite=Bonfire_2_0 sortingLayer=Default order=0
+   │  │  │  └─ @SortingGroup
+   │  │  └─ Log_3_0
+   │  │     ├─ @Transform
+   │  │     ├─ @SpriteRenderer sprite=Log_3_0 sortingLayer=Default order=0
+   │  │     └─ @SortingGroup
+   │  └─ HighlightRoot
    │     ├─ @Transform
-   │     └─ @SpriteRenderer sprite=红宝石_0 sortingLayer=Default order=0
-   └─ Collider
-      ├─ @Transform
-      └─ @BoxCollider2D isTrigger=True
+   │     ├─ @SortingGroup
+   │     ├─ Shadow-point-white-2_0
+   │     │  ├─ @Transform
+   │     │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │     ├─ Shadow-point-white-2_0 (2)
+   │     │  ├─ @Transform
+   │     │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │     ├─ Shadow-point-white-2_0 (4)
+   │     │  ├─ @Transform
+   │     │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │     ├─ Shadow-point-white-2_0 (3)
+   │     │  ├─ @Transform
+   │     │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │     └─ Shadow-point-white-2_0 (1)
+   │        ├─ @Transform
+   │        └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   ├─ PromptRoot
+   │  ├─ @Transform
+   │  ├─ PromptBG
+   │  │  ├─ @Transform
+   │  │  ├─ @SortingGroup
+   │  │  └─ Shadow-point-white-2_0 (5)
+   │  │     ├─ @Transform
+   │  │     └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │  └─ PromptText
+   │     ├─ @Transform
+   │     ├─ @MeshRenderer
+   │     ├─ @TextMeshPro
+   │     ├─ @SortingGroup
+   │     └─ @MeshFilter
+   └─ SpawnPoint
+      └─ @Transform

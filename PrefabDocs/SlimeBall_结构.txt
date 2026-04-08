@@ -1,0 +1,15 @@
+﻿# Prefab Structure
+# Prefab Name: SlimeBall
+# Asset Path: Assets/Prefabs/Projectile/SlimeBall.prefab
+# Export Time: 2026-04-08 19:24:24
+
+SlimeBall
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @CircleCollider2D isTrigger=True
+   ├─ @Projectile
+   └─ VisualRoot
+      ├─ @Transform
+      └─ Slime_King_Bullet_1_0
+         ├─ @Transform
+         └─ @SpriteRenderer sprite=Slime_King_Bullet_1_0 sortingLayer=Default order=0

@@ -13,9 +13,11 @@ public class EnemyStaggerReceiver : MonoBehaviour
     [Header("Threshold")]
     [SerializeField] private float heavyStaggerThreshold = 15f;
 
-    [Header("Toughness Bonus")]
-    [SerializeField] private float staggerToughnessBonus = 12f;
-    [SerializeField] private float heavyStaggerToughnessBonus = 24f;
+    [Header("Toughness Bonus (baseToughness 倍率)")]
+    [Tooltip("普通硬直后获得的临时韧性 = baseToughness × 此倍率")]
+    [SerializeField] private float staggerToughnessMultiplier = 0.5f;
+    [Tooltip("重击硬直后获得的临时韧性 = baseToughness × 此倍率")]
+    [SerializeField] private float heavyStaggerToughnessMultiplier = 1f;
 
     private IStaggerable _staggerable;
 
@@ -41,20 +43,26 @@ public class EnemyStaggerReceiver : MonoBehaviour
         if (enemyHealth == null || enemyHealth.IsDead || impact <= 0f)
             return HitReaction.None;
 
+        // 重击判定：只看 baseToughness（固定阈值），不受临时韧性/出招韧性影响
         if (impact >= enemyHealth.BaseToughness + heavyStaggerThreshold)
         {
-            enemyHealth.AddTemporaryToughness(heavyStaggerToughnessBonus);
+            float bonus = enemyHealth.BaseToughness * heavyStaggerToughnessMultiplier;
+            enemyHealth.SetTemporaryToughness(bonus);
             _staggerable?.OnHeavyStagger(hitDirection);
             return HitReaction.HeavyStagger;
         }
 
+        // 普通硬直判定：看 CurrentToughness（含临时韧性 + 出招韧性）
         if (impact >= enemyHealth.CurrentToughness)
         {
-            enemyHealth.AddTemporaryToughness(staggerToughnessBonus);
+            float bonus = enemyHealth.BaseToughness * staggerToughnessMultiplier;
+            enemyHealth.SetTemporaryToughness(bonus);
             _staggerable?.OnStagger(hitDirection);
             return HitReaction.Stagger;
         }
 
+        // 未突破韧性 → 消耗临时韧性（一次性护盾）
+        enemyHealth.ConsumeTemporaryToughness();
         return HitReaction.None;
     }
 }

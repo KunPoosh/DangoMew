@@ -40,6 +40,8 @@ public class BootLifetimeScope : LifetimeScope
         builder.Register<PlayerStateService>(Lifetime.Singleton);
         builder.Register<InventoryService>(Lifetime.Singleton);
         builder.Register<ProgressService>(Lifetime.Singleton);
+        builder.Register<BossProgressService>(Lifetime.Singleton);
+        builder.Register<ChestProgressService>(Lifetime.Singleton);
         builder.Register<SaveService>(Lifetime.Singleton);
 
         if (itemDatabase != null)

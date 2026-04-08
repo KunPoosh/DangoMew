@@ -628,7 +628,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 3
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -657,8 +657,8 @@ MonoBehaviour:
   enemyKnockback: {fileID: 4587340293565959430}
   enemyHealth: {fileID: 870251589019043986}
   animator: {fileID: 2750099857635056567}
-  jumpSpeedX: 2
-  jumpSpeedY: 9
+  jumpSpeedX: 1.5
+  jumpSpeedY: 7.5
   jumpRandomOffset: 0.5
   airHorizontalForce: 8
   idleMinTime: 1
@@ -746,7 +746,6 @@ MonoBehaviour:
   maxHp: 45
   baseToughness: 25
   maxPoise: 20
-  toughnessRecoverRate: 20
   hitStopDuration: 0.05
   destroyOnDeath: 1
   deathDestroyDelay: 2
@@ -816,6 +815,12 @@ MonoBehaviour:
   poiseBreakKnockbackX: 2
   poiseBreakKnockbackY: 2
   poiseBreakKnockbackDuration: 0.2
+  extendUntilGrounded: 1
+  groundCheck: {fileID: 5462272938554755890}
+  groundCheckRadius: 0.1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &7497630900033692454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -829,9 +834,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyHealth: {fileID: 870251589019043986}
-  heavyStaggerThreshold: 15
-  staggerToughnessBonus: 12
-  heavyStaggerToughnessBonus: 24
+  heavyStaggerThreshold: 10
+  staggerToughnessMultiplier: 0.5
+  heavyStaggerToughnessMultiplier: 1
 --- !u!114 &1081496673379234311
 MonoBehaviour:
   m_ObjectHideFlags: 0

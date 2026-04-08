@@ -241,6 +241,7 @@ public class InventoryPanelUI : MonoBehaviour
         RefreshAll();
         ClearAllHighlights();
         ApplyPauseState();
+        CursorManager.Instance?.SetGameCursorVisible(true);
         if (openBagClip != null)
             AudioService.Instance?.PlaySFX(openBagClip);
     }
@@ -261,6 +262,7 @@ public class InventoryPanelUI : MonoBehaviour
         _isOpen = false;
         tooltip.Hide();
         FadeOut(panelRoot, panelRootGroup);
+        CursorManager.Instance?.SetGameCursorVisible(false);
         if (closeBagClip != null)
             AudioService.Instance?.PlaySFX(closeBagClip);
 

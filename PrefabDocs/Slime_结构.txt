@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: Slime
 # Asset Path: Assets/Prefabs/Enemy/Slime.prefab
-# Export Time: 2026-04-07 14:39:46
+# Export Time: 2026-04-08 19:24:23
 
 Slime
    ├─ @Transform
@@ -34,7 +34,7 @@ Slime
    │  │        └─ @SpriteRenderer sprite=White_Slime_2_0 sortingLayer=Default order=0
    │  ├─ Body
    │  │  ├─ @Transform
-   │  │  └─ @BoxCollider2D isTrigger=False
+   │  │  └─ @CircleCollider2D isTrigger=False
    │  ├─ DamageTrigger
    │  │  ├─ @Transform
    │  │  ├─ @BoxCollider2D isTrigger=True

@@ -1,7 +1,7 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Game/Game.unity
 # Scene Name: Game
-# Export Time: 2026-04-07 14:39:56
+# Export Time: 2026-04-08 19:24:18
 
 [Root Count] 7
 
@@ -1910,6 +1910,7 @@ _Canvas
 │  │  │           ├─ @CanvasRenderer
 │  │  │           ├─ @Image
 │  │  │           ├─ @Button
+│  │  │           ├─ @UIButtonSFX
 │  │  │           └─ Text (TMP)
 │  │  │              ├─ @Transform
 │  │  │              ├─ @CanvasRenderer
@@ -3125,7 +3126,10 @@ _Level
 │  │  │  └─ @Transform
 │  │  ├─ Interactables
 │  │  │  ├─ @Transform
-│  │  │  └─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│  │  │  ├─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│  │  │  ├─ SafeZone [PrefabInstance -> SafeZone] [Path: Assets/Prefabs/Room/SafeZone.prefab] [Not Expanded]
+│  │  │  ├─ SignBoard [PrefabInstance -> SignBoard] [Path: Assets/Prefabs/Room/SignBoard.prefab] [Not Expanded]
+│  │  │  └─ SignBoard (1) [PrefabInstance -> SignBoard] [Path: Assets/Prefabs/Room/SignBoard.prefab] [Not Expanded]
 │  │  └─ RoomSFXPoint
 │  │     ├─ @Transform
 │  │     ├─ SFXPoint
@@ -4669,11 +4673,17 @@ _Level
 │  │  │  ├─ @Transform
 │  │  │  ├─ SpawnPoint (5) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  ├─ SpawnPoint (3) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
+│  │  │  ├─ SpawnPoint (4) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  ├─ SpawnPoint (2) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  └─ SpawnPoint (1) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  ├─ Interactables
-│  │  │  └─ @Transform
+│  │  │  ├─ @Transform
+│  │  │  ├─ SafeZone [PrefabInstance -> SafeZone] [Path: Assets/Prefabs/Room/SafeZone.prefab] [Not Expanded]
+│  │  │  ├─ SafeZone (1) [PrefabInstance -> SafeZone] [Path: Assets/Prefabs/Room/SafeZone.prefab] [Not Expanded]
+│  │  │  ├─ SignBoard (2) [PrefabInstance -> SignBoard] [Path: Assets/Prefabs/Room/SignBoard.prefab] [Not Expanded]
+│  │  │  └─ SignBoard (3) [PrefabInstance -> SignBoard] [Path: Assets/Prefabs/Room/SignBoard.prefab] [Not Expanded]
 │  │  └─ RoomSFXPoint
 │  │     ├─ @Transform
 │  │     ├─ SFXPoint
@@ -4754,7 +4764,9 @@ _Level
 │     │  ├─ SpawnPoint (4) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │     │  └─ BossSpawnPoint [PrefabInstance -> BossSpawnPoint] [Path: Assets/Prefabs/Room/BossSpawnPoint.prefab] [Not Expanded]
 │     └─ Interactables
-│        └─ @Transform
+│        ├─ @Transform
+│        ├─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│        └─ SafeZone [PrefabInstance -> SafeZone] [Path: Assets/Prefabs/Room/SafeZone.prefab] [Not Expanded]
 _Lighting
 │  ├─ @Transform
 │  └─ Global Light 2D
@@ -4787,6 +4799,12 @@ _Systems
    ├─ RoomManager
    │  ├─ @Transform
    │  └─ @RoomManager
-   └─ GameAudioController
+   ├─ GameAudioController
+   │  ├─ @Transform
+   │  └─ @GameAudioController
+   ├─ DamageNumberService
+   │  ├─ @Transform
+   │  └─ @DamageNumberService
+   └─ NewGameItemsGiver
       ├─ @Transform
-      └─ @GameAudioController
+      └─ @NewGameItemsGiver

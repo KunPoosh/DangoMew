@@ -1,0 +1,22 @@
+﻿# Prefab Structure
+# Prefab Name: HealVFX
+# Asset Path: Assets/Prefabs/World/HealVFX.prefab
+# Export Time: 2026-04-08 19:24:24
+
+HealVFX
+   ├─ @Transform
+   ├─ @HitVFX
+   ├─ @Animator controller=SaveHeal
+   ├─ @SortingGroup
+   ├─ Heal_0
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Heal sortingLayer=Default order=0
+   ├─ Heal_2_0
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Heal_2_0 sortingLayer=Default order=0
+   ├─ Heal_2_0 (1)
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=Heal_2_0 sortingLayer=Default order=0
+   └─ Heal_2_0 (2)
+      ├─ @Transform
+      └─ @SpriteRenderer sprite=Heal_2_0 sortingLayer=Default order=0

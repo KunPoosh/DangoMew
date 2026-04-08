@@ -31,7 +31,7 @@ public class PlayerStateService
         { StatType.Defense, 0f },
         { StatType.MaxHp, 100f },
         { StatType.MoveSpeed, 0f },
-        { StatType.HpRegen, 1f },
+        { StatType.HpRegen, 0.5f },
         { StatType.Toughness, 20f }
     };
 

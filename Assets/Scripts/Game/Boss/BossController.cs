@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -5,7 +6,7 @@ using UnityEngine;
 /// Boss 行为控制器。
 /// 结构与 EnemyController 保持一致：移动决策 + 反应状态 + 技能协程。
 /// </summary>
-public class BossController : MonoBehaviour, IStaggerable
+public class BossController : MonoBehaviour, IStaggerable, IBossInitializable
 {
     private enum ReactionState
     {
@@ -24,6 +25,10 @@ public class BossController : MonoBehaviour, IStaggerable
         Recover,
         Dead
     }
+
+    [Header("Identity")]
+    [Tooltip("全局唯一 Boss ID，用于击破记录")]
+    [SerializeField] private string bossId;
 
     [Header("Refs")]
     [SerializeField] private Rigidbody2D rb;
@@ -86,6 +91,7 @@ public class BossController : MonoBehaviour, IStaggerable
     private float _reactionTimer;
     private bool _poiseBreakEndedThisFrame;
     private Coroutine _currentActionRoutine;
+    private bool _hasAggro;
 
     private void Reset()
     {
@@ -134,6 +140,10 @@ public class BossController : MonoBehaviour, IStaggerable
         if (combatHealth != null)
             combatHealth.OnDead -= HandleDead;
     }
+
+    public string BossId => bossId;
+    public event Action OnAggroActivated;
+    public event Action OnAggroLost;
 
     public void SetPlayer(Transform target)
     {
@@ -219,6 +229,12 @@ public class BossController : MonoBehaviour, IStaggerable
 
     private void DecideAction(float distance)
     {
+        if (!_hasAggro)
+        {
+            _hasAggro = true;
+            OnAggroActivated?.Invoke();
+        }
+
         FaceToPlayerImmediate();
 
         bool canDash = Time.time >= _lastDashTime + dashCooldown;

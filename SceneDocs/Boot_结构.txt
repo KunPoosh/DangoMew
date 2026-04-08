@@ -1,13 +1,14 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Boot/Boot.unity
 # Scene Name: Boot
-# Export Time: 2026-04-07 14:39:55
+# Export Time: 2026-04-08 19:24:17
 
 [Root Count] 5
 
 BootLifetimeScope
 │  ├─ @Transform
-│  └─ @BootLifetimeScope
+│  ├─ @BootLifetimeScope
+│  └─ @CursorManager
 Canvas
 │  ├─ @Transform
 │  ├─ @Canvas renderMode=ScreenSpaceOverlay

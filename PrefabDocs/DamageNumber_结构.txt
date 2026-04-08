@@ -1,0 +1,12 @@
+﻿# Prefab Structure
+# Prefab Name: DamageNumber
+# Asset Path: Assets/Prefabs/World/DamageNumber.prefab
+# Export Time: 2026-04-08 19:24:24
+
+DamageNumber
+   ├─ @Transform
+   ├─ @SortingGroup
+   ├─ @DamageNumber
+   ├─ @MeshRenderer
+   ├─ @TextMeshPro
+   └─ @MeshFilter

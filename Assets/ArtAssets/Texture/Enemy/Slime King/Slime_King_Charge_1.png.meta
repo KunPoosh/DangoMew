@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: e2bfe7fb5ce1afd40bbeb5426f1227c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -912535547822573022
+    second: Slime_King_Charge_1_0
+  - first:
+      213: -4237374555856820896
+    second: Slime_King_Charge_1_1
+  - first:
+      213: 5270791585421623682
+    second: Slime_King_Charge_1_2
+  - first:
+      213: 7848607020125632644
+    second: Slime_King_Charge_1_3
+  - first:
+      213: 3177560018938253106
+    second: Slime_King_Charge_1_4
+  - first:
+      213: 4867280269260772989
+    second: Slime_King_Charge_1_5
+  - first:
+      213: -2824798289270470587
+    second: Slime_King_Charge_1_6
+  - first:
+      213: -8755345590253979239
+    second: Slime_King_Charge_1_7
+  - first:
+      213: 3656966494254926663
+    second: Slime_King_Charge_1_8
+  - first:
+      213: -4523579374105493383
+    second: Slime_King_Charge_1_9
+  - first:
+      213: 5418369952240055488
+    second: Slime_King_Charge_1_10
+  - first:
+      213: -5416213029709557540
+    second: Slime_King_Charge_1_11
+  - first:
+      213: -6031360026852214278
+    second: Slime_King_Charge_1_12
+  - first:
+      213: 4902956114964726015
+    second: Slime_King_Charge_1_13
+  - first:
+      213: -5042280669406509147
+    second: Slime_King_Charge_1_14
+  - first:
+      213: -214158786113184888
+    second: Slime_King_Charge_1_15
+  - first:
+      213: -7580362572311846866
+    second: Slime_King_Charge_1_16
+  - first:
+      213: 2614015436209669987
+    second: Slime_King_Charge_1_17
+  - first:
+      213: 1628217078878341150
+    second: Slime_King_Charge_1_18
+  - first:
+      213: 2717004232603412402
+    second: Slime_King_Charge_1_19
+  - first:
+      213: 8474602180851587166
+    second: Slime_King_Charge_1_20
+  - first:
+      213: -2866778878485114597
+    second: Slime_King_Charge_1_21
+  - first:
+      213: 6756311019824852907
+    second: Slime_King_Charge_1_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_0
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 917
+        width: 61
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a7e1b01c50653f0800000000000000
+      internalID: -912535547822573022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_1
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 953
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06520e1ca42d135c0800000000000000
+      internalID: -4237374555856820896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 979
+        width: 47
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2818c26650d952940800000000000000
+      internalID: 5270791585421623682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_3
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 962
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488b938408adbec60800000000000000
+      internalID: 7848607020125632644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_4
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 84
+        width: 832
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f4c457006f81c20800000000000000
+      internalID: 3177560018938253106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_5
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 921
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d765e8fed9d0c8340800000000000000
+      internalID: 4867280269260772989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_6
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 918
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54807ed1cec4cc8d0800000000000000
+      internalID: -2824798289270470587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_7
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 892
+        width: 45
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999f02fc293ce7680800000000000000
+      internalID: -8755345590253979239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_8
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 880
+        width: 66
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b029da6a720c230800000000000000
+      internalID: 3656966494254926663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_9
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 673
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9708825b6840931c0800000000000000
+      internalID: -4523579374105493383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_10
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 576
+        width: 97
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c43be883cae13b40800000000000000
+      internalID: 5418369952240055488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_11
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 636
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0d15022feb5d4b0800000000000000
+      internalID: -5416213029709557540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_12
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 561
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af9bbf6d20e4c4ca0800000000000000
+      internalID: -6031360026852214278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_13
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 561
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff04dcd0c9cca0440800000000000000
+      internalID: 4902956114964726015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_14
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 591
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7c4324278360ab0800000000000000
+      internalID: -5042280669406509147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_15
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 505
+        width: 54
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bd13cf7b7270df0800000000000000
+      internalID: -214158786113184888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_16
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 457
+        width: 64
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20afa827642dc690800000000000000
+      internalID: -7580362572311846866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_17
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 531
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3674aa88039d64420800000000000000
+      internalID: 2614015436209669987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_18
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 489
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1884cb7ec6989610800000000000000
+      internalID: 1628217078878341150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_19
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 414
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b72f8944fcb4b520800000000000000
+      internalID: 2717004232603412402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_20
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 385
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58d86a78c5db9570800000000000000
+      internalID: 8474602180851587166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_21
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 53
+        width: 48
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b115d428cc72738d0800000000000000
+      internalID: -2866778878485114597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_King_Charge_1_22
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 82
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bafa7b8731d33cd50800000000000000
+      internalID: 6756311019824852907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Slime_King_Charge_1_0: -912535547822573022
+      Slime_King_Charge_1_1: -4237374555856820896
+      Slime_King_Charge_1_10: 5418369952240055488
+      Slime_King_Charge_1_11: -5416213029709557540
+      Slime_King_Charge_1_12: -6031360026852214278
+      Slime_King_Charge_1_13: 4902956114964726015
+      Slime_King_Charge_1_14: -5042280669406509147
+      Slime_King_Charge_1_15: -214158786113184888
+      Slime_King_Charge_1_16: -7580362572311846866
+      Slime_King_Charge_1_17: 2614015436209669987
+      Slime_King_Charge_1_18: 1628217078878341150
+      Slime_King_Charge_1_19: 2717004232603412402
+      Slime_King_Charge_1_2: 5270791585421623682
+      Slime_King_Charge_1_20: 8474602180851587166
+      Slime_King_Charge_1_21: -2866778878485114597
+      Slime_King_Charge_1_22: 6756311019824852907
+      Slime_King_Charge_1_3: 7848607020125632644
+      Slime_King_Charge_1_4: 3177560018938253106
+      Slime_King_Charge_1_5: 4867280269260772989
+      Slime_King_Charge_1_6: -2824798289270470587
+      Slime_King_Charge_1_7: -8755345590253979239
+      Slime_King_Charge_1_8: 3656966494254926663
+      Slime_King_Charge_1_9: -4523579374105493383
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

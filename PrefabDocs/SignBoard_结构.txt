@@ -1,0 +1,39 @@
+﻿# Prefab Structure
+# Prefab Name: SignBoard
+# Asset Path: Assets/Prefabs/Room/SignBoard.prefab
+# Export Time: 2026-04-08 19:24:24
+
+SignBoard
+   ├─ @Transform
+   ├─ @SignBoard
+   ├─ @BoxCollider2D isTrigger=True
+   ├─ SignBoardSprite
+   │  ├─ @Transform
+   │  └─ GuideSign_1_0
+   │     ├─ @Transform
+   │     ├─ @SpriteRenderer sprite=GuideSign_1_0 sortingLayer=Default order=0
+   │     └─ @SortingGroup
+   └─ ContentRoot
+      ├─ @Transform
+      ├─ Background
+      │  ├─ @Transform
+      │  ├─ Shadow-point-white-2_0
+      │  │  ├─ @Transform
+      │  │  ├─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+      │  │  └─ @SortingGroup
+      │  ├─ Shadow-point-white-2_0 (1)
+      │  │  ├─ @Transform
+      │  │  ├─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+      │  │  └─ @SortingGroup
+      │  └─ Paper_1_0
+      │     ├─ @Transform
+      │     ├─ @SpriteRenderer sprite=Paper_1_0 sortingLayer=Default order=0
+      │     └─ @SortingGroup
+      └─ Text
+         ├─ @Transform
+         └─ PromptText
+            ├─ @Transform
+            ├─ @MeshRenderer
+            ├─ @TextMeshPro
+            ├─ @SortingGroup
+            └─ @MeshFilter

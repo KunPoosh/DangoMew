@@ -263,6 +263,9 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable, ISafeZon
         switch (_aiState)
         {
             case AIState.Idle:
+                // 必须在地面上才能执行跳跃，空中时（如被Boss抛射）等待落地
+                if (!_isGrounded) break;
+
                 _idleTimer += Time.deltaTime;
                 if (_idleTimer >= _nextIdleTime)
                 {
@@ -461,6 +464,10 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable, ISafeZon
         _reactionTimer -= Time.deltaTime;
         if (_reactionTimer <= 0f)
         {
+            // 空中不恢复，延长到落地
+            if (!_isGrounded)
+                return;
+
             if (_reactionState == ReactionState.PoiseBreak)
                 _poiseBreakEndedThisFrame = true;
 

@@ -17,7 +17,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [Header("Stagger")]
     [SerializeField] private float baseToughness = 25f;
     [SerializeField] private float maxPoise = 30f;
-    [SerializeField] private float toughnessRecoverRate = 20f;
 
     [Header("Hit Stop")]
     [SerializeField] private float hitStopDuration = 0.03f;
@@ -37,6 +36,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private Rigidbody2D _rb;
     private int _currentHp;
     private float _currentToughness;
+    private float _temporaryToughness;
     private float _actionToughnessBonus;
     private float _currentPoise;
     private bool _isDead;
@@ -46,7 +46,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public int CurrentHp => _currentHp;
     public int MaxHp => maxHp;
     public float BaseToughness => baseToughness;
-    public float CurrentToughness => _currentToughness + _actionToughnessBonus;
+    public float CurrentToughness => _currentToughness + _temporaryToughness + _actionToughnessBonus;
     public float CurrentPoise => _currentPoise;
     public float MaxPoise => maxPoise;
     public bool IsDead => _isDead;
@@ -66,6 +66,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         _currentHp = maxHp;
         _currentPoise = maxPoise;
         _currentToughness = baseToughness;
+        _temporaryToughness = 0f;
 
         OnHpChanged?.Invoke(_currentHp, maxHp);
         OnPoiseChanged?.Invoke(_currentPoise, maxPoise);
@@ -91,6 +92,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         _currentHp = maxHp;
         _currentToughness = baseToughness;
+        _temporaryToughness = 0f;
         _actionToughnessBonus = 0f;
         _currentPoise = maxPoise;
 
@@ -110,7 +112,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private void Update()
     {
         RestorePoiseAfterBreak();
-        RecoverToughness();
     }
 
     public void TakeDamage(HitContext ctx)
@@ -177,12 +178,21 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         OnHit?.Invoke(ctx.reaction);
     }
 
-    public void AddTemporaryToughness(float amount)
+    /// <summary>
+    /// 设置临时韧性（一次性护盾）。覆盖之前的值，不叠加。
+    /// 硬直后调用，下次受击未突破韧性时被消耗。
+    /// </summary>
+    public void SetTemporaryToughness(float amount)
     {
-        if (amount <= 0f)
-            return;
+        _temporaryToughness = Mathf.Max(0f, amount);
+    }
 
-        _currentToughness += amount;
+    /// <summary>
+    /// 消耗临时韧性（受击未突破时调用）。
+    /// </summary>
+    public void ConsumeTemporaryToughness()
+    {
+        _temporaryToughness = 0f;
     }
 
     /// <summary>
@@ -193,23 +203,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         _actionToughnessBonus = Mathf.Max(0f, amount);
     }
 
-    private void RecoverToughness()
-    {
-        if (_isDead)
-            return;
-
-        if (_currentToughness <= baseToughness)
-        {
-            _currentToughness = baseToughness;
-            return;
-        }
-
-        _currentToughness = Mathf.MoveTowards(
-            _currentToughness,
-            baseToughness,
-            toughnessRecoverRate * Time.deltaTime
-        );
-    }
 
     private void RestorePoiseAfterBreak()
     {
@@ -229,6 +222,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             return;
 
         _isDead = true;
+        _temporaryToughness = 0f;
         SetActionToughnessBonus(0f);
 
         DisableDeathCollisionAndMotion();

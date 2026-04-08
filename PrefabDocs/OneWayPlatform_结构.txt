@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: OneWayPlatform
 # Asset Path: Assets/Prefabs/Room/OneWayPlatform.prefab
-# Export Time: 2026-04-07 14:39:46
+# Export Time: 2026-04-08 19:24:24
 
 OneWayPlatform
    ├─ @Transform
@@ -9,4 +9,5 @@ OneWayPlatform
    ├─ @BoxCollider2D isTrigger=False
    ├─ @PlatformEffector2D
    ├─ @OneWayPlatform
-   └─ @SortingGroup
+   ├─ @SortingGroup
+   └─ @GroundMaterial

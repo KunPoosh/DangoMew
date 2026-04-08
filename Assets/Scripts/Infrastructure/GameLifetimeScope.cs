@@ -18,6 +18,8 @@ public class GameLifetimeScope : LifetimeScope
             builder.Register<PlayerStateService>(Lifetime.Scoped);
             builder.Register<InventoryService>(Lifetime.Scoped);
             builder.Register<ProgressService>(Lifetime.Scoped);
+            builder.Register<BossProgressService>(Lifetime.Scoped);
+            builder.Register<ChestProgressService>(Lifetime.Scoped);
             builder.Register<SaveService>(Lifetime.Scoped);
             builder.Register<AudioService>(Lifetime.Scoped);
             builder.Register<DeathSequenceService>(Lifetime.Scoped);
@@ -41,5 +43,6 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<DeathCameraEffect>();
         builder.RegisterComponentInHierarchy<DeathScreenUI>();
         builder.RegisterComponentInHierarchy<SettingsPanelUI>();
+        builder.RegisterComponentInHierarchy<NewGameItemsGiver>();
     }
 }

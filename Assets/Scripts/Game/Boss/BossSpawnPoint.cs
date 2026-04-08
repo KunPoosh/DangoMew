@@ -2,62 +2,135 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Boss 独立生成点。
-/// 不参与普通 EnemySpawner，房间加载/启用时单独生成 Boss。
-/// 房间卸载/禁用时可按配置销毁当前 Boss。
+/// Boss 生成点。
+/// 负责：
+/// - 根据击破记录决定是否自动生成 Boss
+/// - 管理 Boss 生命周期（生成 / 销毁）
+/// - 监听仇恨事件驱动血条 UI 和 Boss BGM
+/// - Boss 死亡时记录击破
+///
+/// bossId 由 Boss 预制体上的 IBossInitializable.BossId 提供，
+/// BossSpawnPoint 从预制体读取用于击破检查，不重复配置。
+///
+/// 使用方式：作为房间子物体放置，房间激活 → OnEnable 自动检查。
 /// </summary>
 public class BossSpawnPoint : MonoBehaviour
 {
+    [Header("Boss Config")]
     [SerializeField] private GameObject bossPrefab;
     [SerializeField] private Transform spawnAnchor;
-    [SerializeField] private PlayerController playerOverride;
-    [SerializeField] private bool spawnOnEnable = true;
-    [SerializeField] private bool destroyBossOnDisable = true;
-    [SerializeField] private bool respawnIfMissing = false;
 
+    [Header("UI")]
+    [Tooltip("Boss 血条 UI（场景中的 BossUIController）")]
+    [SerializeField] private BossUIController bossUIController;
+
+    [Header("Boss BGM")]
+    [SerializeField] private AudioClip bossBGM;
+    [SerializeField, Range(0f, 1f)] private float bossBGMVolume = 1f;
+
+    // ── Runtime ──
+    private string _bossId;
     private GameObject _bossInstance;
     private EnemyHealth _bossHealth;
+    private IBossInitializable _bossInit;
+    private GameAudioController _gameAudio;
+    private bool _bossBGMActive;
 
     public GameObject CurrentBossInstance => _bossInstance;
     public EnemyHealth CurrentBossHealth => _bossHealth;
 
+    /// <summary>Boss 生成后触发（传递 EnemyHealth 供外部监听）。</summary>
     public event Action<EnemyHealth> OnBossSpawned;
+
+    /// <summary>Boss 死亡后触发。</summary>
     public event Action<EnemyHealth> OnBossDied;
+
+    /// <summary>Boss 实例被清除后触发。</summary>
     public event Action OnBossCleared;
+
+    // ───────── Lifecycle ─────────
+
+    private void Awake()
+    {
+        // 从预制体资产读取 bossId（不需要实例化）
+        CacheBossId();
+    }
 
     private void OnEnable()
     {
-        if (spawnOnEnable)
-            SpawnIfNeeded();
+        // 未击破 → 自动生成
+        if (!HasBeenDefeated())
+            SpawnBoss();
     }
 
     private void OnDisable()
     {
-        if (destroyBossOnDisable)
-            ClearBossInstance(destroyInstance: true);
-    }
-
-    private void Update()
-    {
-        if (!respawnIfMissing)
-            return;
-
-        if (_bossInstance == null)
-            SpawnIfNeeded();
+        // 离开房间 → 清理 Boss
+        StopBossBGM();
+        ClearBossInstance(destroyInstance: true);
     }
 
     private void LateUpdate()
     {
-        // 处理“外部销毁”导致的引用清理。
+        // 外部销毁导致的引用清理
         if (_bossInstance == null && _bossHealth != null)
         {
-            UnsubscribeBossDeath();
+            UnsubscribeAll();
             _bossHealth = null;
+            _bossInit = null;
+            StopBossBGM();
             OnBossCleared?.Invoke();
         }
     }
 
-    public EnemyHealth SpawnIfNeeded()
+    // ───────── Public API ─────────
+
+    /// <summary>
+    /// 手动生成 Boss（用于已击破后的重新挑战等场景）。
+    /// </summary>
+    public EnemyHealth ManualSpawn()
+    {
+        return SpawnBoss();
+    }
+
+    /// <summary>
+    /// 清除当前 Boss 实例。
+    /// </summary>
+    public void ClearBossInstance(bool destroyInstance)
+    {
+        UnsubscribeAll();
+
+        if (destroyInstance && _bossInstance != null)
+            Destroy(_bossInstance);
+
+        _bossInstance = null;
+        _bossHealth = null;
+        _bossInit = null;
+        OnBossCleared?.Invoke();
+    }
+
+    // ───────── Boss ID ─────────
+
+    /// <summary>
+    /// 从预制体资产上的 IBossInitializable 读取 bossId，
+    /// 用于在实例化之前查询击破记录。
+    /// </summary>
+    private void CacheBossId()
+    {
+        _bossId = null;
+        if (bossPrefab == null) return;
+
+        var init = bossPrefab.GetComponent<IBossInitializable>();
+        if (init != null)
+            _bossId = init.BossId;
+
+        if (string.IsNullOrEmpty(_bossId))
+            Debug.LogWarning($"[BossSpawnPoint] bossPrefab '{bossPrefab.name}' has no BossId configured.");
+    }
+
+    // ───────── Spawn ─────────
+
+    private EnemyHealth SpawnBoss()
     {
         if (_bossInstance != null)
             return _bossHealth;
@@ -73,52 +146,131 @@ public class BossSpawnPoint : MonoBehaviour
 
         _bossInstance = Instantiate(bossPrefab, pos, rot, transform);
         _bossHealth = _bossInstance.GetComponent<EnemyHealth>();
+        _bossInit = _bossInstance.GetComponent<IBossInitializable>();
 
-        var bossController = _bossInstance.GetComponent<BossController>();
-        if (bossController != null)
+        // 注入玩家引用 & 监听仇恨事件
+        if (_bossInit != null)
         {
-            var playerTarget = playerOverride != null
-                ? playerOverride.transform
-                : FindFirstObjectByType<PlayerController>()?.transform;
+            // 确保运行时 bossId 与实例一致
+            _bossId = _bossInit.BossId;
 
-            bossController.SetPlayer(playerTarget);
+            var playerTarget = FindFirstObjectByType<PlayerController>()?.transform;
+            _bossInit.SetPlayer(playerTarget);
+
+            _bossInit.OnAggroActivated += HandleAggroActivated;
+            _bossInit.OnAggroLost += HandleAggroLost;
         }
 
-        if (_bossHealth == null)
+        if (_bossHealth != null)
         {
-            Debug.LogError("[BossSpawnPoint] Spawned boss has no EnemyHealth component.");
+            _bossHealth.OnDead += HandleBossDead;
         }
         else
         {
-            _bossHealth.OnDead += HandleBossDead;
+            Debug.LogError($"[BossSpawnPoint] Spawned boss has no EnemyHealth. bossId={_bossId}");
         }
 
         OnBossSpawned?.Invoke(_bossHealth);
         return _bossHealth;
     }
 
-    public void ClearBossInstance(bool destroyInstance)
+    // ───────── Aggro → UI + BGM ─────────
+
+    private void HandleAggroActivated()
     {
-        UnsubscribeBossDeath();
+        // 绑定血条 UI
+        if (bossUIController != null && _bossHealth != null)
+            bossUIController.BindBoss(_bossHealth);
 
-        if (destroyInstance && _bossInstance != null)
-            Destroy(_bossInstance);
-
-        _bossInstance = null;
-        _bossHealth = null;
-        OnBossCleared?.Invoke();
+        // 播放 Boss BGM
+        TryStartBossBGM();
     }
+
+    private void HandleAggroLost()
+    {
+        // 隐藏血条 UI
+        if (bossUIController != null)
+            bossUIController.BindBoss(null);
+
+        // 恢复环境 BGM
+        StopBossBGM();
+    }
+
+    // ───────── Boss Death ─────────
 
     private void HandleBossDead()
     {
+        // 记录击破
+        var progress = BossProgressService.Instance;
+        if (progress != null && !string.IsNullOrEmpty(_bossId))
+        {
+            progress.RecordKill(_bossId);
+            Debug.Log($"[BossSpawnPoint] Boss '{_bossId}' defeated. Total kills: {progress.GetKillCount(_bossId)}");
+        }
+        else
+        {
+            Debug.LogWarning($"[BossSpawnPoint] Cannot record kill: BossProgressService={progress != null}, bossId='{_bossId}'");
+        }
+
+        // 停止 Boss BGM（恢复环境 BGM）
+        StopBossBGM();
+
         OnBossDied?.Invoke(_bossHealth);
     }
 
-    private void UnsubscribeBossDeath()
+    // ───────── BGM ─────────
+
+    private void TryStartBossBGM()
+    {
+        if (bossBGM == null || _bossBGMActive) return;
+
+        _bossBGMActive = true;
+        GetGameAudioController()?.RequestBGMOverride(bossBGM, bossBGMVolume);
+    }
+
+    private void StopBossBGM()
+    {
+        if (!_bossBGMActive) return;
+
+        _bossBGMActive = false;
+        GetGameAudioController()?.ReleaseBGMOverride();
+    }
+
+    private GameAudioController GetGameAudioController()
+    {
+        if (_gameAudio == null)
+            _gameAudio = FindAnyObjectByType<GameAudioController>();
+        return _gameAudio;
+    }
+
+    // ───────── Progress Query ─────────
+
+    private bool HasBeenDefeated()
+    {
+        var progress = BossProgressService.Instance;
+        if (progress == null)
+        {
+            Debug.LogWarning("[BossSpawnPoint] BossProgressService.Instance is null, assuming not defeated.");
+            return false;
+        }
+        return progress.HasBeenDefeated(_bossId);
+    }
+
+    // ───────── Cleanup ─────────
+
+    private void UnsubscribeAll()
     {
         if (_bossHealth != null)
             _bossHealth.OnDead -= HandleBossDead;
+
+        if (_bossInit != null)
+        {
+            _bossInit.OnAggroActivated -= HandleAggroActivated;
+            _bossInit.OnAggroLost -= HandleAggroLost;
+        }
     }
+
+    // ───────── Gizmos ─────────
 
     private void OnDrawGizmos()
     {
@@ -127,14 +279,12 @@ public class BossSpawnPoint : MonoBehaviour
         Gizmos.color = new Color(0.8f, 0.1f, 0.1f, 0.7f);
         Gizmos.DrawWireSphere(pos, 0.45f);
 
-        // 十字标记
         float cross = 0.3f;
         Gizmos.DrawLine(pos + Vector3.left * cross, pos + Vector3.right * cross);
         Gizmos.DrawLine(pos + Vector3.down * cross, pos + Vector3.up * cross);
 
         Gizmos.DrawIcon(pos, "d_AnimatorController Icon", true);
 
-        // 如果 spawnAnchor 不是自身，画一条连线标识偏移
         if (spawnAnchor != null && spawnAnchor != transform)
         {
             Gizmos.color = new Color(0.8f, 0.1f, 0.1f, 0.35f);

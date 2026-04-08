@@ -13,6 +13,8 @@ public class SaveService
     private readonly PlayerStateService _playerState;
     private readonly InventoryService _inventory;
     private readonly ProgressService _progress;
+    private readonly BossProgressService _bossProgress;
+    private readonly ChestProgressService _chestProgress;
     private readonly ItemDatabase _itemDb;
 
     private SaveData _pendingLoadData;
@@ -37,11 +39,15 @@ public class SaveService
         PlayerStateService playerState,
         InventoryService inventory,
         ProgressService progress,
+        BossProgressService bossProgress,
+        ChestProgressService chestProgress,
         ItemDatabase itemDb)
     {
         _playerState = playerState;
         _inventory = inventory;
         _progress = progress;
+        _bossProgress = bossProgress;
+        _chestProgress = chestProgress;
         _itemDb = itemDb;
     }
 
@@ -104,7 +110,9 @@ public class SaveService
                 posX = position.x,
                 posY = position.y
             },
-            progress = ExportProgress()
+            progress = ExportProgress(),
+            bossProgress = ExportBossProgress(),
+            chestProgress = ExportChestProgress()
         };
 
         return data;
@@ -302,6 +310,8 @@ public class SaveService
         _playerState.ResetForNewGame();
         _inventory.ResetForNewGame();
         _progress.ResetForNewGame();
+        _bossProgress.ResetForNewGame();
+        _chestProgress.ResetForNewGame();
         ActiveSaveId = null;
         ActiveWorldId = null;
         ActiveWorldSeed = 0;
@@ -370,6 +380,8 @@ public class SaveService
         _inventory.ImportSaveData(data.inventory, _itemDb);
         _playerState.ImportSaveData(data.player);
         ImportProgress(data.progress);
+        ImportBossProgress(data.bossProgress);
+        ImportChestProgress(data.chestProgress);
     }
 
     // ── Progress helpers ──
@@ -407,6 +419,59 @@ public class SaveService
         }
 
         _progress.ImportFlags(dict);
+    }
+
+    // ── Boss Progress helpers ──
+
+    private BossProgressSaveData ExportBossProgress()
+    {
+        var data = new BossProgressSaveData();
+        foreach (var kvp in _bossProgress.ExportData())
+        {
+            data.kills.Add(new BossKillEntry
+            {
+                bossId = kvp.Key,
+                count = kvp.Value
+            });
+        }
+        return data;
+    }
+
+    private void ImportBossProgress(BossProgressSaveData data)
+    {
+        if (data?.kills == null)
+        {
+            _bossProgress.ImportData(null);
+            return;
+        }
+
+        var dict = new Dictionary<string, int>();
+        foreach (var entry in data.kills)
+        {
+            if (!string.IsNullOrEmpty(entry.bossId))
+                dict[entry.bossId] = entry.count;
+        }
+        _bossProgress.ImportData(dict);
+    }
+
+    // ── Chest Progress helpers ──
+
+    private ChestProgressSaveData ExportChestProgress()
+    {
+        var data = new ChestProgressSaveData();
+        data.openedChestIds.AddRange(_chestProgress.ExportData());
+        return data;
+    }
+
+    private void ImportChestProgress(ChestProgressSaveData data)
+    {
+        if (data?.openedChestIds == null)
+        {
+            _chestProgress.ImportData(null);
+            return;
+        }
+
+        _chestProgress.ImportData(new System.Collections.Generic.HashSet<string>(data.openedChestIds));
     }
 
     // ── Path helpers ──
