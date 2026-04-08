@@ -25,7 +25,7 @@ public class SaveSlotEntryUI : MonoBehaviour
 
         displayNameText.text = header.displayName;
         saveTimeText.text = FormatTime(header.saveTime);
-        infoText.text = $"HP {header.currentHp}/{header.maxHp}  {header.roomId}";
+        infoText.text = $"HP {header.maxHp}  {header.roomId}";
 
         string played = FormatPlayedTime(header.playedSeconds);
         if (playedTimeText != null)

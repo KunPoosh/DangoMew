@@ -15,18 +15,12 @@ public class BossUIController : MonoBehaviour
     [SerializeField] private TMP_Text bossNameText;
     [SerializeField] private TMP_Text hpText;
 
-    [Header("Display")]
-    [SerializeField] private string bossDisplayName = "Gate Keeper";
-
     private EnemyHealth _bossHealth;
 
     private void Awake()
     {
         if (root == null)
             root = gameObject;
-
-        if (bossNameText != null)
-            bossNameText.text = bossDisplayName;
 
         SetVisible(false);
     }
@@ -51,6 +45,9 @@ public class BossUIController : MonoBehaviour
         _bossHealth.OnHpChanged += HandleHpChanged;
         _bossHealth.OnPoiseChanged += HandlePoiseChanged;
         _bossHealth.OnDead += HandleBossDead;
+
+        if (bossNameText != null)
+            bossNameText.text = _bossHealth.DisplayName;
 
         SetVisible(true);
         RefreshNow();

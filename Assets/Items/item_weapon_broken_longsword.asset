@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d025c824e4427499cdffc5e2ca204e, type: 3}
+  m_Name: item_weapon_broken_longsword
+  m_EditorClassIdentifier: 
+  itemId: item_weapon_broken_longsword
+  itemName: "\u7834\u635F\u7684\u957F\u5251"
+  description: "\u5DF2\u7ECF\u5FEB\u8981\u4E0D\u80FD\u4F7F\u7528\u4E86"
+  icon: {fileID: -1987024300202137424, guid: de94ffcdef65d414db491bee74318087, type: 3}
+  itemType: 2
+  rarity: 0
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 1
+  worldDropSizeScale: 1.5
+  statBonuses:
+  - stat: 0
+    value: 5
+  - stat: 1
+    value: 5
+  - stat: 2
+    value: 20
+  grantedAbilities: 

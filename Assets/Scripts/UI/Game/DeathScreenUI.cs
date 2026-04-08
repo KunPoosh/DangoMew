@@ -36,11 +36,14 @@ public class DeathScreenUI : MonoBehaviour
         var phase = _deathSequence.CurrentPhase;
         if (phase == DeathPhase.Reloading || phase == DeathPhase.FadeIn)
         {
+            // 死亡重载，保持黑屏
             SetAlpha(1f);
         }
         else if (phase == DeathPhase.None)
         {
-            SetAlpha(0f);
+            // 非死亡进入（新游戏/读档），触发入场淡入
+            SetAlpha(1f);
+            _deathSequence.BeginSceneEntrance();
         }
     }
 

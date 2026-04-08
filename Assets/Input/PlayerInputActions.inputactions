@@ -65,17 +65,6 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "",
-                    "id": "e0e43208-301a-4895-965d-d95cbcfffb9a",
-                    "path": "<Gamepad>/buttonEast",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
                     "name": "2D Vector",
                     "id": "52c53f2f-842c-4511-9bfa-5016f094691f",
                     "path": "2DVector",
@@ -132,30 +121,8 @@
                 },
                 {
                     "name": "",
-                    "id": "2973ee70-8214-41c8-93fc-9229a64808a3",
-                    "path": "<Gamepad>/leftStick",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7dd93265-f06a-449b-a7a1-595ef732270a",
-                    "path": "<Keyboard>/j",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Attack",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6a5568f9-2e84-411c-afaf-7e9a85ce009b",
-                    "path": "<Gamepad>/buttonSouth",
+                    "id": "7104c76e-7ad6-4075-a997-980aea9f401d",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -167,17 +134,6 @@
                     "name": "",
                     "id": "19c2261b-b136-42cc-89ed-854002697c60",
                     "path": "<Keyboard>/f",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Interact",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "e064f74c-b279-42c6-b6e9-26322033f78c",
-                    "path": "<Gamepad>/buttonWest",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -239,17 +195,6 @@
                     "action": "Look",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "bcce2aa0-2d18-4967-84b4-b1154a069fa7",
-                    "path": "<Gamepad>/rightStick",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 }
             ]
         },
@@ -274,13 +219,22 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "QuickAction",
+                    "type": "Button",
+                    "id": "0ed0c5de-d4d5-47af-8760-8523979b6f4a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
                 {
                     "name": "",
                     "id": "98c716ce-1c49-4c43-912d-73e38e38ac30",
-                    "path": "<Keyboard>/tab",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -296,6 +250,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "QuickUse",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "62c76c11-8e59-446f-9650-fa2d494ea4d1",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "QuickAction",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

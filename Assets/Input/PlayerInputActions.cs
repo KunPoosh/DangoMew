@@ -151,17 +151,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
-                    ""id"": ""e0e43208-301a-4895-965d-d95cbcfffb9a"",
-                    ""path"": ""<Gamepad>/buttonEast"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Jump"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
                     ""name"": ""2D Vector"",
                     ""id"": ""52c53f2f-842c-4511-9bfa-5016f094691f"",
                     ""path"": ""2DVector"",
@@ -218,30 +207,8 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""2973ee70-8214-41c8-93fc-9229a64808a3"",
-                    ""path"": ""<Gamepad>/leftStick"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""7dd93265-f06a-449b-a7a1-595ef732270a"",
-                    ""path"": ""<Keyboard>/j"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Attack"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""6a5568f9-2e84-411c-afaf-7e9a85ce009b"",
-                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""id"": ""7104c76e-7ad6-4075-a997-980aea9f401d"",
+                    ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -253,17 +220,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""19c2261b-b136-42cc-89ed-854002697c60"",
                     ""path"": ""<Keyboard>/f"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Interact"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""e064f74c-b279-42c6-b6e9-26322033f78c"",
-                    ""path"": ""<Gamepad>/buttonWest"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -325,17 +281,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""bcce2aa0-2d18-4967-84b4-b1154a069fa7"",
-                    ""path"": ""<Gamepad>/rightStick"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Look"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -360,13 +305,22 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuickAction"",
+                    ""type"": ""Button"",
+                    ""id"": ""0ed0c5de-d4d5-47af-8760-8523979b6f4a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
                 {
                     ""name"": """",
                     ""id"": ""98c716ce-1c49-4c43-912d-73e38e38ac30"",
-                    ""path"": ""<Keyboard>/tab"",
+                    ""path"": ""<Keyboard>/e"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -382,6 +336,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""QuickUse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""62c76c11-8e59-446f-9650-fa2d494ea4d1"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuickAction"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -401,6 +366,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Inventory = m_UI.FindAction("Inventory", throwIfNotFound: true);
         m_UI_QuickUse = m_UI.FindAction("QuickUse", throwIfNotFound: true);
+        m_UI_QuickAction = m_UI.FindAction("QuickAction", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -624,6 +590,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
     private readonly InputAction m_UI_Inventory;
     private readonly InputAction m_UI_QuickUse;
+    private readonly InputAction m_UI_QuickAction;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -643,6 +610,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UI/QuickUse".
         /// </summary>
         public InputAction @QuickUse => m_Wrapper.m_UI_QuickUse;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/QuickAction".
+        /// </summary>
+        public InputAction @QuickAction => m_Wrapper.m_UI_QuickAction;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -675,6 +646,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuickUse.started += instance.OnQuickUse;
             @QuickUse.performed += instance.OnQuickUse;
             @QuickUse.canceled += instance.OnQuickUse;
+            @QuickAction.started += instance.OnQuickAction;
+            @QuickAction.performed += instance.OnQuickAction;
+            @QuickAction.canceled += instance.OnQuickAction;
         }
 
         /// <summary>
@@ -692,6 +666,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @QuickUse.started -= instance.OnQuickUse;
             @QuickUse.performed -= instance.OnQuickUse;
             @QuickUse.canceled -= instance.OnQuickUse;
+            @QuickAction.started -= instance.OnQuickAction;
+            @QuickAction.performed -= instance.OnQuickAction;
+            @QuickAction.canceled -= instance.OnQuickAction;
         }
 
         /// <summary>
@@ -789,5 +766,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnQuickUse(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "QuickAction" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnQuickAction(InputAction.CallbackContext context);
     }
 }

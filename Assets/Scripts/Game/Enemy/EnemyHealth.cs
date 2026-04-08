@@ -8,6 +8,9 @@ using UnityEngine;
 /// </summary>
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
+    [Header("Display")]
+    [SerializeField] private string displayName = "Enemy";
+
     [Header("Health")]
     [SerializeField] private int maxHp = 45;
 
@@ -39,6 +42,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private bool _isDead;
     private Coroutine _destroyRoutine;
 
+    public string DisplayName => displayName;
     public int CurrentHp => _currentHp;
     public int MaxHp => maxHp;
     public float BaseToughness => baseToughness;
@@ -70,6 +74,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public event Action<int, int> OnHpChanged;
     public event Action<float, float> OnPoiseChanged;
     public event Action OnDead;
+
+    /// <summary>每次受到有效伤害时触发，参数为本次命中的反应类型。</summary>
+    public event Action<HitReaction> OnHit;
 
     private void Reset()
     {
@@ -128,18 +135,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if (_currentHp <= 0)
         {
-            // 死亡时也发布命中事件（reaction 保持 None）
             ctx.reaction = HitReaction.None;
             HitEventBus.Publish(ctx);
+            // 死亡走OnDead事件，不触发OnHit
             Die();
             return;
         }
 
         if (_staggerable != null && _staggerable.IsInPoiseBreak())
         {
-            // 已处于破防中，不重复判定，发布普通命中
             ctx.reaction = HitReaction.None;
             HitEventBus.Publish(ctx);
+            OnHit?.Invoke(ctx.reaction);
             return;
         }
 
@@ -150,6 +157,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             ctx.reaction = HitReaction.PoiseBreak;
             HitEventBus.Publish(ctx);
+            OnHit?.Invoke(ctx.reaction);
             HandlePoiseBreak(ctx.hitDirection);
             return;
         }
@@ -165,6 +173,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             ctx.reaction = HitReaction.None;
             HitEventBus.Publish(ctx);
         }
+
+        OnHit?.Invoke(ctx.reaction);
     }
 
     public void AddTemporaryToughness(float amount)

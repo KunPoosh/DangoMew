@@ -1,23 +1,19 @@
 ﻿# Prefab Structure
 # Prefab Name: Player
 # Asset Path: Assets/Prefabs/Player/Player.prefab
-# Export Time: 2026-03-31 22:39:55
+# Export Time: 2026-04-07 14:39:46
 
 Player
    ├─ @Transform
-   ├─ @SortingGroup
    ├─ @Rigidbody2D bodyType=Dynamic simulated=True
    ├─ @CapsuleCollider2D isTrigger=False
    ├─ @PlayerController
    ├─ @PlayerAttack
    ├─ @PlayerHealth
    ├─ @PlayerAnimator
+   ├─ @PlayerAudioController
    ├─ VisualRoot
    │  ├─ @Transform
-   │  ├─ @SortingGroup
-   │  ├─ sprite [Inactive]
-   │  │  ├─ @Transform
-   │  │  └─ @SpriteRenderer sprite=红色史莱姆_0 sortingLayer=Default order=10
    │  └─ Jummi-v1.2 [NestedPrefab -> Jummi-v1.2]
    ├─ GroundCheck
    │  └─ @Transform

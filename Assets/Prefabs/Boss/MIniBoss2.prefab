@@ -706,7 +706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyHealth: {fileID: 870251589019043986}
   lootTable:
-  - item: {fileID: 11400000, guid: da91c9fa77b23154fbe5c89cd5d4735d, type: 2}
+  - item: {fileID: 11400000, guid: 1d67b543694fcc9408973ef3007838ef, type: 2}
     dropChance: 1
     minCount: 1
     maxCount: 1
@@ -809,7 +809,7 @@ SortingGroup:
   m_GameObject: {fileID: 6617391902454439206}
   m_Enabled: 1
   m_SortingLayerID: 1373544673
-  m_SortingLayer: 8
+  m_SortingLayer: 7
   m_SortingOrder: 100
   m_SortAtRoot: 0
 --- !u!1 &6672569403253141177
@@ -948,7 +948,7 @@ SortingGroup:
   m_GameObject: {fileID: 7558476006497891977}
   m_Enabled: 1
   m_SortingLayerID: 1373544673
-  m_SortingLayer: 8
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_SortAtRoot: 0
 --- !u!1 &8794075611846714452

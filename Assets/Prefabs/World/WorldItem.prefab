@@ -265,9 +265,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1219287435
+  m_SortingLayerID: 2018470655
   m_SortingLayer: 11
-  m_SortingOrder: 179
+  m_SortingOrder: 100
   m_Sprite: {fileID: -408078992920299643, guid: f5ef2094de9919e418e936c7796e5298, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -420,9 +420,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1219287435
+  m_SortingLayerID: 2018470655
   m_SortingLayer: 11
-  m_SortingOrder: 180
+  m_SortingOrder: 200
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000dd48326dcf30403cc520001a550096be65a6e5f5db13696593e7814ce1a0de51d1d64bd68bd9ac4827264887cf20639335c02c48
+  m_ApplyToSortingLayers: 00000000dd48326dcf30403cc520001a550096be65a6e5f5db13696593e7814ce1a0de51d1d64bd68bd9ac4827264887cf20639335c02c4899021561
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0

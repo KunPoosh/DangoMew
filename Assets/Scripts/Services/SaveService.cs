@@ -4,7 +4,7 @@ using System.IO;
 using UnityEngine;
 
 /// <summary>
-/// 存读档服务（全局单例）�?/// 负责将游戏状态序列化�?JSON 并持久化到磁盘，支持多栏位动态存档�?/// 存档文件位于项目根目录的 Saves/ 目录下�?/// </summary>
+/// 存读档服务（全局单例）�?/// 负责将游戏状态序列化�?JSON 并持久化到磁盘，支持多栏位动态存档�?/// 存档文件位于项目根目录的 Saves/ 目录下�?/// </summary>
 public class SaveService
 {
     private const int CurrentVersion = 1;
@@ -17,16 +17,16 @@ public class SaveService
 
     private SaveData _pendingLoadData;
 
-    /// <summary>当前活动存档 ID（用于检查点覆盖存档）�?/summary>
+    /// <summary>当前活动存档 ID（用于检查点覆盖存档）�?/summary>
     public string ActiveSaveId { get; private set; }
 
-    /// <summary>当前活动世界 ID（用于区分同一 seed 下的不同世界线）�?/summary>
+    /// <summary>当前活动世界 ID（用于区分同一 seed 下的不同世界线）�?/summary>
     public string ActiveWorldId { get; private set; }
 
-    /// <summary>当前活动世界 seed（用于后续世界生成扩展）�?/summary>
+    /// <summary>当前活动世界 seed（用于后续世界生成扩展）�?/summary>
     public int ActiveWorldSeed { get; private set; }
 
-    /// <summary>当前进入 Game 的会话是否来自“新游戏”�?/summary>
+    /// <summary>当前进入 Game 的会话是否来自“新游戏”�?/summary>
     public bool IsCurrentSessionNewGame { get; private set; }
 
     private float _accumulatedPlayedSeconds;
@@ -48,7 +48,7 @@ public class SaveService
     // ── Save ──
 
     /// <summary>
-    /// 开始一局新游戏：重置服务并创建新的世界上下文（worldId + worldSeed + saveId）�?    /// 注意：这里只建立上下文，实际文件在第一�?SaveCurrentSnapshot 时写入�?    /// </summary>
+    /// 开始一局新游戏：重置服务并创建新的世界上下文（worldId + worldSeed + saveId）�?    /// 注意：这里只建立上下文，实际文件在第一�?SaveCurrentSnapshot 时写入�?    /// </summary>
     public void BeginNewWorld()
     {
         ResetForNewGame();
@@ -60,7 +60,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 进入 Game 场景时调用，开始累计本次会话时长�?    /// </summary>
+    /// 进入 Game 场景时调用，开始累计本次会话时长�?    /// </summary>
     public void StartPlaySession()
     {
         if (_isPlaySessionRunning)
@@ -71,7 +71,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 离开 Game 场景时调用，结算本次会话时长到累计值�?    /// </summary>
+    /// 离开 Game 场景时调用，结算本次会话时长到累计值�?    /// </summary>
     public void StopPlaySession()
     {
         if (!_isPlaySessionRunning)
@@ -82,7 +82,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 从各 Service 收集当前状态，组装完整存档快照�?    /// </summary>
+    /// 从各 Service 收集当前状态，组装完整存档快照�?    /// </summary>
     public SaveData CaptureSnapshot(string checkpointId, string roomId, Vector2 position)
     {
         EnsureActiveWorldContext();
@@ -111,8 +111,8 @@ public class SaveService
     }
 
     /// <summary>
-    /// 将当前运行状态保存到“活动存档”�?    /// - 若活动存档文件不存在：创建新文件
-    /// - 若活动存档文件存在：覆盖原文�?    /// 返回实际写入�?saveId�?    /// </summary>
+    /// 将当前运行状态保存到“活动存档”�?    /// - 若活动存档文件不存在：创建新文件
+    /// - 若活动存档文件存在：覆盖原文�?    /// 返回实际写入�?saveId�?    /// </summary>
     public string SaveCurrentSnapshot(string checkpointId, string roomId, Vector2 position)
     {
         EnsureActiveWorldContext();
@@ -137,7 +137,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 将存档数据序列化并写入指定栏位文件�?
+    /// 将存档数据序列化并写入指定栏位文件�?
     /// </summary>
     public void Save(string saveId, SaveData data)
     {
@@ -155,7 +155,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 创建一个新的存档栏位（自动生成 GUID），返回 saveId�?
+    /// 创建一个新的存档栏位（自动生成 GUID），返回 saveId�?
     /// </summary>
     public string CreateNewSave(SaveData data)
     {
@@ -166,7 +166,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 覆盖已有存档栏位，保留原 displayName（除非为空）�?
+    /// 覆盖已有存档栏位，保留原 displayName（除非为空）�?
     /// </summary>
     public void OverwriteSave(string saveId, SaveData data)
     {
@@ -186,7 +186,7 @@ public class SaveService
     // ── Load ──
 
     /// <summary>
-    /// 从文件加载指定栏位的存档数据�?
+    /// 从文件加载指定栏位的存档数据�?
     /// </summary>
     public SaveData Load(string saveId)
     {
@@ -212,7 +212,7 @@ public class SaveService
     // ── Delete ──
 
     /// <summary>
-    /// 删除指定栏位的存档文件�?
+    /// 删除指定栏位的存档文件�?
     /// </summary>
     public bool Delete(string saveId)
     {
@@ -237,7 +237,7 @@ public class SaveService
     // ── Query ──
 
     /// <summary>
-    /// 扫描存档目录，返回所有存档的轻量摘要（按保存时间倒序）�?
+    /// 扫描存档目录，返回所有存档的轻量摘要（按保存时间倒序）�?
     /// </summary>
     public List<SaveHeader> GetAllSaveHeaders()
     {
@@ -266,7 +266,6 @@ public class SaveService
                     displayName = data.displayName,
                     saveTime = data.saveTime,
                     roomId = data.world?.roomId ?? "",
-                    currentHp = data.player?.currentHp ?? 0,
                     maxHp = data.player?.snapshotEffectiveMaxHp ?? 0
                 });
             }
@@ -296,7 +295,7 @@ public class SaveService
     // ── New Game ──
 
     /// <summary>
-    /// 重置所有服务到初始状态（新游戏）�?
+    /// 重置所有服务到初始状态（新游戏）�?
     /// </summary>
     public void ResetForNewGame()
     {
@@ -313,10 +312,10 @@ public class SaveService
         _pendingLoadData = null;
     }
 
-    // ── Pending Load (跨场景读�? ──
+    // ── Pending Load (跨场景读�? ──
 
     /// <summary>
-    /// 设置待加载的存档数据。主菜单选择存档后调用，切场景后�?Game 场景初始化逻辑消费�?
+    /// 设置待加载的存档数据。主菜单选择存档后调用，切场景后�?Game 场景初始化逻辑消费�?
     /// </summary>
     public void SetPendingLoad(SaveData data)
     {
@@ -328,8 +327,8 @@ public class SaveService
     public bool HasPendingLoad => _pendingLoadData != null;
 
     /// <summary>
-    /// 消费待加载数据，将存档状态恢复到�?Service。返�?WorldSaveData 供调用方定位玩家�?
-    /// 调用后清�?pending 状态�?
+    /// 消费待加载数据，将存档状态恢复到�?Service。返�?WorldSaveData 供调用方定位玩家�?
+    /// 调用后清�?pending 状态�?
     /// </summary>
     public WorldSaveData ConsumePendingLoad()
     {
@@ -345,7 +344,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 将已加载存档绑定为当前活动上下文�?    /// 后续 checkpoint 保存将覆盖该 saveId�?    /// </summary>
+    /// 将已加载存档绑定为当前活动上下文�?    /// 后续 checkpoint 保存将覆盖该 saveId�?    /// </summary>
     public void BindLoadedSave(SaveData data)
     {
         if (data == null) return;
@@ -362,7 +361,7 @@ public class SaveService
     }
 
     /// <summary>
-    /// 将存档数据恢复到�?Service（不含位�?房间，由调用方处理）�?
+    /// 将存档数据恢复到�?Service（不含位�?房间，由调用方处理）�?
     /// </summary>
     public void ApplyToServices(SaveData data)
     {

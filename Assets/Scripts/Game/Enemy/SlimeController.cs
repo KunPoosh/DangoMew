@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -6,7 +7,7 @@ using UnityEngine;
 /// 实现 IStaggerable 受击反应、ISpawnable 刷怪器初始化。
 /// 驱动 Animator 参数切换 idle/jump/fall/hit/knockout 动画。
 /// </summary>
-public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
+public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable, ISafeZoneReactive
 {
     private enum AIState
     {
@@ -83,10 +84,29 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
     [SerializeField] private float groundCheckRadius = 0.1f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Idle SFX Timing")]
+    [Tooltip("待机音效最小间隔")]
+    [SerializeField] private float idleSFXMinInterval = 2f;
+    [Tooltip("待机音效最大间隔")]
+    [SerializeField] private float idleSFXMaxInterval = 5f;
+
+    // ── Audio Events ──
+    public event Action OnIdleSFX;
+    public event Action OnJumpSFX;
+    public event Action OnLandSFX;
+    public event Action OnHitSFX;
+    public event Action OnHeavyHitSFX;
+    public event Action OnPoiseBreakSFX;
+    public event Action OnDeathSFX;
+
     // Runtime state
     private Transform _player;
     private Vector2 _spawnOrigin;
     private bool _isDead;
+
+    // Idle SFX
+    private float _idleSFXTimer;
+    private float _nextIdleSFXTime;
 
     // AI
     private AIState _aiState = AIState.Idle;
@@ -120,6 +140,10 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
     /// </summary>
     public float JumpStrengthMultiplier { get; set; } = 1f;
 
+    // ───────── ISafeZoneReactive ─────────
+    public bool IsInSafeZone { get; set; }
+    public Vector2 SpawnOrigin => _spawnOrigin;
+
     private void Reset()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -138,6 +162,7 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
 
         _spawnOrigin = transform.position;
         ScheduleNextIdle(false);
+        ScheduleNextIdleSFX();
     }
 
     private void OnEnable()
@@ -228,6 +253,7 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
             _jumpDirX = 0f;
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             ScheduleNextIdle(_hasAggro);
+            OnLandSFX?.Invoke();
         }
     }
 
@@ -241,6 +267,14 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
                 if (_idleTimer >= _nextIdleTime)
                 {
                     ExecuteJump();
+                    break;
+                }
+                // 待机音效随机触发
+                _idleSFXTimer += Time.deltaTime;
+                if (_idleSFXTimer >= _nextIdleSFXTime)
+                {
+                    OnIdleSFX?.Invoke();
+                    ScheduleNextIdleSFX();
                 }
                 break;
 
@@ -261,11 +295,12 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         _jumpDirX = dirX;
 
         float strength = JumpStrengthMultiplier;
-        float vx = dirX * (jumpSpeedX + Random.Range(-jumpRandomOffset, jumpRandomOffset)) * strength;
-        float vy = (jumpSpeedY + Random.Range(-jumpRandomOffset, jumpRandomOffset)) * strength;
+        float vx = dirX * (jumpSpeedX + UnityEngine.Random.Range(-jumpRandomOffset, jumpRandomOffset)) * strength;
+        float vy = (jumpSpeedY + UnityEngine.Random.Range(-jumpRandomOffset, jumpRandomOffset)) * strength;
 
         rb.linearVelocity = new Vector2(vx, vy);
         _aiState = AIState.Jumping;
+        OnJumpSFX?.Invoke();
 
         if (Mathf.Abs(dirX) > 0.01f)
             UpdateFacing(dirX);
@@ -273,6 +308,13 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
 
     private float ChooseJumpDirection()
     {
+        // 安全区内：100% 朝出生点撤退
+        if (IsInSafeZone)
+        {
+            float dxToSpawn = _spawnOrigin.x - transform.position.x;
+            return Mathf.Abs(dxToSpawn) > 0.1f ? Mathf.Sign(dxToSpawn) : (_isFacingRight ? 1f : -1f);
+        }
+
         if (_hasAggro && _player != null)
         {
             // 仇恨状态：朝玩家跳
@@ -293,25 +335,32 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         if (patrolSoftRadius > 0f)
             returnProbability = Mathf.Clamp01(absDistance / patrolSoftRadius);
 
-        if (Random.value < returnProbability)
+        if (UnityEngine.Random.value < returnProbability)
             return distFromOrigin > 0f ? -1f : 1f;
 
         // 随机方向
-        return Random.value < 0.5f ? -1f : 1f;
+        return UnityEngine.Random.value < 0.5f ? -1f : 1f;
     }
 
     private void ScheduleNextIdle(bool aggro)
     {
         _idleTimer = 0f;
         _nextIdleTime = aggro
-            ? Random.Range(aggroIdleMinTime, aggroIdleMaxTime)
-            : Random.Range(idleMinTime, idleMaxTime);
+            ? UnityEngine.Random.Range(aggroIdleMinTime, aggroIdleMaxTime)
+            : UnityEngine.Random.Range(idleMinTime, idleMaxTime);
     }
 
     // ───────── Aggro ─────────
     private void UpdateAggro()
     {
         if (_player == null) return;
+
+        // 安全区内：强制脱战，不获取仇恨
+        if (IsInSafeZone)
+        {
+            if (_hasAggro) LoseAggro();
+            return;
+        }
 
         bool canSee = CheckPlayerVisible();
         float distFromSpawn = Vector2.Distance(transform.position, _spawnOrigin);
@@ -440,6 +489,7 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         _reactionTimer = Mathf.Max(_reactionTimer, staggerDuration);
         enemyKnockback?.PlayKnockback(hitDirection);
         HitStopManager.Instance?.Play(staggerHitStopDuration);
+        OnHitSFX?.Invoke();
 
         if (animator != null) animator.SetTrigger(AnimHit);
     }
@@ -452,6 +502,7 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         _reactionTimer = heavyStaggerDuration;
         enemyKnockback?.PlayHeavyKnockback(hitDirection);
         HitStopManager.Instance?.Play(heavyStaggerHitStopDuration);
+        OnHeavyHitSFX?.Invoke();
 
         if (animator != null) animator.SetTrigger(AnimHit);
     }
@@ -462,6 +513,7 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         _reactionTimer = poiseBreakDuration;
         enemyKnockback?.PlayPoiseBreakKnockback(hitDirection);
         HitStopManager.Instance?.Play(poiseBreakHitStopDuration);
+        OnPoiseBreakSFX?.Invoke();
 
         // knockout 由 UpdateAnimator 中的 isKnockout bool 驱动
     }
@@ -474,11 +526,19 @@ public class SlimeController : MonoBehaviour, IStaggerable, ISpawnable
         _reactionState = ReactionState.Normal;
         _poiseBreakEndedThisFrame = false;
         _hasAggro = false;
+        OnDeathSFX?.Invoke();
 
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
         if (animator != null)
             animator.SetBool(AnimIsDead, true);
+    }
+
+    // ───────── Idle SFX ─────────
+    private void ScheduleNextIdleSFX()
+    {
+        _idleSFXTimer = 0f;
+        _nextIdleSFXTime = UnityEngine.Random.Range(idleSFXMinInterval, idleSFXMaxInterval);
     }
 
     // ───────── Gizmos ─────────

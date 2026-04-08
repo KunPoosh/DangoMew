@@ -15,6 +15,10 @@ public class RoomController : MonoBehaviour
     [Tooltip("与本房间相邻的房间（双向关系需两边都配置）")]
     [SerializeField] private RoomController[] adjacentRooms = System.Array.Empty<RoomController>();
 
+    [Header("Audio")]
+    [Tooltip("房间环境类型，决定播放哪首区域BGM")]
+    [SerializeField] private RoomEnvironment environment = RoomEnvironment.None;
+
     [Header("Visual Clipping")]
     [Tooltip("裁剪矩形（世界坐标）：视差层中需要裁剪的对象只会在此矩形内渲染")]
     [SerializeField] private Rect clipRect;
@@ -22,6 +26,7 @@ public class RoomController : MonoBehaviour
     public string RoomId => roomId;
     public Collider2D CameraBound => cameraBound;
     public RoomController[] AdjacentRooms => adjacentRooms;
+    public RoomEnvironment Environment => environment;
     public Rect ClipRect => clipRect;
 
     /// <summary>返回 clipRect 打包为 Vector4 (xMin, yMin, xMax, yMax) 供 Shader 使用。</summary>

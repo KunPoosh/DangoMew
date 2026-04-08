@@ -2,8 +2,20 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using VContainer;
+
+/// <summary>攻击音效事件参数。</summary>
+public struct AttackSFXEventArgs
+{
+    /// <summary>攻击模式：0=地面，1=空中。</summary>
+    public int attackMode;
+    /// <summary>当前连段索引（从0开始）。</summary>
+    public int comboIndex;
+    /// <summary>攻击类型（Slash/Thrust/Blunt）。</summary>
+    public HitType hitType;
+}
 
 /// <summary>
 /// 玩家攻击控制器。
@@ -45,8 +57,55 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Color debugHitColor = new(0.3f, 1f, 0.4f, 0.45f);
     [SerializeField] private Color debugMissColor = new(1f, 0.9f, 0.2f, 0.35f);
 
+    /// <summary>攻击音效触发时广播，由同对象的PlayerAudioController监听。</summary>
+    public event Action<AttackSFXEventArgs> OnAttackSFXTriggered;
+
     public event Action OnAttackStarted;
     public event Action OnAttackEnded;
+
+    /// <summary>
+    /// 外部强制中断当前攻击（受击打断用）。
+    /// 停止攻击协程，重置状态，解锁移动限制。
+    /// </summary>
+    public void ForceInterruptAttack()
+    {
+        if (!_isAttacking) return;
+
+        StopAllCoroutines();
+
+        // 空中攻击序列中需要恢复物理状态
+        if (_airAttackSequenceActive)
+        {
+            if (playerController != null)
+            {
+                playerController.SetVelocity(_cachedAirAttackVelocity * airAttackVelocityRestoreMultiplier);
+                playerController.SetGravityScale(_cachedAirAttackGravityScale);
+            }
+            _airAttackSequenceActive = false;
+            _currentAirComboIndex = 0;
+            _cachedAirAttackGravityScale = 0f;
+        }
+
+        UnlockAttackRestrictions();
+        _isAttacking = false;
+        _queueNextAttack = false;
+        _currentComboIndex = 0;
+        _groundComboActive = false;
+        _currentAttackMode = AttackMode.Ground;
+        _attackBufferCounter = 0f;
+
+        OnAttackEnded?.Invoke();
+    }
+
+    /// <summary>
+    /// 锁定/解锁攻击输入（受击硬直期间禁止发起新攻击）。
+    /// </summary>
+    public void SetAttackLocked(bool locked)
+    {
+        _attackLocked = locked;
+        if (locked)
+            _attackBufferCounter = 0f;
+    }
 
     public bool IsAttacking => _isAttacking;
     public int CurrentAttackModeInt => (int)_currentAttackMode;
@@ -72,6 +131,7 @@ public class PlayerAttack : MonoBehaviour
     private AttackMode _currentAttackMode = AttackMode.Ground;
     private Vector2 _cachedAirAttackVelocity;
     private float _cachedAirAttackGravityScale;
+    private bool _attackLocked;
     private static readonly HashSet<IDamageable> _hitCache = new();
 
     [Inject]
@@ -114,7 +174,14 @@ public class PlayerAttack : MonoBehaviour
         if (_isAttacking)
             return;
 
+        if (_attackLocked)
+            return;
+
         if (_attackBufferCounter <= 0f)
+            return;
+
+        // 鼠标在 UI 的 Raycast Target 上时不消费攻击缓冲
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 
         if (ShouldStartAirAttack())
@@ -199,13 +266,26 @@ public class PlayerAttack : MonoBehaviour
         float elapsed = 0f;
         float totalDuration = Mathf.Max(step.TotalDuration, 0.01f);
         float hitTime = Mathf.Clamp(step.startup, 0f, totalDuration);
+        float sfxTime = step.sfxTriggerTime >= 0f ? Mathf.Clamp(step.sfxTriggerTime, 0f, totalDuration) : -1f;
         float windowOpenTime = Mathf.Clamp(step.comboWindowOpenTime, 0f, totalDuration);
         float windowCloseTime = Mathf.Clamp(step.comboWindowCloseTime, windowOpenTime, totalDuration);
         bool hitTriggered = false;
+        bool sfxTriggered = sfxTime < 0f; // -1表示不触发，直接标记为已完成
         bool lungeTriggered = false;
 
         while (elapsed < totalDuration)
         {
+            if (!sfxTriggered && elapsed >= sfxTime)
+            {
+                OnAttackSFXTriggered?.Invoke(new AttackSFXEventArgs
+                {
+                    attackMode = (int)AttackMode.Ground,
+                    comboIndex = comboIndex,
+                    hitType = step.hitType
+                });
+                sfxTriggered = true;
+            }
+
             if (!lungeTriggered && step.lungeSpeed > 0f && elapsed >= step.lungeTime)
             {
                 ApplyGroundLunge(step.lungeSpeed);
@@ -287,13 +367,26 @@ public class PlayerAttack : MonoBehaviour
         float elapsed = 0f;
         float totalDuration = Mathf.Max(step.TotalDuration, 0.01f);
         float hitTime = Mathf.Clamp(step.startup, 0f, totalDuration);
+        float sfxTime = step.sfxTriggerTime >= 0f ? Mathf.Clamp(step.sfxTriggerTime, 0f, totalDuration) : -1f;
         float windowOpenTime = Mathf.Clamp(step.comboWindowOpenTime, 0f, totalDuration);
         float windowCloseTime = Mathf.Clamp(step.comboWindowCloseTime, windowOpenTime, totalDuration);
         bool hitTriggered = false;
+        bool sfxTriggered = sfxTime < 0f;
         bool lungeTriggered = false;
 
         while (elapsed < totalDuration)
         {
+            if (!sfxTriggered && elapsed >= sfxTime)
+            {
+                OnAttackSFXTriggered?.Invoke(new AttackSFXEventArgs
+                {
+                    attackMode = (int)AttackMode.Air,
+                    comboIndex = comboIndex,
+                    hitType = step.hitType
+                });
+                sfxTriggered = true;
+            }
+
             if (!lungeTriggered && step.lungeSpeed > 0f && elapsed >= step.lungeTime)
             {
                 ApplyAirLunge(step.lungeSpeed);

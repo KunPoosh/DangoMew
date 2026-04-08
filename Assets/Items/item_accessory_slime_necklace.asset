@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f89e95577128a489197b8c8559d6be, type: 3}
+  m_Name: item_accessory_slime_necklace
+  m_EditorClassIdentifier: 
+  itemId: item_accessory_slime_necklace
+  itemName: "\u53F2\u83B1\u59C6\u9879\u94FE"
+  description: "\u4F60\u600E\u4E48\u62FF\u5230\u8FD9\u4E2A\u7684\uFF1F"
+  icon: {fileID: -5400695928059835805, guid: 8d361ebcb06f7a54ea2600153d463eef, type: 3}
+  itemType: 3
+  rarity: 4
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 0.6
+  worldDropSizeScale: 1
+  statBonuses: []
+  grantedAbilities: 01000000

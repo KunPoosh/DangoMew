@@ -1,0 +1,13 @@
+﻿# Prefab Structure
+# Prefab Name: SlashHitVFX
+# Asset Path: Assets/Prefabs/World/SlashHitVFX.prefab
+# Export Time: 2026-04-07 14:39:46
+
+SlashHitVFX
+   ├─ @Transform
+   ├─ @SortingGroup
+   ├─ @Animator controller=SlashHitVFX_AC
+   ├─ @HitVFX
+   └─ HitVFX_1_0 [Inactive]
+      ├─ @Transform
+      └─ @SpriteRenderer sprite=HitVFX_1_0 sortingLayer=Default order=0

@@ -7,7 +7,9 @@ public enum StatType
     Impact,
     Defense,
     MaxHp,
-    MoveSpeed
+    MoveSpeed,
+    HpRegen,
+    Toughness
 }
 
 [Serializable]

@@ -1,0 +1,11 @@
+﻿# Prefab Structure
+# Prefab Name: DeathDebris
+# Asset Path: Assets/Prefabs/World/DeathDebris.prefab
+# Export Time: 2026-04-07 14:39:46
+
+DeathDebris
+   ├─ @Transform
+   ├─ @SpriteRenderer sprite=null sortingLayer=Enemy order=200
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @CircleCollider2D isTrigger=False
+   └─ @DeathDebris

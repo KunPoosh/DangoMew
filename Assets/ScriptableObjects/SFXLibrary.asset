@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3bdefc7391331143965f223fbdbfe25, type: 3}
+  m_Name: SFXLibrary
+  m_EditorClassIdentifier: 
+  entries:
+  - key: sfx_test_1
+    clip: {fileID: 8300000, guid: fd7b4372944050d4bb91263202038d24, type: 3}
+    volume: 1
+    maxConcurrent: 3
+    pitchVariation: 0
+  - key: sfx_pickup_main
+    clip: {fileID: 8300000, guid: 22faf180258996b4e85099c286a72188, type: 3}
+    volume: 0.416
+    maxConcurrent: 2
+    pitchVariation: 0.108
+  - key: sfx_pickup_coin
+    clip: {fileID: 8300000, guid: 7a44bbeceb307cb4fb3e90369fc957cc, type: 3}
+    volume: 0.266
+    maxConcurrent: 2
+    pitchVariation: 0.2
+  - key: sfx_attack_slash_1
+    clip: {fileID: 8300000, guid: 9dc8297d619b31247a77b6d08e4c0052, type: 3}
+    volume: 0.475
+    maxConcurrent: 2
+    pitchVariation: 0.11
+  - key: sfx_attack_slash_2
+    clip: {fileID: 8300000, guid: 1c75a63cb55b81e40b903b3f80f512ca, type: 3}
+    volume: 0.769
+    maxConcurrent: 2
+    pitchVariation: 0.098
+  - key: sfx_attack_slash_3
+    clip: {fileID: 8300000, guid: 0d5f5c5b455032b4580a527fc1231b05, type: 3}
+    volume: 1
+    maxConcurrent: 2
+    pitchVariation: 0.1
+  - key: sfx_attack_thrust_1
+    clip: {fileID: 8300000, guid: 0f1ae55b7d5cea34e95e5745581faaaa, type: 3}
+    volume: 0.906
+    maxConcurrent: 2
+    pitchVariation: 0.108
+  - key: bgm_test
+    clip: {fileID: 8300000, guid: dd4725bd40a69b5498486d4407b35b15, type: 3}
+    volume: 1
+    maxConcurrent: 1
+    pitchVariation: 0

@@ -13,8 +13,13 @@ public class ItemTooltipUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI statsText;
     [SerializeField] private Vector2 offset = new(20f, -20f);
 
+    [Tooltip("实际决定 Tooltip 尺寸的子节点（带 Content Size Fitter 的根）")]
+    [SerializeField] private RectTransform tooltipRoot;
+
     private RectTransform _rect;
     private CanvasGroup _canvasGroup;
+    private bool _isVisible;
+    private bool _needsRebuild;
 
     private void Awake()
     {
@@ -30,7 +35,21 @@ public class ItemTooltipUI : MonoBehaviour
         Hide();
     }
 
-    public void Show(ItemDefinition item, Vector2 screenPosition)
+    private void LateUpdate()
+    {
+        if (!_isVisible) return;
+
+        if (_needsRebuild)
+        {
+            // 延迟一帧重建，让 Content Size Fitter 链完成计算
+            LayoutRebuilder.ForceRebuildLayoutImmediate(tooltipRoot != null ? tooltipRoot : _rect);
+            _needsRebuild = false;
+        }
+
+        UpdatePosition();
+    }
+
+    public void Show(ItemDefinition item)
     {
         if (item == null)
         {
@@ -39,18 +58,47 @@ public class ItemTooltipUI : MonoBehaviour
         }
 
         gameObject.SetActive(true);
+        _isVisible = true;
 
         nameText.text = item.itemName;
         descriptionText.text = item.description;
         statsText.text = BuildStatsText(item);
 
-        _rect.position = screenPosition + offset;
-        ClampToScreen();
+        // 标记需要重建布局，在 LateUpdate 中执行
+        _needsRebuild = true;
     }
 
     public void Hide()
     {
+        _isVisible = false;
         gameObject.SetActive(false);
+    }
+
+    private void UpdatePosition()
+    {
+        RectTransform sizeRect = tooltipRoot != null ? tooltipRoot : _rect;
+
+        Vector2 mouse = Input.mousePosition;
+        Vector2 pos = mouse + offset;
+
+        // pivot 在左上角：右边缘 = pos.x + width，下边缘 = pos.y - height
+        float scale = sizeRect.lossyScale.x;
+        float width = sizeRect.rect.width * scale;
+        float height = sizeRect.rect.height * scale;
+
+        if (pos.x + width > Screen.width)
+        {
+            // 右侧超出：贴右边缘，Y 仍跟随鼠标
+            pos.x = Screen.width - width;
+        }
+
+        if (pos.y - height < 0f)
+        {
+            // 下侧超出：贴底部，X 仍跟随鼠标
+            pos.y = height;
+        }
+
+        _rect.position = pos;
     }
 
     private string BuildStatsText(ItemDefinition item)
@@ -101,14 +149,4 @@ public class ItemTooltipUI : MonoBehaviour
         };
     }
 
-    private void ClampToScreen()
-    {
-        Vector3 pos = _rect.position;
-        Vector2 size = _rect.sizeDelta * _rect.lossyScale;
-
-        pos.x = Mathf.Clamp(pos.x, size.x * 0.5f, Screen.width - size.x * 0.5f);
-        pos.y = Mathf.Clamp(pos.y, size.y * 0.5f, Screen.height - size.y * 0.5f);
-
-        _rect.position = pos;
-    }
 }

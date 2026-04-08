@@ -1,7 +1,7 @@
 ﻿# Prefab Structure
 # Prefab Name: SaveSlotEntry
 # Asset Path: Assets/Prefabs/UI/SaveSlotEntry.prefab
-# Export Time: 2026-03-31 22:39:55
+# Export Time: 2026-04-07 14:39:46
 
 SaveSlotEntry
    ├─ @Transform
@@ -33,6 +33,7 @@ SaveSlotEntry
       ├─ @CanvasRenderer
       ├─ @Image
       ├─ @Button
+      ├─ @UIButtonSFX
       └─ Text (TMP) [Inactive]
          ├─ @Transform
          ├─ @CanvasRenderer

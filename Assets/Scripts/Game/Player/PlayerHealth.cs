@@ -60,13 +60,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public event Action OnHeavyHit;
     public event Action OnLaunchHit;
     public event Action OnDied;
+    public event Action<HealContext> OnHealed;
 
     public bool IsDead => _isDead;
 
     public int CurrentHp => _playerState != null ? _playerState.CurrentHp : 0;
     public int MaxHp => _playerState != null ? _playerState.GetEffectiveMaxHp() : 0;
     public float CurrentToughness => _playerState != null ? _playerState.CurrentToughness : 0f;
-    public float BaseToughness => _playerState != null ? _playerState.BaseToughness : 0f;
+    public float BaseToughness => _playerState != null ? _playerState.GetEffectiveToughness() : 0f;
 
     [Inject]
     public void Construct(PlayerStateService playerState, DeathSequenceService deathSequence)
@@ -95,6 +96,36 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _renderers = visualRoot.GetComponentsInChildren<SpriteRenderer>(true);
     }
 
+    private void Update()
+    {
+        if (!_isDead && _playerState != null)
+            _playerState.TickRegen(Time.deltaTime);
+    }
+
+    public void Heal(HealContext ctx)
+    {
+        if (_isDead || _playerState == null) return;
+
+        int before = _playerState.CurrentHp;
+
+        if (ctx.fullHeal)
+            _playerState.SetHp(_playerState.GetEffectiveMaxHp());
+        else
+            _playerState.ChangeHp(Mathf.Max(0, ctx.amount));
+
+        int actual = _playerState.CurrentHp - before;
+        if (actual > 0)
+        {
+            OnHealed?.Invoke(ctx);
+            PlayerDamageEventBus.PublishHeal(new PlayerHealedArgs
+            {
+                amount = actual,
+                position = transform.position,
+                source = ctx.source
+            });
+        }
+    }
+
     public void TakeDamage(HitContext ctx)
     {
         if (_playerState == null)
@@ -109,6 +140,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         float defense = _playerState.GetEffectiveStat(StatType.Defense);
         int finalDamage = Mathf.Max(1, Mathf.RoundToInt(ctx.damage - defense));
         _playerState.ChangeHp(-finalDamage);
+
+        // 发布玩家受伤事件（伤害数字等系统监听）
+        PlayerDamageEventBus.PublishDamage(new PlayerDamagedArgs
+        {
+            finalDamage = finalDamage,
+            position = transform.position
+        });
 
         float toughness = _playerState.CurrentToughness;
         PlayerHitReaction reaction;

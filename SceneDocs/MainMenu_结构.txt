@@ -1,7 +1,7 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Menu/MainMenu.unity
 # Scene Name: MainMenu
-# Export Time: 2026-03-31 22:39:52
+# Export Time: 2026-04-07 14:39:56
 
 [Root Count] 6
 
@@ -10,70 +10,261 @@ Canvas
 │  ├─ @Canvas renderMode=ScreenSpaceOverlay
 │  ├─ @CanvasScaler
 │  ├─ @GraphicRaycaster
+│  ├─ Background
+│  │  ├─ @Transform
+│  │  └─ BackgroundImage
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     └─ @Image
+│  ├─ GameName
+│  │  ├─ @Transform
+│  │  └─ Image
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     └─ @Image
+│  ├─ GameVersion
+│  │  ├─ @Transform
+│  │  └─ GameVersionText
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     └─ @TextMeshProUGUI
 │  ├─ MainPanel
 │  │  ├─ @Transform
-│  │  └─ StartButton
+│  │  └─ ButtonGroup
+│  │     ├─ @Transform
+│  │     ├─ @VerticalLayoutGroup
+│  │     ├─ StartButton
+│  │     │  ├─ @Transform
+│  │     │  ├─ @CanvasRenderer
+│  │     │  ├─ @Image
+│  │     │  ├─ @Button
+│  │     │  ├─ @UIButtonSFX
+│  │     │  └─ Text (TMP)
+│  │     │     ├─ @Transform
+│  │     │     ├─ @CanvasRenderer
+│  │     │     └─ @TextMeshProUGUI
+│  │     ├─ SettingsButton
+│  │     │  ├─ @Transform
+│  │     │  ├─ @CanvasRenderer
+│  │     │  ├─ @Image
+│  │     │  ├─ @Button
+│  │     │  ├─ @UIButtonSFX
+│  │     │  └─ Text (TMP)
+│  │     │     ├─ @Transform
+│  │     │     ├─ @CanvasRenderer
+│  │     │     └─ @TextMeshProUGUI
+│  │     └─ QuitButton
+│  │        ├─ @Transform
+│  │        ├─ @CanvasRenderer
+│  │        ├─ @Image
+│  │        ├─ @Button
+│  │        ├─ @UIButtonSFX
+│  │        └─ Text (TMP)
+│  │           ├─ @Transform
+│  │           ├─ @CanvasRenderer
+│  │           └─ @TextMeshProUGUI
+│  ├─ SaveSlotPanel [Inactive]
+│  │  ├─ @Transform
+│  │  ├─ @CanvasGroup
+│  │  ├─ MainMenuBlur
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @Image
+│  │  ├─ Background
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @Image
+│  │  ├─ NewGameButton
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  ├─ @Image
+│  │  │  ├─ @Button
+│  │  │  ├─ @UIButtonSFX
+│  │  │  └─ Text (TMP)
+│  │  │     ├─ @Transform
+│  │  │     ├─ @CanvasRenderer
+│  │  │     └─ @TextMeshProUGUI
+│  │  ├─ LoadText
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @TextMeshProUGUI
+│  │  ├─ Scroll View
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  ├─ @Image
+│  │  │  ├─ @ScrollRect
+│  │  │  ├─ Viewport
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  ├─ @Image
+│  │  │  │  ├─ @Mask
+│  │  │  │  └─ Content
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @VerticalLayoutGroup
+│  │  │  │     └─ @ContentSizeFitter
+│  │  │  └─ Scrollbar Vertical
+│  │  │     ├─ @Transform
+│  │  │     ├─ @CanvasRenderer
+│  │  │     ├─ @Image
+│  │  │     ├─ @Scrollbar
+│  │  │     └─ Sliding Area
+│  │  │        ├─ @Transform
+│  │  │        └─ Handle
+│  │  │           ├─ @Transform
+│  │  │           ├─ @CanvasRenderer
+│  │  │           └─ @Image
+│  │  └─ BackButton
 │  │     ├─ @Transform
 │  │     ├─ @CanvasRenderer
 │  │     ├─ @Image
 │  │     ├─ @Button
+│  │     ├─ @UIButtonSFX
 │  │     └─ Text (TMP)
 │  │        ├─ @Transform
 │  │        ├─ @CanvasRenderer
 │  │        └─ @TextMeshProUGUI
-│  └─ SaveSlotPanel [Inactive]
+│  ├─ SettingsPanel [Inactive]
+│  │  ├─ @Transform
+│  │  ├─ @SettingsPanelUI
+│  │  ├─ @CanvasGroup
+│  │  ├─ MainMenuBlur
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @Image
+│  │  ├─ Background
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @Image
+│  │  ├─ Title
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasRenderer
+│  │  │  └─ @TextMeshProUGUI
+│  │  ├─ SliderGroup
+│  │  │  ├─ @Transform
+│  │  │  ├─ @VerticalLayoutGroup
+│  │  │  ├─ Title
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @TextMeshProUGUI
+│  │  │  ├─ MasterRow
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  ├─ Label
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  └─ @TextMeshProUGUI
+│  │  │  │  └─ MasterSlider
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @Slider
+│  │  │  │     ├─ Background
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │     │  └─ @Image
+│  │  │  │     ├─ Fill Area
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  └─ Fill
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @Image
+│  │  │  │     └─ Handle Slide Area
+│  │  │  │        ├─ @Transform
+│  │  │  │        └─ Handle
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @CanvasRenderer
+│  │  │  │           └─ @Image
+│  │  │  ├─ BGMRow
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  ├─ Label
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  └─ @TextMeshProUGUI
+│  │  │  │  └─ BGMSlider
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @Slider
+│  │  │  │     ├─ Background
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │     │  └─ @Image
+│  │  │  │     ├─ Fill Area
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  └─ Fill
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @Image
+│  │  │  │     └─ Handle Slide Area
+│  │  │  │        ├─ @Transform
+│  │  │  │        └─ Handle
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @CanvasRenderer
+│  │  │  │           └─ @Image
+│  │  │  ├─ SFXRow
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  ├─ Label
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  └─ @TextMeshProUGUI
+│  │  │  │  └─ SFXSlider
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @Slider
+│  │  │  │     ├─ Background
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │     │  └─ @Image
+│  │  │  │     ├─ Fill Area
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  └─ Fill
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @Image
+│  │  │  │     └─ Handle Slide Area
+│  │  │  │        ├─ @Transform
+│  │  │  │        └─ Handle
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @CanvasRenderer
+│  │  │  │           └─ @Image
+│  │  │  └─ VoiceRow
+│  │  │     ├─ @Transform
+│  │  │     ├─ @HorizontalLayoutGroup
+│  │  │     ├─ Label
+│  │  │     │  ├─ @Transform
+│  │  │     │  ├─ @CanvasRenderer
+│  │  │     │  └─ @TextMeshProUGUI
+│  │  │     └─ VoiceSlider
+│  │  │        ├─ @Transform
+│  │  │        ├─ @Slider
+│  │  │        ├─ Background
+│  │  │        │  ├─ @Transform
+│  │  │        │  ├─ @CanvasRenderer
+│  │  │        │  └─ @Image
+│  │  │        ├─ Fill Area
+│  │  │        │  ├─ @Transform
+│  │  │        │  └─ Fill
+│  │  │        │     ├─ @Transform
+│  │  │        │     ├─ @CanvasRenderer
+│  │  │        │     └─ @Image
+│  │  │        └─ Handle Slide Area
+│  │  │           ├─ @Transform
+│  │  │           └─ Handle
+│  │  │              ├─ @Transform
+│  │  │              ├─ @CanvasRenderer
+│  │  │              └─ @Image
+│  │  └─ BackButton
+│  │     ├─ @Transform
+│  │     ├─ @CanvasRenderer
+│  │     ├─ @Image
+│  │     ├─ @Button
+│  │     ├─ @UIButtonSFX
+│  │     └─ Text (TMP)
+│  │        ├─ @Transform
+│  │        ├─ @CanvasRenderer
+│  │        └─ @TextMeshProUGUI
+│  └─ FadeOverlay
 │     ├─ @Transform
-│     ├─ Background
-│     │  ├─ @Transform
-│     │  ├─ @CanvasRenderer
-│     │  └─ @Image
-│     ├─ Title
-│     │  ├─ @Transform
-│     │  ├─ @CanvasRenderer
-│     │  └─ @TextMeshProUGUI
-│     ├─ BackButton
-│     │  ├─ @Transform
-│     │  ├─ @CanvasRenderer
-│     │  ├─ @Image
-│     │  ├─ @Button
-│     │  └─ Text (TMP)
-│     │     ├─ @Transform
-│     │     ├─ @CanvasRenderer
-│     │     └─ @TextMeshProUGUI
-│     ├─ NewGameButton
-│     │  ├─ @Transform
-│     │  ├─ @CanvasRenderer
-│     │  ├─ @Image
-│     │  ├─ @Button
-│     │  └─ Text (TMP)
-│     │     ├─ @Transform
-│     │     ├─ @CanvasRenderer
-│     │     └─ @TextMeshProUGUI
-│     └─ Scroll View
-│        ├─ @Transform
-│        ├─ @CanvasRenderer
-│        ├─ @Image
-│        ├─ @ScrollRect
-│        ├─ Viewport
-│        │  ├─ @Transform
-│        │  ├─ @CanvasRenderer
-│        │  ├─ @Image
-│        │  ├─ @Mask
-│        │  └─ Content
-│        │     ├─ @Transform
-│        │     ├─ @VerticalLayoutGroup
-│        │     └─ @ContentSizeFitter
-│        └─ Scrollbar Vertical
-│           ├─ @Transform
-│           ├─ @CanvasRenderer
-│           ├─ @Image
-│           ├─ @Scrollbar
-│           └─ Sliding Area
-│              ├─ @Transform
-│              └─ Handle
-│                 ├─ @Transform
-│                 ├─ @CanvasRenderer
-│                 └─ @Image
+│     ├─ @CanvasRenderer
+│     ├─ @Image
+│     └─ @CanvasGroup
 EventSystem
 │  ├─ @Transform
 │  ├─ @EventSystem
@@ -89,6 +280,8 @@ Main Camera
 MainMenuLifetimeScope
 │  ├─ @Transform
 │  └─ @MainMenuLifetimeScope
-MainMenuUI
+MainMenuServer
    ├─ @Transform
-   └─ @MainMenuUI
+   ├─ @MainMenuUI
+   ├─ @MainMenuAudioController
+   └─ @MainMenuAnimator

@@ -1,0 +1,70 @@
+﻿# Prefab Structure
+# Prefab Name: Slime
+# Asset Path: Assets/Prefabs/Enemy/Slime.prefab
+# Export Time: 2026-04-07 14:39:46
+
+Slime
+   ├─ @Transform
+   ├─ @Rigidbody2D bodyType=Dynamic simulated=True
+   ├─ @SlimeController
+   ├─ @SlimeVariant
+   ├─ @EnemyHealth
+   ├─ @DeathDebrisSpawner
+   ├─ @EnemyHitFlash
+   ├─ @EnemyKnockback
+   ├─ @EnemyStaggerReceiver
+   ├─ @EnemyLootDrop
+   ├─ @SlimeAudioController
+   ├─ SizeRoot
+   │  ├─ @Transform
+   │  ├─ VisualRoot
+   │  │  ├─ @Transform
+   │  │  ├─ @SortingGroup
+   │  │  └─ Sprite
+   │  │     ├─ @Transform
+   │  │     ├─ @Animator controller=Slime_AC
+   │  │     ├─ White_Slime_Death [Inactive]
+   │  │     │  ├─ @Transform
+   │  │     │  └─ @SpriteRenderer sprite=White_Slime_Death sortingLayer=Default order=0
+   │  │     ├─ Shadow-point-white-2_0
+   │  │     │  ├─ @Transform
+   │  │     │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=Default order=0
+   │  │     └─ White_Slime_2_0
+   │  │        ├─ @Transform
+   │  │        └─ @SpriteRenderer sprite=White_Slime_2_0 sortingLayer=Default order=0
+   │  ├─ Body
+   │  │  ├─ @Transform
+   │  │  └─ @BoxCollider2D isTrigger=False
+   │  ├─ DamageTrigger
+   │  │  ├─ @Transform
+   │  │  ├─ @BoxCollider2D isTrigger=True
+   │  │  └─ @EnemyContactDamage
+   │  └─ GroundCheck
+   │     └─ @Transform
+   └─ UIRoot
+      ├─ @Transform
+      ├─ @EnemyStatusUIController
+      ├─ @SortingGroup
+      └─ StatusCanvas
+         ├─ @Transform
+         ├─ @Canvas renderMode=WorldSpace
+         ├─ @CanvasScaler
+         ├─ @GraphicRaycaster
+         └─ BarRoot
+            ├─ @Transform
+            ├─ HpBg
+            │  ├─ @Transform
+            │  ├─ @CanvasRenderer
+            │  ├─ @Image
+            │  └─ HpFill
+            │     ├─ @Transform
+            │     ├─ @CanvasRenderer
+            │     └─ @Image
+            └─ PoiseBg
+               ├─ @Transform
+               ├─ @CanvasRenderer
+               ├─ @Image
+               └─ PoiseFill
+                  ├─ @Transform
+                  ├─ @CanvasRenderer
+                  └─ @Image

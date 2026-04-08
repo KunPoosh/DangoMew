@@ -1,22 +1,47 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Game/Game.unity
 # Scene Name: Game
-# Export Time: 2026-03-31 22:39:51
+# Export Time: 2026-04-07 14:39:56
 
-[Root Count] 15
+[Root Count] 7
 
-CameraProxy
+Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]
+_Cameras
 │  ├─ @Transform
-│  ├─ @CameraProxy
-│  ├─ @Camera orthographic=True size=6
-│  ├─ @UniversalAdditionalCameraData
-│  └─ @CinemachineBrain
-Canvas
+│  ├─ @DeathCameraEffect
+│  ├─ Main Camera
+│  │  ├─ @Transform
+│  │  ├─ @Camera orthographic=True size=6
+│  │  ├─ @AudioListener
+│  │  ├─ @UniversalAdditionalCameraData
+│  │  └─ @CinemachineBrain
+│  ├─ CinemachineCamera
+│  │  ├─ @Transform
+│  │  ├─ @CinemachineCamera
+│  │  └─ @CinemachineFollow
+│  ├─ CameraProxy
+│  │  ├─ @Transform
+│  │  ├─ @CameraProxy
+│  │  ├─ @Camera orthographic=True size=6
+│  │  ├─ @UniversalAdditionalCameraData
+│  │  └─ @CinemachineBrain
+│  ├─ ProxyVCam
+│  │  ├─ @Transform
+│  │  ├─ @CinemachineCamera
+│  │  ├─ @CinemachineFollow
+│  │  └─ @CinemachineConfiner2D
+│  └─ CameraFocus
+│     ├─ @Transform
+│     └─ @CameraFocus
+_Canvas
 │  ├─ @Transform
 │  ├─ @Canvas renderMode=ScreenSpaceOverlay
 │  ├─ @CanvasScaler
 │  ├─ @GraphicRaycaster
 │  ├─ @SortingGroup
+│  ├─ GameUIBootstrap
+│  │  ├─ @Transform
+│  │  └─ @GameUIBootstrap
 │  ├─ BossUIRoot
 │  │  ├─ @Transform
 │  │  ├─ @BossUIController
@@ -54,1494 +79,2034 @@ Canvas
 │  │     ├─ @Transform
 │  │     ├─ @CanvasRenderer
 │  │     └─ @TextMeshProUGUI
-│  ├─ GameUIBootstrap
+│  ├─ PlayerHUDRoot
 │  │  ├─ @Transform
-│  │  └─ @GameUIBootstrap
+│  │  └─ PlayerStateHUD
+│  │     ├─ @Transform
+│  │     ├─ @PlayerHUDController
+│  │     ├─ HpRoot
+│  │     │  ├─ @Transform
+│  │     │  ├─ HpSliderBg (1)
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @Image
+│  │     │  ├─ HpTextBG
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @Image
+│  │     │  ├─ HpSliderBg
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  └─ @Image
+│  │     │  ├─ HpMask
+│  │     │  │  ├─ @Transform
+│  │     │  │  ├─ @CanvasRenderer
+│  │     │  │  ├─ @Image
+│  │     │  │  ├─ @Mask
+│  │     │  │  └─ PlayerHpSlider
+│  │     │  │     ├─ @Transform
+│  │     │  │     ├─ @Slider
+│  │     │  │     ├─ Background
+│  │     │  │     │  ├─ @Transform
+│  │     │  │     │  ├─ @CanvasRenderer
+│  │     │  │     │  └─ @Image
+│  │     │  │     └─ Fill Area
+│  │     │  │        ├─ @Transform
+│  │     │  │        └─ Fill
+│  │     │  │           ├─ @Transform
+│  │     │  │           ├─ @CanvasRenderer
+│  │     │  │           └─ @Image
+│  │     │  └─ HpText
+│  │     │     ├─ @Transform
+│  │     │     ├─ @CanvasRenderer
+│  │     │     └─ @TextMeshProUGUI
+│  │     └─ PortraitRoot
+│  │        ├─ @Transform
+│  │        ├─ PortraitFrame
+│  │        │  ├─ @Transform
+│  │        │  ├─ @CanvasRenderer
+│  │        │  └─ @Image
+│  │        └─ PortraitMask
+│  │           ├─ @Transform
+│  │           ├─ @CanvasRenderer
+│  │           ├─ @Image
+│  │           ├─ @Mask
+│  │           └─ PortraitImage
+│  │              ├─ @Transform
+│  │              ├─ @CanvasRenderer
+│  │              └─ @Image
 │  ├─ InventoryPanel
 │  │  ├─ @Transform
 │  │  ├─ @InventoryPanelUI
 │  │  ├─ PanelRoot
 │  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasGroup
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @Image
 │  │  │  ├─ EquipmentArea
 │  │  │  │  ├─ @Transform
 │  │  │  │  ├─ Background
 │  │  │  │  │  ├─ @Transform
 │  │  │  │  │  ├─ @CanvasRenderer
 │  │  │  │  │  └─ @Image
-│  │  │  │  ├─ WeaponSlot0
+│  │  │  │  ├─ VitruvianJummi
+│  │  │  │  │  ├─ @Transform
+│  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  └─ @Image
+│  │  │  │  ├─ SubMenuButton
 │  │  │  │  │  ├─ @Transform
 │  │  │  │  │  ├─ @CanvasRenderer
 │  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
+│  │  │  │  │  ├─ @Button
+│  │  │  │  │  ├─ @UIButtonSFX
+│  │  │  │  │  ├─ Text (TMP)
 │  │  │  │  │  │  ├─ @Transform
 │  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
+│  │  │  │  │  │  └─ @TextMeshProUGUI
+│  │  │  │  │  └─ Icon
 │  │  │  │  │     ├─ @Transform
 │  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ WeaponSlot1
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ ArmorSlot0
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ ArmorSlot1
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ ArmorSlot2
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ QuickUseSlot
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot0
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot1
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot2
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot3
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot4
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot5
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot6
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot7
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  ├─ AccessorySlot8
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @EquipmentSlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ LockedOverlay
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  └─ LabelText 
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  │  └─ AccessorySlot9
+│  │  │  │  │     └─ @Image
+│  │  │  │  └─ Slots
 │  │  │  │     ├─ @Transform
-│  │  │  │     ├─ @CanvasRenderer
-│  │  │  │     ├─ @Image
-│  │  │  │     ├─ @EquipmentSlotUI
-│  │  │  │     ├─ Icon
+│  │  │  │     ├─ WeaponGroup
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @VerticalLayoutGroup
+│  │  │  │     │  ├─ WeaponSlot0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  ├─ @Image
+│  │  │  │     │  │  ├─ @EquipmentSlotUI
+│  │  │  │     │  │  ├─ Background
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  ├─ SelectionHighlight
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  └─ Icon
+│  │  │  │     │  │     ├─ @Transform
+│  │  │  │     │  │     ├─ @CanvasRenderer
+│  │  │  │     │  │     └─ @Image
+│  │  │  │     │  └─ WeaponSlot1
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     ├─ @Image
+│  │  │  │     │     ├─ @EquipmentSlotUI
+│  │  │  │     │     ├─ Background
+│  │  │  │     │     │  ├─ @Transform
+│  │  │  │     │     │  ├─ @CanvasRenderer
+│  │  │  │     │     │  └─ @Image
+│  │  │  │     │     ├─ SelectionHighlight
+│  │  │  │     │     │  ├─ @Transform
+│  │  │  │     │     │  ├─ @CanvasRenderer
+│  │  │  │     │     │  └─ @Image
+│  │  │  │     │     └─ Icon
+│  │  │  │     │        ├─ @Transform
+│  │  │  │     │        ├─ @CanvasRenderer
+│  │  │  │     │        └─ @Image
+│  │  │  │     ├─ ArmorGroup
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @VerticalLayoutGroup
+│  │  │  │     │  ├─ ArmorSlot0
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  ├─ @Image
+│  │  │  │     │  │  ├─ @EquipmentSlotUI
+│  │  │  │     │  │  ├─ Background
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  ├─ SelectionHighlight
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  └─ Icon
+│  │  │  │     │  │     ├─ @Transform
+│  │  │  │     │  │     ├─ @CanvasRenderer
+│  │  │  │     │  │     └─ @Image
+│  │  │  │     │  ├─ ArmorSlot1
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  ├─ @Image
+│  │  │  │     │  │  ├─ @EquipmentSlotUI
+│  │  │  │     │  │  ├─ Background
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  ├─ SelectionHighlight
+│  │  │  │     │  │  │  ├─ @Transform
+│  │  │  │     │  │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  │  └─ @Image
+│  │  │  │     │  │  └─ Icon
+│  │  │  │     │  │     ├─ @Transform
+│  │  │  │     │  │     ├─ @CanvasRenderer
+│  │  │  │     │  │     └─ @Image
+│  │  │  │     │  └─ ArmorSlot2
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     ├─ @Image
+│  │  │  │     │     ├─ @EquipmentSlotUI
+│  │  │  │     │     ├─ Background
+│  │  │  │     │     │  ├─ @Transform
+│  │  │  │     │     │  ├─ @CanvasRenderer
+│  │  │  │     │     │  └─ @Image
+│  │  │  │     │     ├─ SelectionHighlight
+│  │  │  │     │     │  ├─ @Transform
+│  │  │  │     │     │  ├─ @CanvasRenderer
+│  │  │  │     │     │  └─ @Image
+│  │  │  │     │     └─ Icon
+│  │  │  │     │        ├─ @Transform
+│  │  │  │     │        ├─ @CanvasRenderer
+│  │  │  │     │        └─ @Image
+│  │  │  │     ├─ QuickUseSlot
 │  │  │  │     │  ├─ @Transform
 │  │  │  │     │  ├─ @CanvasRenderer
-│  │  │  │     │  └─ @Image
-│  │  │  │     ├─ LockedOverlay
-│  │  │  │     │  ├─ @Transform
-│  │  │  │     │  ├─ @CanvasRenderer
-│  │  │  │     │  └─ @Image
-│  │  │  │     └─ LabelText 
+│  │  │  │     │  ├─ @Image
+│  │  │  │     │  ├─ @EquipmentSlotUI
+│  │  │  │     │  ├─ Background
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  └─ @Image
+│  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  └─ @Image
+│  │  │  │     │  ├─ Icon
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  └─ @Image
+│  │  │  │     │  └─ CountText
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │     └─ AccessoryGroup
 │  │  │  │        ├─ @Transform
-│  │  │  │        ├─ @CanvasRenderer
-│  │  │  │        └─ @TextMeshProUGUI
+│  │  │  │        ├─ @VerticalLayoutGroup
+│  │  │  │        ├─ AccessoryLine1
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  ├─ @HorizontalLayoutGroup
+│  │  │  │        │  ├─ AccessorySlot0
+│  │  │  │        │  │  ├─ @Transform
+│  │  │  │        │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  ├─ @Image
+│  │  │  │        │  │  ├─ @EquipmentSlotUI
+│  │  │  │        │  │  ├─ Background
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ SelectionHighlight
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ Icon
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  └─ LockedOverlay
+│  │  │  │        │  │     ├─ @Transform
+│  │  │  │        │  │     ├─ @CanvasRenderer
+│  │  │  │        │  │     └─ @Image
+│  │  │  │        │  ├─ AccessorySlot1
+│  │  │  │        │  │  ├─ @Transform
+│  │  │  │        │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  ├─ @Image
+│  │  │  │        │  │  ├─ @EquipmentSlotUI
+│  │  │  │        │  │  ├─ Background
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ SelectionHighlight
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ Icon
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  └─ LockedOverlay
+│  │  │  │        │  │     ├─ @Transform
+│  │  │  │        │  │     ├─ @CanvasRenderer
+│  │  │  │        │  │     └─ @Image
+│  │  │  │        │  ├─ AccessorySlot2
+│  │  │  │        │  │  ├─ @Transform
+│  │  │  │        │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  ├─ @Image
+│  │  │  │        │  │  ├─ @EquipmentSlotUI
+│  │  │  │        │  │  ├─ Background
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ SelectionHighlight
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ Icon
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  └─ LockedOverlay
+│  │  │  │        │  │     ├─ @Transform
+│  │  │  │        │  │     ├─ @CanvasRenderer
+│  │  │  │        │  │     └─ @Image
+│  │  │  │        │  ├─ AccessorySlot3
+│  │  │  │        │  │  ├─ @Transform
+│  │  │  │        │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  ├─ @Image
+│  │  │  │        │  │  ├─ @EquipmentSlotUI
+│  │  │  │        │  │  ├─ Background
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ SelectionHighlight
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  ├─ Icon
+│  │  │  │        │  │  │  ├─ @Transform
+│  │  │  │        │  │  │  ├─ @CanvasRenderer
+│  │  │  │        │  │  │  └─ @Image
+│  │  │  │        │  │  └─ LockedOverlay
+│  │  │  │        │  │     ├─ @Transform
+│  │  │  │        │  │     ├─ @CanvasRenderer
+│  │  │  │        │  │     └─ @Image
+│  │  │  │        │  └─ AccessorySlot4
+│  │  │  │        │     ├─ @Transform
+│  │  │  │        │     ├─ @CanvasRenderer
+│  │  │  │        │     ├─ @Image
+│  │  │  │        │     ├─ @EquipmentSlotUI
+│  │  │  │        │     ├─ Background
+│  │  │  │        │     │  ├─ @Transform
+│  │  │  │        │     │  ├─ @CanvasRenderer
+│  │  │  │        │     │  └─ @Image
+│  │  │  │        │     ├─ SelectionHighlight
+│  │  │  │        │     │  ├─ @Transform
+│  │  │  │        │     │  ├─ @CanvasRenderer
+│  │  │  │        │     │  └─ @Image
+│  │  │  │        │     ├─ Icon
+│  │  │  │        │     │  ├─ @Transform
+│  │  │  │        │     │  ├─ @CanvasRenderer
+│  │  │  │        │     │  └─ @Image
+│  │  │  │        │     └─ LockedOverlay
+│  │  │  │        │        ├─ @Transform
+│  │  │  │        │        ├─ @CanvasRenderer
+│  │  │  │        │        └─ @Image
+│  │  │  │        └─ AccessoryLine2
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @HorizontalLayoutGroup
+│  │  │  │           ├─ AccessorySlot5
+│  │  │  │           │  ├─ @Transform
+│  │  │  │           │  ├─ @CanvasRenderer
+│  │  │  │           │  ├─ @Image
+│  │  │  │           │  ├─ @EquipmentSlotUI
+│  │  │  │           │  ├─ Background
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ SelectionHighlight
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ Icon
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  └─ LockedOverlay
+│  │  │  │           │     ├─ @Transform
+│  │  │  │           │     ├─ @CanvasRenderer
+│  │  │  │           │     └─ @Image
+│  │  │  │           ├─ AccessorySlot6
+│  │  │  │           │  ├─ @Transform
+│  │  │  │           │  ├─ @CanvasRenderer
+│  │  │  │           │  ├─ @Image
+│  │  │  │           │  ├─ @EquipmentSlotUI
+│  │  │  │           │  ├─ Background
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ SelectionHighlight
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ Icon
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  └─ LockedOverlay
+│  │  │  │           │     ├─ @Transform
+│  │  │  │           │     ├─ @CanvasRenderer
+│  │  │  │           │     └─ @Image
+│  │  │  │           ├─ AccessorySlot7
+│  │  │  │           │  ├─ @Transform
+│  │  │  │           │  ├─ @CanvasRenderer
+│  │  │  │           │  ├─ @Image
+│  │  │  │           │  ├─ @EquipmentSlotUI
+│  │  │  │           │  ├─ Background
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ SelectionHighlight
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ Icon
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  └─ LockedOverlay
+│  │  │  │           │     ├─ @Transform
+│  │  │  │           │     ├─ @CanvasRenderer
+│  │  │  │           │     └─ @Image
+│  │  │  │           ├─ AccessorySlot8
+│  │  │  │           │  ├─ @Transform
+│  │  │  │           │  ├─ @CanvasRenderer
+│  │  │  │           │  ├─ @Image
+│  │  │  │           │  ├─ @EquipmentSlotUI
+│  │  │  │           │  ├─ Background
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ SelectionHighlight
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  ├─ Icon
+│  │  │  │           │  │  ├─ @Transform
+│  │  │  │           │  │  ├─ @CanvasRenderer
+│  │  │  │           │  │  └─ @Image
+│  │  │  │           │  └─ LockedOverlay
+│  │  │  │           │     ├─ @Transform
+│  │  │  │           │     ├─ @CanvasRenderer
+│  │  │  │           │     └─ @Image
+│  │  │  │           └─ AccessorySlot9
+│  │  │  │              ├─ @Transform
+│  │  │  │              ├─ @CanvasRenderer
+│  │  │  │              ├─ @Image
+│  │  │  │              ├─ @EquipmentSlotUI
+│  │  │  │              ├─ Background
+│  │  │  │              │  ├─ @Transform
+│  │  │  │              │  ├─ @CanvasRenderer
+│  │  │  │              │  └─ @Image
+│  │  │  │              ├─ SelectionHighlight
+│  │  │  │              │  ├─ @Transform
+│  │  │  │              │  ├─ @CanvasRenderer
+│  │  │  │              │  └─ @Image
+│  │  │  │              ├─ Icon
+│  │  │  │              │  ├─ @Transform
+│  │  │  │              │  ├─ @CanvasRenderer
+│  │  │  │              │  └─ @Image
+│  │  │  │              └─ LockedOverlay
+│  │  │  │                 ├─ @Transform
+│  │  │  │                 ├─ @CanvasRenderer
+│  │  │  │                 └─ @Image
 │  │  │  ├─ InventoryGrid
 │  │  │  │  ├─ @Transform
 │  │  │  │  ├─ Background
 │  │  │  │  │  ├─ @Transform
 │  │  │  │  │  ├─ @CanvasRenderer
 │  │  │  │  │  └─ @Image
-│  │  │  │  ├─ Slot0
+│  │  │  │  ├─ SlotGroup
 │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
+│  │  │  │  │  ├─ @VerticalLayoutGroup
+│  │  │  │  │  ├─ SlotLine1
 │  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
+│  │  │  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  │  │  ├─ Slot0
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot1
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot2
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot3
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot4
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot5
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot6
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot7
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot8
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot9
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot10
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot11
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot12
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot13
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot14
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  └─ Slot15
+│  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │     ├─ @InventorySlotUI
+│  │  │  │  │  │     ├─ Background
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ SelectionHighlight
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ Icon
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     └─ CountText
+│  │  │  │  │  │        ├─ @Transform
+│  │  │  │  │  │        ├─ @CanvasRenderer
+│  │  │  │  │  │        └─ @TextMeshProUGUI
+│  │  │  │  │  ├─ SlotLine2
 │  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
+│  │  │  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  │  │  ├─ Slot16
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot17
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot18
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot19
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot20
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot21
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot22
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot23
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot24
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot25
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot26
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot27
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot28
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot29
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot30
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  └─ Slot31
+│  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │     ├─ @InventorySlotUI
+│  │  │  │  │  │     ├─ Background
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ SelectionHighlight
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ Icon
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     └─ CountText
+│  │  │  │  │  │        ├─ @Transform
+│  │  │  │  │  │        ├─ @CanvasRenderer
+│  │  │  │  │  │        └─ @TextMeshProUGUI
+│  │  │  │  │  ├─ SlotLine3
+│  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  ├─ @HorizontalLayoutGroup
+│  │  │  │  │  │  ├─ Slot32
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot33
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot34
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot35
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot36
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot37
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot38
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot39
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot40
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot41
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot42
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot43
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot44
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot45
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  ├─ Slot46
+│  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  ├─ @InventorySlotUI
+│  │  │  │  │  │  │  ├─ Background
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ SelectionHighlight
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  ├─ Icon
+│  │  │  │  │  │  │  │  ├─ @Transform
+│  │  │  │  │  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  │  │  │  │  └─ @Image
+│  │  │  │  │  │  │  └─ CountText
+│  │  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │  │  │  └─ Slot47
+│  │  │  │  │  │     ├─ @Transform
+│  │  │  │  │  │     ├─ @CanvasRenderer
+│  │  │  │  │  │     ├─ @InventorySlotUI
+│  │  │  │  │  │     ├─ Background
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ SelectionHighlight
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     ├─ Icon
+│  │  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │  │     │  └─ @Image
+│  │  │  │  │  │     └─ CountText
+│  │  │  │  │  │        ├─ @Transform
+│  │  │  │  │  │        ├─ @CanvasRenderer
+│  │  │  │  │  │        └─ @TextMeshProUGUI
+│  │  │  │  │  └─ SlotLine4
 │  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot1
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot2
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot3
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot4
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot5
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot6
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot7
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot8
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot9
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot10
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot11
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot12
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot13
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot14
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot15
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot16
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot17
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot18
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot19
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot20
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot21
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot22
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot23
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot24
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot25
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot26
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot27
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot28
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot29
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot30
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot31
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot32
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot33
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot34
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot35
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot36
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot37
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot38
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot39
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot40
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot41
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot42
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot43
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot44
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot45
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot46
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot47
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot48
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot49
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot50
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot51
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot52
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot53
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot54
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot55
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot56
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot57
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot58
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot59
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot60
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot61
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  ├─ Slot62
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  ├─ @Image
-│  │  │  │  │  ├─ @InventorySlotUI
-│  │  │  │  │  ├─ Icon
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @Image
-│  │  │  │  │  ├─ CountText
-│  │  │  │  │  │  ├─ @Transform
-│  │  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  │  └─ SelectionHighlight
-│  │  │  │  │     ├─ @Transform
-│  │  │  │  │     ├─ @CanvasRenderer
-│  │  │  │  │     └─ @Image
-│  │  │  │  └─ Slot63
+│  │  │  │  │     ├─ @HorizontalLayoutGroup
+│  │  │  │  │     ├─ Slot48
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot49
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot50
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot51
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot52
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot53
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot54
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot55
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot56
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot57
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot58
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot59
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot60
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot61
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     ├─ Slot62
+│  │  │  │  │     │  ├─ @Transform
+│  │  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │  │     │  ├─ @InventorySlotUI
+│  │  │  │  │     │  ├─ Background
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ SelectionHighlight
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  ├─ Icon
+│  │  │  │  │     │  │  ├─ @Transform
+│  │  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │  │     │  │  └─ @Image
+│  │  │  │  │     │  └─ CountText
+│  │  │  │  │     │     ├─ @Transform
+│  │  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │  │     └─ Slot63
+│  │  │  │  │        ├─ @Transform
+│  │  │  │  │        ├─ @CanvasRenderer
+│  │  │  │  │        ├─ @InventorySlotUI
+│  │  │  │  │        ├─ Background
+│  │  │  │  │        │  ├─ @Transform
+│  │  │  │  │        │  ├─ @CanvasRenderer
+│  │  │  │  │        │  └─ @Image
+│  │  │  │  │        ├─ SelectionHighlight
+│  │  │  │  │        │  ├─ @Transform
+│  │  │  │  │        │  ├─ @CanvasRenderer
+│  │  │  │  │        │  └─ @Image
+│  │  │  │  │        ├─ Icon
+│  │  │  │  │        │  ├─ @Transform
+│  │  │  │  │        │  ├─ @CanvasRenderer
+│  │  │  │  │        │  └─ @Image
+│  │  │  │  │        └─ CountText
+│  │  │  │  │           ├─ @Transform
+│  │  │  │  │           ├─ @CanvasRenderer
+│  │  │  │  │           └─ @TextMeshProUGUI
+│  │  │  │  └─ ButtonGroup
 │  │  │  │     ├─ @Transform
-│  │  │  │     ├─ @CanvasRenderer
-│  │  │  │     ├─ @Image
-│  │  │  │     ├─ @InventorySlotUI
-│  │  │  │     ├─ Icon
+│  │  │  │     ├─ @HorizontalLayoutGroup
+│  │  │  │     ├─ SortButton
 │  │  │  │     │  ├─ @Transform
 │  │  │  │     │  ├─ @CanvasRenderer
-│  │  │  │     │  └─ @Image
-│  │  │  │     ├─ CountText
-│  │  │  │     │  ├─ @Transform
-│  │  │  │     │  ├─ @CanvasRenderer
-│  │  │  │     │  └─ @TextMeshProUGUI
-│  │  │  │     └─ SelectionHighlight
+│  │  │  │     │  ├─ @Image
+│  │  │  │     │  ├─ @Button
+│  │  │  │     │  ├─ @UIButtonSFX
+│  │  │  │     │  └─ Text (TMP)
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │     └─ AutoPauseButton
 │  │  │  │        ├─ @Transform
 │  │  │  │        ├─ @CanvasRenderer
-│  │  │  │        └─ @Image
-│  │  │  ├─ SortButton
-│  │  │  │  ├─ @Transform
-│  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  ├─ @Image
-│  │  │  │  ├─ @Button
-│  │  │  │  └─ Text (TMP)
-│  │  │  │     ├─ @Transform
-│  │  │  │     ├─ @CanvasRenderer
-│  │  │  │     └─ @TextMeshProUGUI
+│  │  │  │        ├─ @Image
+│  │  │  │        ├─ @Button
+│  │  │  │        ├─ @UIButtonSFX
+│  │  │  │        └─ Text (TMP)
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @CanvasRenderer
+│  │  │  │           └─ @TextMeshProUGUI
 │  │  │  ├─ Tooltip
 │  │  │  │  ├─ @Transform
 │  │  │  │  ├─ @CanvasRenderer
 │  │  │  │  ├─ @ItemTooltipUI
-│  │  │  │  ├─ Background
+│  │  │  │  └─ TooltipRoot
+│  │  │  │     ├─ @Transform
+│  │  │  │     ├─ @VerticalLayoutGroup
+│  │  │  │     ├─ @ContentSizeFitter
+│  │  │  │     ├─ Background
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @CanvasRenderer
+│  │  │  │     │  ├─ @Image
+│  │  │  │     │  └─ @LayoutElement
+│  │  │  │     ├─ NameRoot
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @LayoutElement
+│  │  │  │     │  ├─ @ContentSizeFitter
+│  │  │  │     │  ├─ @HorizontalLayoutGroup
+│  │  │  │     │  ├─ NameBG
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  ├─ @Image
+│  │  │  │     │  │  └─ @LayoutElement
+│  │  │  │     │  └─ NameText
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │     ├─ DescriptionRoot
+│  │  │  │     │  ├─ @Transform
+│  │  │  │     │  ├─ @LayoutElement
+│  │  │  │     │  ├─ @ContentSizeFitter
+│  │  │  │     │  ├─ @VerticalLayoutGroup
+│  │  │  │     │  ├─ DescriptionBG
+│  │  │  │     │  │  ├─ @Transform
+│  │  │  │     │  │  ├─ @CanvasRenderer
+│  │  │  │     │  │  ├─ @Image
+│  │  │  │     │  │  └─ @LayoutElement
+│  │  │  │     │  └─ DescriptionText
+│  │  │  │     │     ├─ @Transform
+│  │  │  │     │     ├─ @CanvasRenderer
+│  │  │  │     │     └─ @TextMeshProUGUI
+│  │  │  │     └─ StatsRoot
+│  │  │  │        ├─ @Transform
+│  │  │  │        ├─ @LayoutElement
+│  │  │  │        ├─ @ContentSizeFitter
+│  │  │  │        ├─ @VerticalLayoutGroup
+│  │  │  │        ├─ StatsBG
+│  │  │  │        │  ├─ @Transform
+│  │  │  │        │  ├─ @CanvasRenderer
+│  │  │  │        │  ├─ @Image
+│  │  │  │        │  └─ @LayoutElement
+│  │  │  │        └─ StatsText
+│  │  │  │           ├─ @Transform
+│  │  │  │           ├─ @CanvasRenderer
+│  │  │  │           └─ @TextMeshProUGUI
+│  │  │  ├─ CursorItem
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasGroup
+│  │  │  │  ├─ CursorItemIcon
 │  │  │  │  │  ├─ @Transform
 │  │  │  │  │  ├─ @CanvasRenderer
 │  │  │  │  │  └─ @Image
-│  │  │  │  ├─ NameText
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  ├─ DescriptionText
-│  │  │  │  │  ├─ @Transform
-│  │  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  │  └─ @TextMeshProUGUI
-│  │  │  │  └─ StatsText
+│  │  │  │  └─ CursorItemCount
 │  │  │  │     ├─ @Transform
 │  │  │  │     ├─ @CanvasRenderer
 │  │  │  │     └─ @TextMeshProUGUI
-│  │  │  ├─ ContextMenu
-│  │  │  │  ├─ @Transform
-│  │  │  │  ├─ @CanvasRenderer
-│  │  │  │  ├─ @Image
-│  │  │  │  ├─ @CanvasGroup
-│  │  │  │  └─ DiscardButton
-│  │  │  │     ├─ @Transform
-│  │  │  │     ├─ @CanvasRenderer
-│  │  │  │     ├─ @Image
-│  │  │  │     ├─ @Button
-│  │  │  │     └─ Text (TMP)
-│  │  │  │        ├─ @Transform
-│  │  │  │        ├─ @CanvasRenderer
-│  │  │  │        └─ @TextMeshProUGUI
-│  │  │  └─ SubMenuButton
+│  │  │  └─ ContextMenu
 │  │  │     ├─ @Transform
 │  │  │     ├─ @CanvasRenderer
-│  │  │     ├─ @Image
-│  │  │     ├─ @Button
-│  │  │     └─ Text (TMP)
+│  │  │     ├─ @CanvasGroup
+│  │  │     └─ ContextMenuRoot
+│  │  │        ├─ @Transform
+│  │  │        ├─ @VerticalLayoutGroup
+│  │  │        ├─ @ContentSizeFitter
+│  │  │        ├─ Background
+│  │  │        │  ├─ @Transform
+│  │  │        │  ├─ @CanvasRenderer
+│  │  │        │  ├─ @Image
+│  │  │        │  └─ @LayoutElement
+│  │  │        └─ DiscardButton
+│  │  │           ├─ @Transform
+│  │  │           ├─ @CanvasRenderer
+│  │  │           ├─ @Image
+│  │  │           ├─ @Button
+│  │  │           └─ Text (TMP)
+│  │  │              ├─ @Transform
+│  │  │              ├─ @CanvasRenderer
+│  │  │              └─ @TextMeshProUGUI
+│  │  ├─ SubMenuRoot [Inactive]
+│  │  │  ├─ @Transform
+│  │  │  ├─ @CanvasGroup
+│  │  │  ├─ SubMenuBlocker
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @Image
+│  │  │  ├─ Background
+│  │  │  │  ├─ @Transform
+│  │  │  │  ├─ @CanvasRenderer
+│  │  │  │  └─ @Image
+│  │  │  └─ ButtonGroup
+│  │  │     ├─ @Transform
+│  │  │     ├─ @VerticalLayoutGroup
+│  │  │     ├─ ContinueButton
+│  │  │     │  ├─ @Transform
+│  │  │     │  ├─ @CanvasRenderer
+│  │  │     │  ├─ @Image
+│  │  │     │  ├─ @Button
+│  │  │     │  ├─ @UIButtonSFX
+│  │  │     │  └─ Text (TMP)
+│  │  │     │     ├─ @Transform
+│  │  │     │     ├─ @CanvasRenderer
+│  │  │     │     └─ @TextMeshProUGUI
+│  │  │     ├─ SettingButton
+│  │  │     │  ├─ @Transform
+│  │  │     │  ├─ @CanvasRenderer
+│  │  │     │  ├─ @Image
+│  │  │     │  ├─ @Button
+│  │  │     │  ├─ @UIButtonSFX
+│  │  │     │  └─ Text (TMP)
+│  │  │     │     ├─ @Transform
+│  │  │     │     ├─ @CanvasRenderer
+│  │  │     │     └─ @TextMeshProUGUI
+│  │  │     └─ BackToMenuButton
 │  │  │        ├─ @Transform
 │  │  │        ├─ @CanvasRenderer
-│  │  │        └─ @TextMeshProUGUI
-│  │  └─ SubMenuRoot
+│  │  │        ├─ @Image
+│  │  │        ├─ @Button
+│  │  │        ├─ @UIButtonSFX
+│  │  │        └─ Text (TMP)
+│  │  │           ├─ @Transform
+│  │  │           ├─ @CanvasRenderer
+│  │  │           └─ @TextMeshProUGUI
+│  │  └─ SettingsPanelRoot [Inactive]
 │  │     ├─ @Transform
-│  │     ├─ SubMenuBlocker
+│  │     ├─ @CanvasGroup
+│  │     ├─ SettingMenuBlocker
 │  │     │  ├─ @Transform
 │  │     │  ├─ @CanvasRenderer
 │  │     │  └─ @Image
-│  │     ├─ ContinueButton
-│  │     │  ├─ @Transform
-│  │     │  ├─ @CanvasRenderer
-│  │     │  ├─ @Image
-│  │     │  ├─ @Button
-│  │     │  └─ Text (TMP)
-│  │     │     ├─ @Transform
-│  │     │     ├─ @CanvasRenderer
-│  │     │     └─ @TextMeshProUGUI
-│  │     └─ BackToMenuButton
+│  │     └─ SettingsPanel
 │  │        ├─ @Transform
-│  │        ├─ @CanvasRenderer
-│  │        ├─ @Image
-│  │        ├─ @Button
-│  │        └─ Text (TMP)
+│  │        ├─ @SettingsPanelUI
+│  │        ├─ Background
+│  │        │  ├─ @Transform
+│  │        │  ├─ @CanvasRenderer
+│  │        │  └─ @Image
+│  │        ├─ Title
+│  │        │  ├─ @Transform
+│  │        │  ├─ @CanvasRenderer
+│  │        │  └─ @TextMeshProUGUI
+│  │        ├─ SliderGroup
+│  │        │  ├─ @Transform
+│  │        │  ├─ @VerticalLayoutGroup
+│  │        │  ├─ Title
+│  │        │  │  ├─ @Transform
+│  │        │  │  ├─ @CanvasRenderer
+│  │        │  │  └─ @TextMeshProUGUI
+│  │        │  ├─ MasterRow
+│  │        │  │  ├─ @Transform
+│  │        │  │  ├─ @HorizontalLayoutGroup
+│  │        │  │  ├─ Label
+│  │        │  │  │  ├─ @Transform
+│  │        │  │  │  ├─ @CanvasRenderer
+│  │        │  │  │  └─ @TextMeshProUGUI
+│  │        │  │  └─ MasterSlider
+│  │        │  │     ├─ @Transform
+│  │        │  │     ├─ @Slider
+│  │        │  │     ├─ Background
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  ├─ @CanvasRenderer
+│  │        │  │     │  └─ @Image
+│  │        │  │     ├─ Fill Area
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  └─ Fill
+│  │        │  │     │     ├─ @Transform
+│  │        │  │     │     ├─ @CanvasRenderer
+│  │        │  │     │     └─ @Image
+│  │        │  │     └─ Handle Slide Area
+│  │        │  │        ├─ @Transform
+│  │        │  │        └─ Handle
+│  │        │  │           ├─ @Transform
+│  │        │  │           ├─ @CanvasRenderer
+│  │        │  │           └─ @Image
+│  │        │  ├─ BGMRow
+│  │        │  │  ├─ @Transform
+│  │        │  │  ├─ @HorizontalLayoutGroup
+│  │        │  │  ├─ Label
+│  │        │  │  │  ├─ @Transform
+│  │        │  │  │  ├─ @CanvasRenderer
+│  │        │  │  │  └─ @TextMeshProUGUI
+│  │        │  │  └─ BGMSlider
+│  │        │  │     ├─ @Transform
+│  │        │  │     ├─ @Slider
+│  │        │  │     ├─ Background
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  ├─ @CanvasRenderer
+│  │        │  │     │  └─ @Image
+│  │        │  │     ├─ Fill Area
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  └─ Fill
+│  │        │  │     │     ├─ @Transform
+│  │        │  │     │     ├─ @CanvasRenderer
+│  │        │  │     │     └─ @Image
+│  │        │  │     └─ Handle Slide Area
+│  │        │  │        ├─ @Transform
+│  │        │  │        └─ Handle
+│  │        │  │           ├─ @Transform
+│  │        │  │           ├─ @CanvasRenderer
+│  │        │  │           └─ @Image
+│  │        │  ├─ SFXRow
+│  │        │  │  ├─ @Transform
+│  │        │  │  ├─ @HorizontalLayoutGroup
+│  │        │  │  ├─ Label
+│  │        │  │  │  ├─ @Transform
+│  │        │  │  │  ├─ @CanvasRenderer
+│  │        │  │  │  └─ @TextMeshProUGUI
+│  │        │  │  └─ SFXSlider
+│  │        │  │     ├─ @Transform
+│  │        │  │     ├─ @Slider
+│  │        │  │     ├─ Background
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  ├─ @CanvasRenderer
+│  │        │  │     │  └─ @Image
+│  │        │  │     ├─ Fill Area
+│  │        │  │     │  ├─ @Transform
+│  │        │  │     │  └─ Fill
+│  │        │  │     │     ├─ @Transform
+│  │        │  │     │     ├─ @CanvasRenderer
+│  │        │  │     │     └─ @Image
+│  │        │  │     └─ Handle Slide Area
+│  │        │  │        ├─ @Transform
+│  │        │  │        └─ Handle
+│  │        │  │           ├─ @Transform
+│  │        │  │           ├─ @CanvasRenderer
+│  │        │  │           └─ @Image
+│  │        │  └─ VoiceRow
+│  │        │     ├─ @Transform
+│  │        │     ├─ @HorizontalLayoutGroup
+│  │        │     ├─ Label
+│  │        │     │  ├─ @Transform
+│  │        │     │  ├─ @CanvasRenderer
+│  │        │     │  └─ @TextMeshProUGUI
+│  │        │     └─ VoiceSlider
+│  │        │        ├─ @Transform
+│  │        │        ├─ @Slider
+│  │        │        ├─ Background
+│  │        │        │  ├─ @Transform
+│  │        │        │  ├─ @CanvasRenderer
+│  │        │        │  └─ @Image
+│  │        │        ├─ Fill Area
+│  │        │        │  ├─ @Transform
+│  │        │        │  └─ Fill
+│  │        │        │     ├─ @Transform
+│  │        │        │     ├─ @CanvasRenderer
+│  │        │        │     └─ @Image
+│  │        │        └─ Handle Slide Area
+│  │        │           ├─ @Transform
+│  │        │           └─ Handle
+│  │        │              ├─ @Transform
+│  │        │              ├─ @CanvasRenderer
+│  │        │              └─ @Image
+│  │        └─ BackButton
 │  │           ├─ @Transform
 │  │           ├─ @CanvasRenderer
-│  │           └─ @TextMeshProUGUI
-│  ├─ CursorItem
-│  │  ├─ @Transform
-│  │  ├─ @CanvasGroup
-│  │  ├─ CursorItemIcon
-│  │  │  ├─ @Transform
-│  │  │  ├─ @CanvasRenderer
-│  │  │  └─ @Image
-│  │  └─ CursorItemCount
-│  │     ├─ @Transform
-│  │     ├─ @CanvasRenderer
-│  │     └─ @TextMeshProUGUI
-│  └─ PlayerHUDRoot
+│  │           ├─ @Image
+│  │           ├─ @Button
+│  │           ├─ @UIButtonSFX
+│  │           └─ Text (TMP)
+│  │              ├─ @Transform
+│  │              ├─ @CanvasRenderer
+│  │              └─ @TextMeshProUGUI
+│  └─ DeathScreen
 │     ├─ @Transform
-│     ├─ @PlayerHUDController
-│     ├─ Portrait
-│     │  ├─ @Transform
-│     │  ├─ @CanvasRenderer
-│     │  └─ @Image
-│     ├─ PlayerHpSlider
-│     │  ├─ @Transform
-│     │  ├─ @Slider
-│     │  ├─ Background
-│     │  │  ├─ @Transform
-│     │  │  ├─ @CanvasRenderer
-│     │  │  └─ @Image
-│     │  └─ Fill Area
-│     │     ├─ @Transform
-│     │     └─ Fill
-│     │        ├─ @Transform
-│     │        ├─ @CanvasRenderer
-│     │        └─ @Image
-│     └─ HpText
-│        ├─ @Transform
-│        ├─ @CanvasRenderer
-│        └─ @TextMeshProUGUI
-CinemachineCamera
+│     ├─ @CanvasRenderer
+│     ├─ @Image
+│     ├─ @CanvasGroup
+│     └─ @DeathScreenUI
+_DEBUG
 │  ├─ @Transform
-│  ├─ @CinemachineCamera
-│  └─ @CinemachineFollow
-EnemySpawner
-│  ├─ @Transform
-│  └─ @EnemySpawner
-EventSystem
-│  ├─ @Transform
-│  ├─ @EventSystem
-│  └─ @InputSystemUIInputModule
-GameLifetimeScope
-│  ├─ @Transform
-│  └─ @GameLifetimeScope
-Global Light 2D
-│  ├─ @Transform
-│  └─ @Light2D
-HitStopManager
-│  ├─ @Transform
-│  └─ @HitStopManager
-Level
+│  └─ @DebugStartingItemsGiver
+_Level
 │  ├─ @Transform
 │  ├─ RoomTemplate
 │  │  ├─ @Transform
@@ -1575,6 +2140,8 @@ Level
 │  ├─ RoomGrassland
 │  │  ├─ @Transform
 │  │  ├─ @RoomController
+│  │  ├─ @RoomAmbience
+│  │  ├─ @RoomRandomSFX
 │  │  ├─ CameraBound
 │  │  │  ├─ @Transform
 │  │  │  └─ @PolygonCollider2D
@@ -1591,7 +2158,8 @@ Level
 │  │  │     ├─ @TilemapCollider2D
 │  │  │     ├─ @Rigidbody2D
 │  │  │     ├─ @CompositeCollider2D
-│  │  │     └─ @SortingGroup
+│  │  │     ├─ @SortingGroup
+│  │  │     └─ @GroundMaterial
 │  │  ├─ Visual
 │  │  │  ├─ @Transform
 │  │  │  ├─ ParallaxCenter
@@ -2555,12 +3123,58 @@ Level
 │  │  │  └─ @Transform
 │  │  ├─ SpawnPoints
 │  │  │  └─ @Transform
-│  │  └─ Interactables
+│  │  ├─ Interactables
+│  │  │  ├─ @Transform
+│  │  │  └─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│  │  └─ RoomSFXPoint
 │  │     ├─ @Transform
-│  │     └─ Checkpoint [PrefabInstance -> Checkpoint] [Path: Assets/Prefabs/Room/Checkpoint.prefab] [Not Expanded]
+│  │     ├─ SFXPoint
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (1)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (2)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (3)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (4)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (5)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (6)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (7)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (8)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (9)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (10)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (11)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (12)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     └─ SFXPoint (13)
+│  │        ├─ @Transform
+│  │        └─ @RoomSFXPoint
 │  ├─ RoomHallway
 │  │  ├─ @Transform
 │  │  ├─ @RoomController
+│  │  ├─ @RoomAmbience
+│  │  ├─ @RoomRandomSFX
 │  │  ├─ CameraBound
 │  │  │  ├─ @Transform
 │  │  │  └─ @PolygonCollider2D
@@ -2579,7 +3193,8 @@ Level
 │  │  │     ├─ @TilemapCollider2D
 │  │  │     ├─ @Rigidbody2D
 │  │  │     ├─ @CompositeCollider2D
-│  │  │     └─ @SortingGroup
+│  │  │     ├─ @SortingGroup
+│  │  │     └─ @GroundMaterial
 │  │  ├─ Visual
 │  │  │  ├─ @Transform
 │  │  │  ├─ ParallaxCenter
@@ -4057,23 +4672,68 @@ Level
 │  │  │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  ├─ SpawnPoint (2) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │  │  │  └─ SpawnPoint (1) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
-│  │  └─ Interactables
-│  │     └─ @Transform
+│  │  ├─ Interactables
+│  │  │  └─ @Transform
+│  │  └─ RoomSFXPoint
+│  │     ├─ @Transform
+│  │     ├─ SFXPoint
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (1)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (2)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (3)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (4)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (5)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (6)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (7)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (8)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (9)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (10)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (11)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     ├─ SFXPoint (12)
+│  │     │  ├─ @Transform
+│  │     │  └─ @RoomSFXPoint
+│  │     └─ SFXPoint (13)
+│  │        ├─ @Transform
+│  │        └─ @RoomSFXPoint
 │  └─ RoomStart
 │     ├─ @Transform
 │     ├─ @RoomController
 │     ├─ CameraBound
 │     │  ├─ @Transform
-│     │  ├─ @PolygonCollider2D
+│     │  └─ @PolygonCollider2D
+│     ├─ BossRoomCollider
+│     │  ├─ @Transform
+│     │  ├─ @BoxCollider2D
 │     │  └─ @BossRoom
 │     ├─ Tilemaps
 │     │  ├─ @Transform
 │     │  ├─ @Grid
 │     │  ├─ @SortingGroup
 │     │  ├─ platform
-│     │  │  ├─ @Transform
-│     │  │  ├─ OneWayPlatform [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
-│     │  │  └─ OneWayPlatform [PrefabInstance -> OneWayPlatform] [Path: Assets/Prefabs/Room/OneWayPlatform.prefab] [Not Expanded]
+│     │  │  └─ @Transform
 │     │  └─ Collision
 │     │     ├─ @Transform
 │     │     ├─ @Tilemap
@@ -4090,32 +4750,43 @@ Level
 │     │  ├─ @Transform
 │     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
-│     │  ├─ SpawnPoint [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
-│     │  ├─ SpawnPoint (1) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
-│     │  ├─ SpawnPoint (2) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │     │  ├─ SpawnPoint (3) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │     │  ├─ SpawnPoint (4) [PrefabInstance -> SpawnPoint] [Path: Assets/Prefabs/Room/SpawnPoint.prefab] [Not Expanded]
 │     │  └─ BossSpawnPoint [PrefabInstance -> BossSpawnPoint] [Path: Assets/Prefabs/Room/BossSpawnPoint.prefab] [Not Expanded]
 │     └─ Interactables
 │        └─ @Transform
-Main Camera
+_Lighting
 │  ├─ @Transform
-│  ├─ @Camera orthographic=True size=6
-│  ├─ @AudioListener
-│  ├─ @UniversalAdditionalCameraData
-│  └─ @CinemachineBrain
-Player [PrefabInstance -> Player] [Path: Assets/Prefabs/Player/Player.prefab] [Not Expanded]
-ProxyVCam
-│  ├─ @Transform
-│  ├─ @CinemachineCamera
-│  ├─ @CinemachineFollow
-│  └─ @CinemachineConfiner2D
-RoomManager
-│  ├─ @Transform
-│  └─ @RoomManager
-WorldItemSpawner
-│  ├─ @Transform
-│  └─ @WorldItemSpawner
-_DEBUG
+│  └─ Global Light 2D
+│     ├─ @Transform
+│     └─ @Light2D
+_Systems
    ├─ @Transform
-   └─ @DebugStartingItemsGiver
+   ├─ EventSystem
+   │  ├─ @Transform
+   │  ├─ @EventSystem
+   │  └─ @InputSystemUIInputModule
+   ├─ GameLifetimeScope
+   │  ├─ @Transform
+   │  └─ @GameLifetimeScope
+   ├─ WorldItemSpawner
+   │  ├─ @Transform
+   │  └─ @WorldItemSpawner
+   ├─ EnemySpawner
+   │  ├─ @Transform
+   │  └─ @EnemySpawner
+   ├─ HitStopManager
+   │  ├─ @Transform
+   │  └─ @HitStopManager
+   ├─ HitVFXService
+   │  ├─ @Transform
+   │  └─ @HitVFXService
+   ├─ DeathDebrisService
+   │  ├─ @Transform
+   │  └─ @DeathDebrisService
+   ├─ RoomManager
+   │  ├─ @Transform
+   │  └─ @RoomManager
+   └─ GameAudioController
+      ├─ @Transform
+      └─ @GameAudioController

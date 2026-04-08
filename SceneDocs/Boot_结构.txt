@@ -1,13 +1,26 @@
 ﻿# Scene Structure
 # Scene Path: Assets/Scenes/Boot/Boot.unity
 # Scene Name: Boot
-# Export Time: 2026-03-31 22:39:51
+# Export Time: 2026-04-07 14:39:55
 
-[Root Count] 3
+[Root Count] 5
 
 BootLifetimeScope
 │  ├─ @Transform
 │  └─ @BootLifetimeScope
+Canvas
+│  ├─ @Transform
+│  ├─ @Canvas renderMode=ScreenSpaceOverlay
+│  ├─ @CanvasScaler
+│  ├─ @GraphicRaycaster
+│  └─ Background
+│     ├─ @Transform
+│     ├─ @CanvasRenderer
+│     └─ @Image
+EventSystem
+│  ├─ @Transform
+│  ├─ @EventSystem
+│  └─ @InputSystemUIInputModule
 Global Light 2D
 │  ├─ @Transform
 │  └─ @Light2D

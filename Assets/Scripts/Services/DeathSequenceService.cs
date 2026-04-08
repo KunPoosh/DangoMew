@@ -35,6 +35,7 @@ public class DeathSequenceService
     // ── 可配置时长 ──
     public float DyingDuration { get; set; } = 1f;
     public float FadeOutDuration { get; set; } = 1.5f;
+    public float ReloadHoldDuration { get; set; } = 0.5f;
     public float FadeInDuration { get; set; } = 2.5f;
 
     public DeathSequenceService(SaveService saveService, SceneFlowService sceneFlow)
@@ -56,6 +57,30 @@ public class DeathSequenceService
     {
         if (IsRunning) return;
         _runner.StartCoroutine(DeathCoroutine());
+    }
+
+    /// <summary>
+    /// 场景入场流程（从 MainMenu 进入 Game 时调用）。
+    /// 假设屏幕已经是黑屏状态，执行：黑屏停留 → FadeIn。
+    /// 如果死亡流程正在运行则忽略（由死亡流程自行处理）。
+    /// </summary>
+    public void BeginSceneEntrance()
+    {
+        if (IsRunning) return;
+        _runner.StartCoroutine(SceneEntranceCoroutine());
+    }
+
+    private IEnumerator SceneEntranceCoroutine()
+    {
+        // 黑屏停留
+        SetPhase(DeathPhase.Reloading);
+        yield return new WaitForSecondsRealtime(ReloadHoldDuration);
+
+        // 淡入
+        SetPhase(DeathPhase.FadeIn);
+        yield return new WaitForSecondsRealtime(FadeInDuration);
+
+        SetPhase(DeathPhase.None);
     }
 
     private IEnumerator DeathCoroutine()
@@ -89,7 +114,7 @@ public class DeathSequenceService
             _saveService.ResetForNewGame();
         }
 
-        // 重载场景
+        // ���载场景
         var reloadTask = _sceneFlow.ReloadCurrentAsync();
         // 等待 Awaitable 完成
         while (!reloadTask.IsCompleted)
@@ -98,9 +123,12 @@ public class DeathSequenceService
         // 场景加载完毕，等一帧让所有 Start/Awake 执行完
         yield return null;
 
+        // 黑屏最低停留时间，避免加载太快一���而过
+        yield return new WaitForSecondsRealtime(ReloadHoldDuration);
+
         // ── FadeIn ──
         SetPhase(DeathPhase.FadeIn);
-        yield return new WaitForSeconds(FadeInDuration);
+        yield return new WaitForSecondsRealtime(FadeInDuration);
 
         // ── 完成 ──
         SetPhase(DeathPhase.None);

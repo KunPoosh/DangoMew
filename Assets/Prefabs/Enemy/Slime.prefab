@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.0018, y: -0.199}
+  m_AnchoredPosition: {x: 0, y: -0.199}
   m_SizeDelta: {x: 4.668, y: 0.3312}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4592150663790536818
@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4716981, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.6415094, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -201,8 +201,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c5b63e9362284c4eb1ad55de8c2d68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 10
-  impact: 10
+  damage: 999
+  impact: 999
   attackCooldown: 1
 --- !u!1 &1893663122209246584
 GameObject:
@@ -229,7 +229,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1893663122209246584}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -239,7 +239,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.0313, y: -48.9517}
+  m_AnchoredPosition: {x: 0, y: -48.951694}
   m_SizeDelta: {x: 4.7359, y: 0.40169907}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7954995236362511228
@@ -391,7 +391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2250157523449927229}
-  - component: {fileID: 519940333094479937}
+  - component: {fileID: 4265186832319305027}
   m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
@@ -414,8 +414,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2068231574402740959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &519940333094479937
-BoxCollider2D:
+--- !u!58 &4265186832319305027
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -424,7 +424,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: c4c830e12aceb8d4d86ccbf58bdae4ce, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -449,17 +449,7 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.88, y: 3.87}
-  m_EdgeRadius: 0
+  m_Radius: 1.91
 --- !u!1 &4242306263486347500
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,8 +484,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.0018, y: -0.19969684}
-  m_SizeDelta: {x: 4.668, y: 0.3312}
+  m_AnchoredPosition: {x: 0, y: -0.1346}
+  m_SizeDelta: {x: 4.562, y: 0.1961}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1823981960424426995
 CanvasRenderer:
@@ -518,7 +508,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5566038, g: 0.34957495, b: 0, a: 1}
+  m_Color: {r: 0.49056602, g: 0.4615604, b: 0.3771805, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -593,11 +583,12 @@ GameObject:
   - component: {fileID: 3407672373652237209}
   - component: {fileID: 7242910610286080617}
   - component: {fileID: 870251589019043986}
+  - component: {fileID: 6449083727041002746}
   - component: {fileID: 2148231623280580696}
   - component: {fileID: 4587340293565959430}
   - component: {fileID: 7497630900033692454}
   - component: {fileID: 1081496673379234311}
-  - component: {fileID: 6449083727041002746}
+  - component: {fileID: 5301157818092188829}
   m_Layer: 7
   m_Name: Slime
   m_TagString: Untagged
@@ -666,8 +657,8 @@ MonoBehaviour:
   enemyKnockback: {fileID: 4587340293565959430}
   enemyHealth: {fileID: 870251589019043986}
   animator: {fileID: 2750099857635056567}
-  jumpSpeedX: 3
-  jumpSpeedY: 6
+  jumpSpeedX: 2
+  jumpSpeedY: 9
   jumpRandomOffset: 0.5
   airHorizontalForce: 8
   idleMinTime: 1
@@ -681,9 +672,9 @@ MonoBehaviour:
   detectHalfHeight: 2
   aggroMemoryDuration: 3
   aggroLeashRadius: 10
-  staggerDuration: 0.18
-  heavyStaggerDuration: 0.35
-  poiseBreakDuration: 0.55
+  staggerDuration: 0.2
+  heavyStaggerDuration: 0.5
+  poiseBreakDuration: 1
   staggerHitStopDuration: 0.06
   heavyStaggerHitStopDuration: 0.09
   poiseBreakHitStopDuration: 0.14
@@ -692,6 +683,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  idleSFXMinInterval: 2
+  idleSFXMaxInterval: 5
 --- !u!114 &7242910610286080617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -734,9 +727,9 @@ MonoBehaviour:
   enemyHealth: {fileID: 870251589019043986}
   contactDamage: {fileID: 8406003248837115660}
   slimeController: {fileID: 3407672373652237209}
-  deathDebrisSpawner: {fileID: 0}
-  baseDamage: 1
-  baseImpact: 1
+  deathDebrisSpawner: {fileID: 6449083727041002746}
+  baseDamage: 10
+  baseImpact: 18
 --- !u!114 &870251589019043986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -749,9 +742,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e64826d10b278e489bf61e670e44f6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  displayName: Enemy
   maxHp: 45
   baseToughness: 25
-  maxPoise: 30
+  maxPoise: 20
   toughnessRecoverRate: 20
   hitStopDuration: 0.05
   destroyOnDeath: 1
@@ -761,6 +755,30 @@ MonoBehaviour:
   extraDisableOnDeath: []
   hitFlash: {fileID: 2148231623280580696}
   staggerReceiver: {fileID: 7497630900033692454}
+--- !u!114 &6449083727041002746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6303658204777097726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0d6b8f4fb161b6448ebb4c19ac36759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  debrisSprites:
+  - {fileID: 8688508842561977874, guid: 66671d2c1f010af48957094cb055d739, type: 3}
+  - {fileID: 21300000, guid: a2f293964cbd4434cb07fea71108e998, type: 3}
+  countMin: 3
+  countMax: 6
+  launchForceMin: 3
+  launchForceMax: 8
+  upwardBias: 0.6
+  sizeMin: 0.5
+  sizeMax: 1
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  enemyHealth: {fileID: 870251589019043986}
 --- !u!114 &2148231623280580696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -773,7 +791,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f9eef375e2d5914b88d518caa8710b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetRenderer: {fileID: 8234009468436835790}
+  targetRenderer: {fileID: 8163859465848500501}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.08
 --- !u!114 &4587340293565959430
@@ -828,17 +846,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyHealth: {fileID: 870251589019043986}
   lootTable:
-  - item: {fileID: 11400000, guid: 0da77efaa70ed2d4aa571d8278d69e70, type: 2}
+  - item: {fileID: 11400000, guid: cb9de3ed47c92a045aca12f40ccb650a, type: 2}
     dropChance: 1
-    minCount: 3
-    maxCount: 5
-  - item: {fileID: 11400000, guid: 40549712cbf543c48bdf85fd809a9334, type: 2}
-    dropChance: 1
+    minCount: 12
+    maxCount: 64
+  - item: {fileID: 11400000, guid: 907db6ea8a8190c44bd479b99dc7c26d, type: 2}
+    dropChance: 0.1
     minCount: 1
     maxCount: 1
-  dropSpreadH: 3
-  dropVertical: 5
---- !u!114 &6449083727041002746
+  - item: {fileID: 11400000, guid: e997d737c41e41b4885b8e51c801f9d6, type: 2}
+    dropChance: 1
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 1d67b543694fcc9408973ef3007838ef, type: 2}
+    dropChance: 0.001
+    minCount: 1
+    maxCount: 1
+  dropSpreadH: 5
+  dropVertical: 8
+--- !u!114 &5301157818092188829
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -847,21 +873,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 6303658204777097726}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0d6b8f4fb161b6448ebb4c19ac36759, type: 3}
+  m_Script: {fileID: 11500000, guid: 4f3d3f66ff783fe49ae90d32fe6a63ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  debrisSprites:
-  - {fileID: 8688508842561977874, guid: 66671d2c1f010af48957094cb055d739, type: 3}
-  - {fileID: 21300000, guid: a2f293964cbd4434cb07fea71108e998, type: 3}
-  countMin: 3
-  countMax: 6
-  launchForceMin: 3
-  launchForceMax: 8
-  upwardBias: 0.6
-  sizeMin: 0.5
-  sizeMax: 1
-  tintColor: {r: 1, g: 1, b: 1, a: 1}
-  enemyHealth: {fileID: 870251589019043986}
+  idleClip:
+    clip: {fileID: 8300000, guid: cd4ebfa2314347c4787324bc7437b8d1, type: 3}
+    volume: 0.562
+  jumpClip:
+    clip: {fileID: 8300000, guid: 085a4243ff0dd754b870ebe38992abdf, type: 3}
+    volume: 0.382
+  landClip:
+    clip: {fileID: 8300000, guid: 542ef1eecd96a534bbbcba5fd2f8403c, type: 3}
+    volume: 0.393
+  hitClip:
+    clip: {fileID: 8300000, guid: ead0fc51d6042814aa9479878719565c, type: 3}
+    volume: 0.775
+  staggerClip:
+    clip: {fileID: 8300000, guid: ead0fc51d6042814aa9479878719565c, type: 3}
+    volume: 0.775
+  poiseBreakClip:
+    clip: {fileID: 8300000, guid: 206d43cdb2485294c82bb3fdae3d5ab2, type: 3}
+    volume: 0.961
+  deathClip:
+    clip: {fileID: 8300000, guid: a98e22da0fedbab45a948d82166cc96c, type: 3}
+    volume: 0.843
 --- !u!1 &6387248185193516037
 GameObject:
   m_ObjectHideFlags: 0
@@ -1071,8 +1106,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.0313, y: -49.49}
-  m_SizeDelta: {x: 4.7359, y: 0.40169907}
+  m_AnchoredPosition: {x: 0, y: -49.2837}
+  m_SizeDelta: {x: 4.6411, y: 0.2751}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4536899761255338442
 CanvasRenderer:

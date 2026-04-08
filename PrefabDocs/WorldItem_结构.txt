@@ -1,19 +1,24 @@
 ﻿# Prefab Structure
 # Prefab Name: WorldItem
 # Asset Path: Assets/Prefabs/World/WorldItem.prefab
-# Export Time: 2026-03-31 22:39:55
+# Export Time: 2026-04-07 14:39:46
 
 WorldItem
    ├─ @Transform
-   ├─ @SpriteRenderer sprite=null sortingLayer=WorldItem order=0
    ├─ @Rigidbody2D bodyType=Dynamic simulated=True
-   ├─ @CircleCollider2D isTrigger=False
+   ├─ @CircleCollider2D isTrigger=True
    ├─ @WorldItem
-   └─ Glow
+   ├─ Sprite
+   │  ├─ @Transform
+   │  └─ @SpriteRenderer sprite=null sortingLayer=WorldItem order=200
+   └─ SizeRoot
       ├─ @Transform
       ├─ RoundGlow
       │  ├─ @Transform
       │  └─ @Light2D
-      └─ SpriteGlow
+      ├─ Halo
+      │  ├─ @Transform
+      │  └─ @SpriteRenderer sprite=Shadow-point-white-2_0 sortingLayer=WorldItem order=100
+      └─ Collider
          ├─ @Transform
-         └─ @Light2D
+         └─ @CircleCollider2D isTrigger=False

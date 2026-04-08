@@ -21,9 +21,8 @@ public class SaveData
 [Serializable]
 public class PlayerSaveData
 {
-    public int currentHp;
+    /// <summary>存档时的有效最大生命值，仅用于存档列表UI展示。</summary>
     public int snapshotEffectiveMaxHp;
-    public float currentToughness;
 }
 
 [Serializable]
@@ -79,6 +78,5 @@ public class SaveHeader
     public string displayName;
     public string saveTime;
     public string roomId;
-    public int currentHp;
     public int maxHp;
 }

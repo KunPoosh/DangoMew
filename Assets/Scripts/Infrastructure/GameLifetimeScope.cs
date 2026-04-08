@@ -40,5 +40,6 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<GameAudioController>();
         builder.RegisterComponentInHierarchy<DeathCameraEffect>();
         builder.RegisterComponentInHierarchy<DeathScreenUI>();
+        builder.RegisterComponentInHierarchy<SettingsPanelUI>();
     }
 }

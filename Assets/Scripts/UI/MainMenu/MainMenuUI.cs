@@ -11,17 +11,29 @@ public class MainMenuUI : MonoBehaviour
     [Header("Main Panel")]
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private Button startButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button quitButton;
 
     [Header("Save Slot Panel")]
     [SerializeField] private GameObject saveSlotPanel;
+    [SerializeField] private CanvasGroup saveSlotPanelGroup;
     [SerializeField] private Button backButton;
     [SerializeField] private Button newGameButton;
     [SerializeField] private Transform slotListContent;
     [SerializeField] private SaveSlotEntryUI slotEntryPrefab;
 
+    [Header("Settings Panel")]
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private CanvasGroup settingsPanelGroup;
+    [SerializeField] private SettingsPanelUI settingsPanelUI;
+
+    [Header("Animator")]
+    [SerializeField] private MainMenuAnimator animator;
+
     private SceneFlowService _sceneFlow;
     private SaveService _saveService;
     private bool _isLoading;
+    private bool _isTransitioning;
 
     [Inject]
     public void Construct(SceneFlowService sceneFlow, SaveService saveService)
@@ -33,8 +45,13 @@ public class MainMenuUI : MonoBehaviour
     private void Start()
     {
         startButton.onClick.AddListener(OnStartClicked);
+        settingsButton.onClick.AddListener(OnSettingsClicked);
+        quitButton.onClick.AddListener(OnQuitClicked);
         backButton.onClick.AddListener(OnBackClicked);
         newGameButton.onClick.AddListener(OnNewGameClicked);
+
+        if (settingsPanelUI != null)
+            settingsPanelUI.OnBackRequested += OnSettingsBackClicked;
 
         ShowMainPanel();
     }
@@ -42,18 +59,62 @@ public class MainMenuUI : MonoBehaviour
     private void OnDestroy()
     {
         startButton.onClick.RemoveListener(OnStartClicked);
+        settingsButton.onClick.RemoveListener(OnSettingsClicked);
+        quitButton.onClick.RemoveListener(OnQuitClicked);
         backButton.onClick.RemoveListener(OnBackClicked);
         newGameButton.onClick.RemoveListener(OnNewGameClicked);
+
+        if (settingsPanelUI != null)
+            settingsPanelUI.OnBackRequested -= OnSettingsBackClicked;
     }
 
     private void OnStartClicked()
     {
+        if (_isTransitioning) return;
         ShowSaveSlotPanel();
+    }
+
+    private void OnSettingsClicked()
+    {
+        if (_isTransitioning) return;
+        ShowSettingsPanel();
+    }
+
+    private void OnQuitClicked()
+    {
+        if (_isTransitioning) return;
+        _isTransitioning = true;
+        SetAllButtonsInteractable(false);
+
+        if (animator != null)
+        {
+            animator.PlayFadeToBlack(() => DoQuit());
+        }
+        else
+        {
+            DoQuit();
+        }
+    }
+
+    private static void DoQuit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     private void OnBackClicked()
     {
-        ShowMainPanel();
+        if (_isTransitioning) return;
+        HideCurrentPanelAndShowMain();
+    }
+
+    private void OnSettingsBackClicked()
+    {
+        if (_isTransitioning) return;
+        HideCurrentPanelAndShowMain();
     }
 
     private void OnNewGameClicked()
@@ -82,9 +143,22 @@ public class MainMenuUI : MonoBehaviour
         LoadGame();
     }
 
-    private async void LoadGame()
+    private void LoadGame()
     {
         SetAllButtonsInteractable(false);
+
+        if (animator != null)
+        {
+            animator.PlayFadeToBlack(() => DoLoadGame());
+        }
+        else
+        {
+            DoLoadGame();
+        }
+    }
+
+    private async void DoLoadGame()
+    {
         await _sceneFlow.LoadGameAsync();
     }
 
@@ -94,13 +168,62 @@ public class MainMenuUI : MonoBehaviour
     {
         mainPanel.SetActive(true);
         saveSlotPanel.SetActive(false);
+        settingsPanel.SetActive(false);
     }
 
     private void ShowSaveSlotPanel()
     {
-        mainPanel.SetActive(false);
-        saveSlotPanel.SetActive(true);
+        settingsPanel.SetActive(false);
         RefreshSaveList();
+
+        if (animator != null)
+            animator.ShowPanel(saveSlotPanel, saveSlotPanelGroup);
+        else
+            saveSlotPanel.SetActive(true);
+    }
+
+    private void ShowSettingsPanel()
+    {
+        saveSlotPanel.SetActive(false);
+        settingsPanelUI?.RefreshFromService();
+
+        if (animator != null)
+            animator.ShowPanel(settingsPanel, settingsPanelGroup);
+        else
+            settingsPanel.SetActive(true);
+    }
+
+    private void HideCurrentPanelAndShowMain()
+    {
+        _isTransitioning = true;
+
+        GameObject activePanel = null;
+        CanvasGroup activeGroup = null;
+
+        if (saveSlotPanel.activeSelf)
+        {
+            activePanel = saveSlotPanel;
+            activeGroup = saveSlotPanelGroup;
+        }
+        else if (settingsPanel.activeSelf)
+        {
+            activePanel = settingsPanel;
+            activeGroup = settingsPanelGroup;
+        }
+
+        if (activePanel != null && animator != null)
+        {
+            animator.HidePanel(activePanel, activeGroup, () =>
+            {
+                ShowMainPanel();
+                _isTransitioning = false;
+            });
+        }
+        else
+        {
+            ShowMainPanel();
+            _isTransitioning = false;
+        }
     }
 
     // ── Save list ──
@@ -123,6 +246,8 @@ public class MainMenuUI : MonoBehaviour
     private void SetAllButtonsInteractable(bool interactable)
     {
         startButton.interactable = interactable;
+        settingsButton.interactable = interactable;
+        quitButton.interactable = interactable;
         backButton.interactable = interactable;
         newGameButton.interactable = interactable;
     }

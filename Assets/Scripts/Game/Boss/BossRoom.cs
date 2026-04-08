@@ -11,7 +11,13 @@ public class BossRoom : MonoBehaviour
     [SerializeField] private BossUIController bossUIController;
     [SerializeField] private bool hideUiWhenPlayerLeaves = true;
 
+    [Header("Boss BGM")]
+    [SerializeField] private AudioClip bossBGM;
+    [SerializeField, Range(0f, 1f)] private float bossBGMVolume = 1f;
+
     private int _playerInsideCount;
+    private GameAudioController _gameAudio;
+    private bool _bossBGMActive;
 
     private void Reset()
     {
@@ -50,6 +56,7 @@ public class BossRoom : MonoBehaviour
 
         _playerInsideCount++;
         BindCurrentBoss();
+        TryStartBossBGM();
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -59,8 +66,12 @@ public class BossRoom : MonoBehaviour
 
         _playerInsideCount = Mathf.Max(0, _playerInsideCount - 1);
 
-        if (_playerInsideCount == 0 && hideUiWhenPlayerLeaves)
-            HideBossUi();
+        if (_playerInsideCount == 0)
+        {
+            if (hideUiWhenPlayerLeaves)
+                HideBossUi();
+            StopBossBGM();
+        }
     }
 
     private void HandleBossSpawned(EnemyHealth _)
@@ -71,7 +82,8 @@ public class BossRoom : MonoBehaviour
 
     private void HandleBossDied(EnemyHealth _)
     {
-        // BossUIController 本身会在 OnDead 时隐藏，这里预留后续扩展（播结算、解锁门等）。
+        // Boss 死亡后恢复环境 BGM
+        StopBossBGM();
     }
 
     private void HandleBossCleared()
@@ -99,6 +111,37 @@ public class BossRoom : MonoBehaviour
     {
         if (bossUIController != null)
             bossUIController.BindBoss(null);
+    }
+
+    // ── Boss BGM ──
+
+    private void TryStartBossBGM()
+    {
+        if (bossBGM == null) return;
+        if (_bossBGMActive) return;
+
+        // 只有 Boss 存活时才播放 Boss BGM
+        if (bossSpawnPoint == null) return;
+        var bossHealth = bossSpawnPoint.CurrentBossHealth;
+        if (bossHealth == null || bossHealth.IsDead) return;
+
+        _bossBGMActive = true;
+        GetGameAudioController()?.RequestBGMOverride(bossBGM, bossBGMVolume);
+    }
+
+    private void StopBossBGM()
+    {
+        if (!_bossBGMActive) return;
+
+        _bossBGMActive = false;
+        GetGameAudioController()?.ReleaseBGMOverride();
+    }
+
+    private GameAudioController GetGameAudioController()
+    {
+        if (_gameAudio == null)
+            _gameAudio = FindAnyObjectByType<GameAudioController>();
+        return _gameAudio;
     }
 }
 

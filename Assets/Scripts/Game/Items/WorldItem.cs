@@ -2,6 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+/// <summary>物品被拾取时的事件参数。</summary>
+public struct ItemPickupEventArgs
+{
+    public string itemId;
+    public int count;
+    public Vector3 position;
+}
+
 [Serializable]
 public struct RarityGlowSettings
 {
@@ -74,6 +82,9 @@ public class WorldItem : MonoBehaviour
     private Transform _magnetTarget;
     private InventoryService _inventory;
     private Rigidbody2D _rb;
+
+    /// <summary>物品被成功拾取时广播。</summary>
+    public static event Action<ItemPickupEventArgs> OnPickedUp;
 
     public ItemDefinition Item => _item;
     public int Count => _count;
@@ -149,6 +160,12 @@ public class WorldItem : MonoBehaviour
         bool added = _inventory.AddItem(_item, _count);
         if (added)
         {
+            OnPickedUp?.Invoke(new ItemPickupEventArgs
+            {
+                itemId = _item.itemId,
+                count = _count,
+                position = transform.position
+            });
             Destroy(gameObject);
         }
         else

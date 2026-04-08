@@ -23,6 +23,10 @@ public class AirAttackStepData
     public float lungeTime = 0f;
     public float lungeSpeed = 0f;
 
+    [Header("SFX")]
+    [Tooltip("音效触发时间点（从攻击开始算起），-1表示不触发")]
+    public float sfxTriggerTime = 0f;
+
     [Header("Combo Window")]
     public float comboWindowOpenTime = 0.08f;
     public float comboWindowCloseTime = 0.18f;

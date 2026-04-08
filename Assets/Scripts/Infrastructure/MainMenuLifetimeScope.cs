@@ -10,5 +10,7 @@ public class MainMenuLifetimeScope : LifetimeScope
     protected override void Configure(IContainerBuilder builder)
     {
         builder.RegisterComponentInHierarchy<MainMenuUI>();
+        builder.RegisterComponentInHierarchy<MainMenuAudioController>();
+        builder.RegisterComponentInHierarchy<SettingsPanelUI>();
     }
 }

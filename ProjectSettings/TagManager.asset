@@ -62,9 +62,6 @@ TagManager:
   - name: Enemy
     uniqueID: 1373544673
     locked: 0
-  - name: WorldItem
-    uniqueID: 2018470655
-    locked: 0
   - name: Player
     uniqueID: 1283581843
     locked: 0
@@ -73,6 +70,9 @@ TagManager:
     locked: 0
   - name: Map-Mainground
     uniqueID: 1219287435
+    locked: 0
+  - name: WorldItem
+    uniqueID: 2018470655
     locked: 0
   - name: Map-Foreground
     uniqueID: 2269652519

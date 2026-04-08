@@ -36,6 +36,7 @@ public class PlayerAnimator : MonoBehaviour
     private static readonly int HashIsHurt = Animator.StringToHash("isHurt");
     private static readonly int HashHurtType = Animator.StringToHash("hurtType");
     private static readonly int HashIsDead = Animator.StringToHash("isDead");
+    private static readonly int HashHealTrigger = Animator.StringToHash("healTrigger");
 
     private void Awake()
     {
@@ -59,6 +60,7 @@ public class PlayerAnimator : MonoBehaviour
             _health.OnHeavyHit += HandleHeavyHit;
             _health.OnLaunchHit += HandleLaunchHit;
             _health.OnDied += HandleDied;
+            _health.OnHealed += HandleHealed;
         }
     }
 
@@ -77,6 +79,7 @@ public class PlayerAnimator : MonoBehaviour
             _health.OnHeavyHit -= HandleHeavyHit;
             _health.OnLaunchHit -= HandleLaunchHit;
             _health.OnDied -= HandleDied;
+            _health.OnHealed -= HandleHealed;
         }
     }
 
@@ -148,6 +151,12 @@ public class PlayerAnimator : MonoBehaviour
         _isInHurtState = false;
         animator.SetBool(HashIsHurt, false);
         animator.SetBool(HashIsDead, true);
+    }
+
+    private void HandleHealed(HealContext ctx)
+    {
+        if (animator == null) return;
+        animator.SetTrigger(HashHealTrigger);
     }
 
     private void Update()

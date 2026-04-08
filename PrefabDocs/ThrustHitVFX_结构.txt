@@ -1,0 +1,13 @@
+﻿# Prefab Structure
+# Prefab Name: ThrustHitVFX
+# Asset Path: Assets/Prefabs/World/ThrustHitVFX.prefab
+# Export Time: 2026-04-07 14:39:46
+
+ThrustHitVFX
+   ├─ @Transform
+   ├─ @SortingGroup
+   ├─ @Animator controller=ThrustHitVFX_AC
+   ├─ @HitVFX
+   └─ HitVFX_2_0 [Inactive]
+      ├─ @Transform
+      └─ @SpriteRenderer sprite=HitVFX_2_0 sortingLayer=Default order=0
