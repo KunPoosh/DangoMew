@@ -24,6 +24,10 @@ public class EquipmentSlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [SerializeField] private Image selectionHighlight;
     [SerializeField] private TextMeshProUGUI labelText;
 
+    [Header("Rarity Glow")]
+    [Tooltip("稀有度光晕基础 Material（使用 DangoMew/UI/RarityGlow Shader）")]
+    [SerializeField] private Material rarityGlowMaterial;
+
     [Header("Slot Config")]
     [SerializeField] private EquipSlotCategory category;
     [SerializeField] private int slotIndex;
@@ -71,12 +75,14 @@ public class EquipmentSlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
         if (item == null)
         {
             iconImage.enabled = false;
+            RarityGlowHelper.ClearGlow(iconImage);
             return;
         }
 
         iconImage.enabled = true;
         iconImage.sprite = item.icon;
         ApplyIconScale();
+        RarityGlowHelper.ApplyGlow(iconImage, item, rarityGlowMaterial);
     }
 
     private void ApplyIconScale()

@@ -15,6 +15,7 @@ MonoBehaviour:
   itemId: item_weapon_broken_longsword
   itemName: "\u7834\u635F\u7684\u957F\u5251"
   description: "\u5DF2\u7ECF\u5FEB\u8981\u4E0D\u80FD\u4F7F\u7528\u4E86"
+  effectText: "\u653B\u51FB\u529B 5\n\u524A\u97E7 5\n\u51B2\u51FB 20"
   icon: {fileID: -1987024300202137424, guid: de94ffcdef65d414db491bee74318087, type: 3}
   itemType: 2
   rarity: 0
@@ -22,6 +23,8 @@ MonoBehaviour:
   maxStack: 1
   worldDropScale: 1
   worldDropSizeScale: 1.5
+  allowDualWield: 0
+  requireTwoHands: 0
   statBonuses:
   - stat: 0
     value: 5

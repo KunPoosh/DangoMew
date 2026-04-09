@@ -134,7 +134,7 @@ MonoBehaviour:
     intensity: 3
     radius: 0.2
   - rarity: 4
-    color: {r: 1, g: 0.85, b: 0.2, a: 1}
+    color: {r: 1, g: 0.058691293, b: 0, a: 1}
     intensity: 3
     radius: 0.2
   - rarity: 5

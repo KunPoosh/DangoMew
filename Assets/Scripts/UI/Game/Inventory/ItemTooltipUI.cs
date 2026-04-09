@@ -103,6 +103,11 @@ public class ItemTooltipUI : MonoBehaviour
 
     private string BuildStatsText(ItemDefinition item)
     {
+        // 优先使用手写的效果文本
+        if (!string.IsNullOrEmpty(item.effectText))
+            return item.effectText;
+
+        // Fallback：自动从数值生成
         StatModifier[] modifiers = item switch
         {
             WeaponDefinition w => w.statBonuses,

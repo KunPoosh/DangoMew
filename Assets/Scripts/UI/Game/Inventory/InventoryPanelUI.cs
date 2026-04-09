@@ -637,6 +637,7 @@ public class InventoryPanelUI : MonoBehaviour
         switch (item)
         {
             case WeaponDefinition:
+            case ShieldDefinition:
             {
                 int target = FindEmptyEquipSlot(EquipSlotCategory.Weapon);
                 if (target == -1) target = 0;

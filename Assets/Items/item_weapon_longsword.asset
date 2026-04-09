@@ -15,6 +15,7 @@ MonoBehaviour:
   itemId: item_weapon_longsword
   itemName: "\u957F\u5251"
   description: "\u666E\u901A\u7684\u957F\u5251"
+  effectText: "\u653B\u51FB\u529B 10\n\u524A\u97E7 10\n\u51B2\u51FB 25"
   icon: {fileID: -1828729706113128013, guid: 939610244e53c6b4fa374de01bceae6a, type: 3}
   itemType: 2
   rarity: 1
@@ -22,11 +23,13 @@ MonoBehaviour:
   maxStack: 1
   worldDropScale: 1.1
   worldDropSizeScale: 1.5
+  allowDualWield: 0
+  requireTwoHands: 0
   statBonuses:
   - stat: 0
     value: 10
   - stat: 1
     value: 10
   - stat: 2
-    value: 10
+    value: 25
   grantedAbilities: 

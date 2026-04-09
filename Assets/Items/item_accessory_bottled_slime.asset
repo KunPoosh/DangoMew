@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f89e95577128a489197b8c8559d6be, type: 3}
+  m_Name: item_accessory_bottled_slime
+  m_EditorClassIdentifier: 
+  itemId: item_accessory_bottled_slime
+  itemName: "\u74F6\u88C5\u53F2\u83B1\u59C6"
+  description: "\u53F2\u83B1\u59C6\u738B\u7684\u4E00\u90E8\u5206\uFF0C\u5728\u74F6\u4E2D\u4F1A\u5FAE\u5FAE\u8815\u52A8"
+  effectText: "\u5141\u8BB8\u4E8C\u6BB5\u8DF3"
+  icon: {fileID: 7227194172541231363, guid: 93f5d1e019aa8d943a31bf7114b9fb81, type: 3}
+  itemType: 3
+  rarity: 3
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 0.7
+  worldDropSizeScale: 1.3
+  statBonuses: []
+  grantedAbilities: 01000000

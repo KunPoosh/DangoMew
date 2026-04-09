@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4797897084340142288}
   - component: {fileID: 52945134435194886}
   - component: {fileID: 5664818094558954537}
-  m_Layer: 6
+  m_Layer: 14
   m_Name: OneWayPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}

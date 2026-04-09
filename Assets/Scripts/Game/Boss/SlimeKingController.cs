@@ -39,8 +39,18 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
 
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private float groundCheckRadius = 0.15f;
+    [SerializeField] private Vector2 groundCheckSize = new Vector2(1.5f, 0.15f);
     [SerializeField] private LayerMask groundLayer;
+
+    [Header("Platform Drop-Through — 平台穿透")]
+    [Tooltip("Platform 层（单向平台所在层），用于动态切换 GroundCheck 和物理碰撞")]
+    [SerializeField] private LayerMask platformLayer;
+    [Tooltip("玩家脚底相对其 Transform 的 Y 偏移（锚点在中心时设为负半身高）")]
+    [SerializeField] private float playerFootOffset = -0.5f;
+    [Tooltip("玩家脚底低于 Boss 脚底超过此值时开始穿透")]
+    [SerializeField] private float dropThreshold = 1.5f;
+    [Tooltip("玩家脚底与 Boss 脚底高度差小于此值时恢复碰撞（迟滞防抖）")]
+    [SerializeField] private float restoreThreshold = 1.0f;
 
     [Header("Aggro")]
     [Tooltip("玩家进入此范围后永久锁定仇恨直到死亡")]
@@ -138,6 +148,30 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     [SerializeField] private int throwSlimeWeight = 20;
     [SerializeField] private int spitWeight = 20;
 
+    [Header("Death Rattle — 亡语散射")]
+    [Tooltip("死亡时散射的史莱姆数量")]
+    [SerializeField] private int deathSlimeCount = 5;
+    [Tooltip("散射基础速度")]
+    [SerializeField] private float deathThrowSpeed = 10f;
+    [Tooltip("散射速度随机偏移")]
+    [SerializeField] private float deathThrowSpeedSpread = 2f;
+
+    [Header("Screen Shake — 屏幕震动")]
+    [SerializeField] private float jumpShakeIntensity = 0.1f;
+    [SerializeField] private float jumpShakeDuration = 0.15f;
+    [SerializeField] private float landShakeIntensity = 0.2f;
+    [SerializeField] private float landShakeDuration = 0.2f;
+    [SerializeField] private float slamLandShakeIntensity = 0.5f;
+    [SerializeField] private float slamLandShakeDuration = 0.35f;
+    [SerializeField] private float deathShakeIntensity = 0.4f;
+    [SerializeField] private float deathShakeDuration = 0.4f;
+
+    [Header("Idle SFX")]
+    [Tooltip("待机随机音效最短间隔")]
+    [SerializeField] private float idleSFXMinInterval = 3f;
+    [Tooltip("待机随机音效最长间隔")]
+    [SerializeField] private float idleSFXMaxInterval = 6f;
+
     [Header("Reaction")]
     [SerializeField] private float staggerDuration = 0.2f;
     [SerializeField] private float heavyStaggerDuration = 0.4f;
@@ -157,6 +191,17 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     private static readonly int AnimIsDead     = Animator.StringToHash("isDead");
     private static readonly int AnimThrow      = Animator.StringToHash("throw");
     private static readonly int AnimIsSlamming = Animator.StringToHash("isSlamming");
+
+    // ───────── Audio Events ─────────
+
+    public event Action OnIdleSFX;
+    public event Action OnJumpSFX;
+    public event Action OnLandSFX;
+    public event Action OnSlamStartSFX;
+    public event Action OnSlamLandSFX;
+    public event Action OnThrowSlimeSFX;
+    public event Action OnSpitBarrageSFX;
+    public event Action OnDeathSFX;
 
     // ───────── Runtime State ─────────
 
@@ -190,8 +235,17 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     private Coroutine _attackRoutine;
     private bool _pendingSpawn;
 
+    // Idle SFX
+    private float _idleSFXTimer;
+    private float _nextIdleSFXTime;
+
     // Slam gravity
     private float _defaultGravityScale;
+
+    // Platform drop-through
+    private bool _shouldDropThrough;
+    private int _bossLayerIndex;
+    private int _platformLayerIndex;
 
     // ───────── Lifecycle ─────────
 
@@ -206,6 +260,11 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
         _defaultGravityScale = rb != null ? rb.gravityScale : 1f;
         ApplyContactDamage(contactBaseDamage, contactBaseImpact);
         ScheduleNextIdle();
+        ScheduleNextIdleSFX();
+
+        // 缓存 Layer 索引，供 Physics2D.IgnoreLayerCollision 使用
+        _bossLayerIndex = gameObject.layer;
+        _platformLayerIndex = LayerMaskToIndex(platformLayer);
     }
 
     private void OnEnable()
@@ -219,6 +278,11 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     {
         if (enemyHealth != null)
             enemyHealth.OnDead -= HandleDead;
+
+        // 恢复 Boss↔Platform 层碰撞，防止残留状态
+        if (_shouldDropThrough && _platformLayerIndex >= 0)
+            Physics2D.IgnoreLayerCollision(_bossLayerIndex, _platformLayerIndex, false);
+        _shouldDropThrough = false;
     }
 
     // ───────── IBossInitializable ─────────
@@ -238,6 +302,7 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
         _poiseBreakEndedThisFrame = false;
         UpdateReactionState();
         UpdateGrounded();
+        UpdatePlatformDropThrough();
         UpdateAnimator();
 
         if (!_hasAggro)
@@ -258,8 +323,11 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     private void UpdateGrounded()
     {
         _wasGrounded = _isGrounded;
+
+        // 穿透时只检测 Ground 层；正常时检测 Ground + Platform
+        LayerMask effectiveMask = _shouldDropThrough ? groundLayer : (groundLayer | platformLayer);
         _isGrounded = groundCheck != null &&
-                      Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+                      Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, effectiveMask);
 
         if (_isGrounded && !_wasGrounded)
             OnLanded();
@@ -283,6 +351,8 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
             _aiState = AIState.Idle;
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             ScheduleNextIdle();
+            OnLandSFX?.Invoke();
+            ScreenShakeManager.Instance?.Shake(landShakeIntensity, landShakeDuration);
         }
     }
 
@@ -296,6 +366,14 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
                 _idleTimer += Time.deltaTime;
                 if (_idleTimer >= _nextIdleTime)
                     DecideAndExecuteAction();
+
+                // 待机随机音效
+                _idleSFXTimer += Time.deltaTime;
+                if (_idleSFXTimer >= _nextIdleSFXTime)
+                {
+                    OnIdleSFX?.Invoke();
+                    ScheduleNextIdleSFX();
+                }
                 break;
 
             case AIState.Jumping:
@@ -370,6 +448,8 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
 
         rb.linearVelocity = new Vector2(vx, vy);
         _aiState = AIState.Jumping;
+        OnJumpSFX?.Invoke();
+        ScreenShakeManager.Instance?.Shake(jumpShakeIntensity, jumpShakeDuration);
     }
 
     // ───────── Slam Attack ─────────
@@ -385,6 +465,7 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
         rb.linearVelocity = new Vector2(dirX * slamJumpSpeedX, slamJumpSpeedY);
         _aiState = AIState.Jumping;
         ApplyContactDamage(slamDamage, slamImpact);
+        OnSlamStartSFX?.Invoke();
 
         if (animator != null)
             animator.SetBool(AnimIsSlamming, true);
@@ -420,6 +501,8 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
 
         // 生成左右冲击波
         SpawnShockwaves();
+        OnSlamLandSFX?.Invoke();
+        ScreenShakeManager.Instance?.Shake(slamLandShakeIntensity, slamLandShakeDuration);
 
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
         // isSlamming 保持 true，由 SlamRecoveryRoutine 结束时关闭，
@@ -541,6 +624,7 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     private void SpawnSlimeVolley()
     {
         if (slimePrefab == null || _player == null) return;
+        OnThrowSlimeSFX?.Invoke();
 
         Vector2 spawnPos = throwPoint != null ? (Vector2)throwPoint.position : (Vector2)transform.position;
         Vector2 targetPos = _player.position;
@@ -577,6 +661,7 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     private void SpawnSpitVolley()
     {
         if (slimeBallPrefab == null || _player == null) return;
+        OnSpitBarrageSFX?.Invoke();
 
         Vector2 spawnPos = throwPoint != null ? (Vector2)throwPoint.position : (Vector2)transform.position;
         Vector2 targetPos = _player.position;
@@ -631,6 +716,47 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
         // 高弧线解（用加号）
         float tanTheta = (v2 + Mathf.Sqrt(disc)) / (g * dx);
         return Mathf.Atan(tanTheta);
+    }
+
+    // ───────── Platform Drop-Through ─────────
+
+    private void UpdatePlatformDropThrough()
+    {
+        if (_platformLayerIndex < 0 || _player == null) return;
+
+        // 高度差判断（用脚底比较）
+        float bossFoot = groundCheck != null ? groundCheck.position.y : transform.position.y;
+        float playerFoot = _player.position.y + playerFootOffset;
+        float heightDiff = bossFoot - playerFoot; // 正值 = 玩家在下方
+
+        // 砸地期间强制穿透平台（防止头顶平台触发 GroundCheck 导致提前落地）
+        bool slamActive = _actionState == ActionState.SlamAttack;
+
+        // 迟滞切换
+        if (!_shouldDropThrough && (heightDiff > dropThreshold || slamActive))
+        {
+            _shouldDropThrough = true;
+            Physics2D.IgnoreLayerCollision(_bossLayerIndex, _platformLayerIndex, true);
+        }
+        else if (_shouldDropThrough && heightDiff < restoreThreshold && !slamActive)
+        {
+            _shouldDropThrough = false;
+            Physics2D.IgnoreLayerCollision(_bossLayerIndex, _platformLayerIndex, false);
+        }
+    }
+
+    /// <summary>
+    /// 从 LayerMask 提取单层索引。多层或空返回 -1。
+    /// </summary>
+    private static int LayerMaskToIndex(LayerMask mask)
+    {
+        int value = mask.value;
+        if (value == 0) return -1;
+        for (int i = 0; i < 32; i++)
+        {
+            if ((value & (1 << i)) != 0) return i;
+        }
+        return -1;
     }
 
     // ───────── Aggro ─────────
@@ -755,12 +881,46 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
     {
         StopCurrentAction();
         _isDead = true;
+        OnDeathSFX?.Invoke();
+        ScreenShakeManager.Instance?.Shake(deathShakeIntensity, deathShakeDuration);
         _reactionTimer = 0f;
         _reactionState = ReactionState.Normal;
         _poiseBreakEndedThisFrame = false;
 
         if (rb != null) rb.linearVelocity = Vector2.zero;
         if (animator != null) animator.SetBool(AnimIsDead, true);
+
+        SpawnDeathSlimeVolley();
+    }
+
+    /// <summary>
+    /// 亡语：死亡瞬间向上方 ±60° 扇形散射史莱姆。
+    /// 无指向性，不解算玩家位置。
+    /// </summary>
+    private void SpawnDeathSlimeVolley()
+    {
+        if (slimePrefab == null || deathSlimeCount <= 0) return;
+
+        Vector2 spawnPos = throwPoint != null ? (Vector2)throwPoint.position : (Vector2)transform.position;
+
+        for (int i = 0; i < deathSlimeCount; i++)
+        {
+            // 在 30°~150°（正上方 ±60°）范围内均匀分布
+            float t = deathSlimeCount > 1 ? (float)i / (deathSlimeCount - 1) : 0.5f;
+            float angleDeg = Mathf.Lerp(30f, 150f, t);
+            float angleRad = angleDeg * Mathf.Deg2Rad;
+
+            float speed = deathThrowSpeed + Random.Range(-deathThrowSpeedSpread, deathThrowSpeedSpread);
+            Vector2 velocity = new Vector2(Mathf.Cos(angleRad), Mathf.Sin(angleRad)) * speed;
+
+            var slime = Instantiate(slimePrefab, spawnPos, Quaternion.identity);
+
+            var spawnable = slime.GetComponent<ISpawnable>();
+            spawnable?.OnSpawned(_player, (Vector2)transform.position);
+
+            var slimeRb = slime.GetComponent<Rigidbody2D>();
+            if (slimeRb != null) slimeRb.linearVelocity = velocity;
+        }
     }
 
     // ───────── Facing ─────────
@@ -800,6 +960,12 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
         _nextIdleTime = Random.Range(idleMinTime, idleMaxTime);
     }
 
+    private void ScheduleNextIdleSFX()
+    {
+        _idleSFXTimer = 0f;
+        _nextIdleSFXTime = Random.Range(idleSFXMinInterval, idleSFXMaxInterval);
+    }
+
     // ───────── Toughness ─────────
 
     private void SetActionToughnessBonus(float value)
@@ -836,6 +1002,13 @@ public class SlimeKingController : MonoBehaviour, IStaggerable, IBossInitializab
             Gizmos.color = new Color(0f, 0.8f, 1f, 0.5f);
             Gizmos.DrawWireSphere(new Vector3(transform.position.x + shockwaveSpawnOffsetX, groundY, 0f), 0.2f);
             Gizmos.DrawWireSphere(new Vector3(transform.position.x - shockwaveSpawnOffsetX, groundY, 0f), 0.2f);
+        }
+
+        // GroundCheck 矩形范围
+        if (groundCheck != null)
+        {
+            Gizmos.color = new Color(0f, 1f, 0f, 0.5f);
+            Gizmos.DrawWireCube(groundCheck.position, groundCheckSize);
         }
     }
 }

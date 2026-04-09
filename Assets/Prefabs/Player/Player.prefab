@@ -1084,7 +1084,7 @@ MonoBehaviour:
   groundCheckRadius: 0.02
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 16448
   visualRoot: {fileID: 3356359235559394618}
 --- !u!114 &7576447327770232341
 MonoBehaviour:

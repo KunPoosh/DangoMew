@@ -211,7 +211,7 @@ MonoBehaviour:
   promptFadeDuration: 0.3
   promptFloatAmplitude: 0.08
   promptFloatSpeed: 2
-  openSFX: {fileID: 0}
+  openSFX: {fileID: 8300000, guid: c855815817653b640b1c4832eae19bb2, type: 3}
   openSFXVolume: 1
 --- !u!1 &3545134942198674169
 GameObject:

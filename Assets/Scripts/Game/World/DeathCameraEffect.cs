@@ -18,6 +18,8 @@ public class DeathCameraEffect : MonoBehaviour
     [Header("VCams")]
     [SerializeField] private CinemachineCamera mainVCam;
     [SerializeField] private CinemachineCamera proxyVCam;
+    [Tooltip("ProxyVCam 上的 Confiner2D（尺寸变化时需要刷新边界缓存）")]
+    [SerializeField] private CinemachineConfiner2D confiner;
 
     [Header("Cameras")]
     [SerializeField] private Camera mainCamera;
@@ -33,6 +35,7 @@ public class DeathCameraEffect : MonoBehaviour
     /// <summary>当前目标 orthoSize，由协程每帧更新，LateUpdate 写入 Camera。</summary>
     private float _targetSize;
     private bool _isControlling;
+    private float _lastConfinerSize;
 
     [Inject]
     public void Construct(DeathSequenceService deathSequence)
@@ -43,6 +46,7 @@ public class DeathCameraEffect : MonoBehaviour
     private void Start()
     {
         _targetSize = normalSize;
+        _lastConfinerSize = normalSize;
 
         if (_deathSequence == null) return;
 
@@ -118,12 +122,37 @@ public class DeathCameraEffect : MonoBehaviour
         _lensCoroutine = null;
     }
 
+    /// <summary>
+    /// Confiner 缓存刷新的尺寸变化阈值。
+    /// 避免每帧重建缓存，只在尺寸变化足够大时刷新。
+    /// </summary>
+    private const float ConfinerInvalidateThreshold = 0.3f;
+
     private void ApplySizeToCamera(float size)
     {
         if (mainCamera != null)
             mainCamera.orthographicSize = size;
         if (proxyCamera != null)
             proxyCamera.orthographicSize = size;
+
+        // 同步 VCam Lens，使 Confiner2D 按当前视野计算边界
+        ApplyVCamLens(mainVCam, size);
+        ApplyVCamLens(proxyVCam, size);
+
+        // 仅在尺寸变化超过阈值时刷新 Confiner2D 缓存（重建缓存开销较大）
+        if (confiner != null && Mathf.Abs(size - _lastConfinerSize) >= ConfinerInvalidateThreshold)
+        {
+            confiner.InvalidateBoundingShapeCache();
+            _lastConfinerSize = size;
+        }
+    }
+
+    private static void ApplyVCamLens(CinemachineCamera vcam, float size)
+    {
+        if (vcam == null) return;
+        var lens = vcam.Lens;
+        lens.OrthographicSize = size;
+        vcam.Lens = lens;
     }
 
     /// <summary>

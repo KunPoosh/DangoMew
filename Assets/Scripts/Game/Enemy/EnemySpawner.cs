@@ -18,7 +18,10 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float despawnRadius = 40f;
 
     [Header("Spawn Control")]
-    [SerializeField] private int maxEnemies = 10;
+    [Tooltip("每个可刷怪区内刷怪点对应的敌人上限系数")]
+    [SerializeField] private int enemiesPerSpawnPoint = 3;
+    [Tooltip("敌人绝对上限，无论刷怪点数量多少都不超过此值")]
+    [SerializeField] private int absoluteMaxEnemies = 50;
     [SerializeField] private float baseSpawnInterval = 2f;
     [SerializeField] private float maxRate = 1.5f;
     [SerializeField] private float minRate = 0.5f;
@@ -33,6 +36,9 @@ public class EnemySpawner : MonoBehaviour
     private readonly List<GameObject> _aliveEnemies = new();
     private float _spawnTimer;
     private float _rateModifier = 1f;
+
+    /// <summary>当前帧动态计算的敌人上限（可刷怪区刷怪点数 × 系数，不超过绝对上限）。</summary>
+    private int _currentMaxEnemies;
 
     /// <summary>
     /// 外部系统（装备、BUFF）调整生成速率倍率。
@@ -76,8 +82,12 @@ public class EnemySpawner : MonoBehaviour
         if (player == null) return;
 
         CleanupDestroyedEnemies();
+        _currentMaxEnemies = CalculateMaxEnemies();
 
-        if (_aliveEnemies.Count >= maxEnemies) return;
+        if (_aliveEnemies.Count >= _currentMaxEnemies) return;
+
+        // 绝对上限硬限制
+        if (_aliveEnemies.Count >= absoluteMaxEnemies) return;
 
         float rate = CalculateRate() * _rateModifier;
         if (rate <= 0f) return;
@@ -92,9 +102,29 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 动态计算当前敌人上限：可刷怪区内的刷怪点数 × 系数，不超过绝对上限。
+    /// </summary>
+    private int CalculateMaxEnemies()
+    {
+        int eligiblePoints = 0;
+
+        foreach (var point in _spawnPoints)
+        {
+            if (!point.HasEntries) continue;
+
+            float dist = Vector2.Distance(point.transform.position, player.position);
+            if (dist >= innerRadius && dist <= outerRadius)
+                eligiblePoints++;
+        }
+
+        int dynamicMax = eligiblePoints * enemiesPerSpawnPoint;
+        return Mathf.Min(dynamicMax, absoluteMaxEnemies);
+    }
+
     private float CalculateRate()
     {
-        float t = maxEnemies > 0 ? (float)_aliveEnemies.Count / maxEnemies : 1f;
+        float t = _currentMaxEnemies > 0 ? (float)_aliveEnemies.Count / _currentMaxEnemies : 1f;
         return Mathf.Lerp(maxRate, minRate, t);
     }
 

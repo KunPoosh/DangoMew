@@ -7,6 +7,7 @@ public enum ItemType
     Weapon,
     Accessory,
     Armor,
+    Shield,
     Special
 }
 
@@ -26,6 +27,8 @@ public class ItemDefinition : ScriptableObject
     public string itemId;
     public string itemName;
     [TextArea] public string description;
+    [Tooltip("物品效果文本，显示在背包详情的属性区域。留空则自动从数值生成。")]
+    [TextArea] public string effectText;
     public Sprite icon;
     public ItemType itemType;
     public ItemRarity rarity = ItemRarity.Common;

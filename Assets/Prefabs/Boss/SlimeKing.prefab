@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4389550861722711619}
   - component: {fileID: 4592150663790536818}
   - component: {fileID: 2613636077559854351}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HpFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170,7 +170,7 @@ GameObject:
   - component: {fileID: 4449378565588808101}
   - component: {fileID: 5675422941942880616}
   - component: {fileID: 6998137789644373682}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Slime_King_Attack_1_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -303,7 +303,7 @@ GameObject:
   - component: {fileID: 1870397568599561358}
   - component: {fileID: 7954995236362511228}
   - component: {fileID: 1972685406266720490}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HpBg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +380,7 @@ GameObject:
   - component: {fileID: 1925660054078776246}
   - component: {fileID: 1049125271647656339}
   - component: {fileID: 1518870971826919390}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: StatusCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -481,7 +481,7 @@ GameObject:
   - component: {fileID: 4787165080071467549}
   - component: {fileID: 1823981960424426995}
   - component: {fileID: 7092552115703257176}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoiseFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -608,6 +608,7 @@ GameObject:
   - component: {fileID: 2148231623280580696}
   - component: {fileID: 6449083727041002746}
   - component: {fileID: 1081496673379234311}
+  - component: {fileID: 3677228957532298649}
   m_Layer: 7
   m_Name: SlimeKing
   m_TagString: Untagged
@@ -731,10 +732,16 @@ MonoBehaviour:
   contactBaseDamage: 20
   contactBaseImpact: 30
   groundCheck: {fileID: 5462272938554755890}
-  groundCheckRadius: 0.15
+  groundCheckSize: {x: 4.23, y: 0.06}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  platformLayer:
+    serializedVersion: 2
+    m_Bits: 16384
+  playerFootOffset: -0.62
+  dropThreshold: 0.5
+  restoreThreshold: 0.3
   aggroRange: 14.9
   jumpSpeedX: 5
   jumpSpeedY: 16
@@ -758,12 +765,12 @@ MonoBehaviour:
   shockwaveImpact: 35
   throwToughnessBonus: 30
   slimePrefab: {fileID: 6303658204777097726, guid: 835d4ad1130b7354e8233cfad33f623d, type: 3}
-  throwSlimeCount: 3
+  throwSlimeCount: 4
   throwSpeed: 14
   throwAngleSpread: 8
   throwSpeedSpread: 1.5
   throwGravityScale: 2
-  throwCooldown: 2
+  throwCooldown: 10
   throwWaveInterval: 0.6
   throwWaveCount: 1
   spitToughnessBonus: 30
@@ -779,9 +786,22 @@ MonoBehaviour:
   spitWaveInterval: 0.6
   spitWaveCount: 3
   chaseJumpWeight: 40
-  slamWeight: 20
-  throwSlimeWeight: 20
-  spitWeight: 20
+  slamWeight: 30
+  throwSlimeWeight: 10
+  spitWeight: 30
+  deathSlimeCount: 8
+  deathThrowSpeed: 6
+  deathThrowSpeedSpread: 3
+  jumpShakeIntensity: 0.1
+  jumpShakeDuration: 0.15
+  landShakeIntensity: 0.2
+  landShakeDuration: 0.2
+  slamLandShakeIntensity: 0.5
+  slamLandShakeDuration: 0.35
+  deathShakeIntensity: 0.4
+  deathShakeDuration: 0.4
+  idleSFXMinInterval: 3
+  idleSFXMaxInterval: 6
   staggerDuration: 0.5
   heavyStaggerDuration: 1
   poiseBreakDuration: 3
@@ -909,24 +929,69 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyHealth: {fileID: 870251589019043986}
   lootTable:
-  - item: {fileID: 11400000, guid: cb9de3ed47c92a045aca12f40ccb650a, type: 2}
+  - item: {fileID: 11400000, guid: bd146edb624897241b8ad849b9193c67, type: 2}
     dropChance: 1
-    minCount: 12
-    maxCount: 64
+    minCount: 1
+    maxCount: 2
   - item: {fileID: 11400000, guid: 907db6ea8a8190c44bd479b99dc7c26d, type: 2}
-    dropChance: 0.1
+    dropChance: 1
+    minCount: 30
+    maxCount: 45
+  - item: {fileID: 11400000, guid: b8e04a8317457ea448ac96b33fb072a3, type: 2}
+    dropChance: 1
     minCount: 1
     maxCount: 1
-  - item: {fileID: 11400000, guid: e997d737c41e41b4885b8e51c801f9d6, type: 2}
-    dropChance: 1
-    minCount: 1
-    maxCount: 3
   - item: {fileID: 11400000, guid: 1d67b543694fcc9408973ef3007838ef, type: 2}
-    dropChance: 0.001
+    dropChance: 0.01
     minCount: 1
     maxCount: 1
   dropSpreadH: 5
   dropVertical: 8
+--- !u!114 &3677228957532298649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6303658204777097726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 958658ee8de781f49aa5cb5abcbc3133, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleClip:
+    clip: {fileID: 8300000, guid: d2879d282b1a3664cb7d583fc35b74ea, type: 3}
+    volume: 0.81
+  jumpClip:
+    clip: {fileID: 8300000, guid: 4695d0b0d70f8c44b8a5f80e9847ca65, type: 3}
+    volume: 0.708
+  landClip:
+    clip: {fileID: 8300000, guid: 618a7f5c108b17c4fb0229924be32249, type: 3}
+    volume: 1
+  slamStartClip:
+    clip: {fileID: 8300000, guid: 2e44af2bca16da6458469a40e7c65f90, type: 3}
+    volume: 1
+  slamLandClip:
+    clip: {fileID: 8300000, guid: d875519425a9b1147a739bbd8326b87c, type: 3}
+    volume: 1
+  throwSlimeClip:
+    clip: {fileID: 8300000, guid: 906ca3c5ac5ad214da86d85315338cca, type: 3}
+    volume: 1
+  spitBarrageClip:
+    clip: {fileID: 8300000, guid: d1ee6cd27408835488d6abb362b84aa3, type: 3}
+    volume: 1
+  hitClip:
+    clip: {fileID: 8300000, guid: 87f83069791114b47b44612811dd5bad, type: 3}
+    volume: 1
+  staggerClip:
+    clip: {fileID: 8300000, guid: e566149f8112c6d4bb5da37c43acc4d4, type: 3}
+    volume: 0.846
+  poiseBreakClip:
+    clip: {fileID: 8300000, guid: 92448104e4012d24389e885ad235f9ea, type: 3}
+    volume: 0.846
+  deathClip:
+    clip: {fileID: 8300000, guid: ff281ecfd66028349a55500cd507eb78, type: 3}
+    volume: 0.644
 --- !u!1 &6672569403253141177
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,7 +1003,7 @@ GameObject:
   - component: {fileID: 8847894065219017888}
   - component: {fileID: 4536899761255338442}
   - component: {fileID: 3534048424112399180}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PoiseBg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1083,7 +1148,7 @@ GameObject:
   - component: {fileID: 3101897539863164262}
   - component: {fileID: 4694745982051284685}
   - component: {fileID: 6623285360311132332}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UIRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1175,7 +1240,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 961718560656858114}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BarRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1214,7 +1279,7 @@ GameObject:
   - component: {fileID: 5219559279235006535}
   - component: {fileID: 5230224081839163637}
   - component: {fileID: 6977710426766962450}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Slime_King_Death
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1328,7 +1393,7 @@ Transform:
   m_GameObject: {fileID: 9143733846748426061}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -4.72, z: 0}
+  m_LocalPosition: {x: 0, y: -4.64, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1342,9 +1407,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7087333582792184687}
     m_Modifications:
+    - target: {fileID: -8833948228354768727, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: -8653719598885068355, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
       propertyPath: m_Name
       value: SlimeKing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8653719598885068355, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
       propertyPath: m_LocalScale.x
@@ -1410,6 +1483,14 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0.78431374
       objectReference: {fileID: 0}
+    - target: {fileID: -1765965807064897892, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1106665237156735875, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 185007854316365188, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
       propertyPath: m_Color.a
       value: 0.78431374
@@ -1426,9 +1507,17 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0.78431374
       objectReference: {fileID: 0}
+    - target: {fileID: 4741818599624139373, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4843303097007842782, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082702169969139804, guid: 9be66c945a0735e4186ee45763c3d872, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

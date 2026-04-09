@@ -10,19 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2f89e95577128a489197b8c8559d6be, type: 3}
-  m_Name: test_item_accessory_cloudbottle
+  m_Name: item_accessory_regenerative_dango
   m_EditorClassIdentifier: 
-  itemId: item_accessory_cloudbottle
-  itemName: "\u6D4B\u8BD5\u9970\u54C1-\u4E91\u6735\u74F6"
-  description: "\u80FD\u4E8C\u6BB5\u8DF3\uFF01"
-  icon: {fileID: -6159920166541596442, guid: fb9930b9610868e4eafcd744674649d2, type: 3}
+  itemId: item_accessory_regenerative_dango
+  itemName: "\u6D3B\u8840\u56E2\u5B50"
+  description: "\u62E5\u6709\u6CBB\u6108\u80FD\u529B\u7684\u56E2\u5B50"
+  effectText: "\u751F\u547D\u518D\u751F 1"
+  icon: {fileID: -5548775608252846183, guid: cccec3e63c1c2f44a81a92f8b353fd96, type: 3}
   itemType: 3
   rarity: 2
   stackable: 0
   maxStack: 1
-  worldDropScale: 0.03
-  worldDropSizeScale: 1
+  worldDropScale: 0.2
+  worldDropSizeScale: 0.4
   statBonuses:
-  - stat: 0
-    value: 10
-  grantedAbilities: 01000000
+  - stat: 6
+    value: 1
+  grantedAbilities: 

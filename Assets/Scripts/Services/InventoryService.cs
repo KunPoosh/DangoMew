@@ -207,7 +207,8 @@ public class InventoryService
         switch (item)
         {
             case WeaponDefinition:
-                return TryEquipToArray(_weaponSlots, WeaponSlotCount, slotIndex);
+            case ShieldDefinition:
+                return TryEquipWeaponSlot(slotIndex);
             case ArmorDefinition armor:
                 int armorIdx = (int)armor.slotType;
                 return TryEquipToSpecificSlot(_armorSlots, armorIdx, slotIndex);
@@ -231,6 +232,79 @@ public class InventoryService
     public bool UnequipAccessory(int equipIndex)
     {
         return UnequipFromArray(_accessorySlots, equipIndex);
+    }
+
+    /// <summary>
+    /// 武器/盾牌专用装备逻辑：找到第一个兼容的空槽位装备，都满则替换槽位 0。
+    /// </summary>
+    private bool TryEquipWeaponSlot(int bagIndex)
+    {
+        var item = _slots[bagIndex].Item;
+
+        // 找第一个兼容的空槽位
+        int targetSlot = -1;
+        for (int i = 0; i < WeaponSlotCount; i++)
+        {
+            if (_weaponSlots[i] == null && CanEquipInWeaponSlot(i, item))
+            {
+                targetSlot = i;
+                break;
+            }
+        }
+
+        // 没有空的兼容槽位 → 尝试替换槽位 0（如果兼容）
+        if (targetSlot == -1)
+        {
+            if (CanEquipInWeaponSlot(0, item, replacing: true))
+                targetSlot = 0;
+            else if (CanEquipInWeaponSlot(1, item, replacing: true))
+                targetSlot = 1;
+            else
+                return false;
+        }
+
+        return TryEquipToSpecificSlot(_weaponSlots, targetSlot, bagIndex);
+    }
+
+    /// <summary>
+    /// 检查能否将物品装入指定武器槽位。
+    /// replacing=true 时表示会替换掉该槽位已有物品（验证时不考虑该槽位当前内容）。
+    /// </summary>
+    private bool CanEquipInWeaponSlot(int index, ItemDefinition item, bool replacing = false)
+    {
+        int otherIndex = 1 - index;
+        var otherItem = _weaponSlots[otherIndex];
+
+        if (item is ShieldDefinition)
+        {
+            // 盾牌：另一槽必须为空，或为非双手共持的武器
+            if (otherItem == null) return true;
+            if (otherItem is ShieldDefinition) return false;
+            if (otherItem is WeaponDefinition otherWeapon) return !otherWeapon.requireTwoHands;
+            return false;
+        }
+
+        if (item is WeaponDefinition weapon)
+        {
+            if (weapon.requireTwoHands)
+            {
+                // 双手共持：另一槽必须为空
+                return otherItem == null;
+            }
+
+            if (otherItem == null) return true;
+
+            // 另一槽是盾牌：非双手共持的武器永远可以和盾牌共存
+            if (otherItem is ShieldDefinition) return true;
+
+            // 另一槽是武器：两者都必须允许双持
+            if (otherItem is WeaponDefinition otherWeapon)
+                return weapon.allowDualWield && otherWeapon.allowDualWield;
+
+            return false;
+        }
+
+        return false;
     }
 
     private bool TryEquipToArray(ItemDefinition[] equipSlots, int maxSlots, int bagIndex)
@@ -450,8 +524,9 @@ public class InventoryService
 
     public (bool accepted, ItemDefinition displaced) PutInWeaponSlot(int index, ItemDefinition item)
     {
-        if (item is not WeaponDefinition) return (false, null);
+        if (item is not WeaponDefinition && item is not ShieldDefinition) return (false, null);
         if (index < 0 || index >= WeaponSlotCount) return (false, null);
+        if (!CanEquipInWeaponSlot(index, item)) return (false, null);
         return PutInEquipArray(_weaponSlots, index, item);
     }
 
@@ -550,12 +625,20 @@ public class InventoryService
         var allAbilities = new HashSet<PlayerAbility>();
 
         foreach (var weapon in _weaponSlots)
+        {
             if (weapon is WeaponDefinition w)
             {
                 if (w.statBonuses != null)
                     allModifiers.AddRange(w.statBonuses);
                 AddAbilities(allAbilities, w.grantedAbilities);
             }
+            else if (weapon is ShieldDefinition s)
+            {
+                if (s.statBonuses != null)
+                    allModifiers.AddRange(s.statBonuses);
+                AddAbilities(allAbilities, s.grantedAbilities);
+            }
+        }
 
         foreach (var armor in _armorSlots)
             if (armor is ArmorDefinition a)

@@ -14,6 +14,10 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [SerializeField] private TextMeshProUGUI countText;
     [SerializeField] private Image selectionHighlight;
 
+    [Header("Rarity Glow")]
+    [Tooltip("稀有度光晕基础 Material（使用 DangoMew/UI/RarityGlow Shader）")]
+    [SerializeField] private Material rarityGlowMaterial;
+
     private int _slotIndex;
     private ItemDefinition _currentItem;
     private float _iconScale = 1f;
@@ -43,12 +47,14 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
         {
             iconImage.enabled = false;
             countText.enabled = false;
+            RarityGlowHelper.ClearGlow(iconImage);
             return;
         }
 
         iconImage.enabled = true;
         iconImage.sprite = item.icon;
         ApplyIconScale();
+        RarityGlowHelper.ApplyGlow(iconImage, item, rarityGlowMaterial);
 
         if (item.stackable && count > 1)
         {

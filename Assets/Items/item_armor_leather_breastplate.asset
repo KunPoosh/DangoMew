@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc59f7938ee5bc4ba11abfe5d46ea6a, type: 3}
+  m_Name: item_armor_leather_breastplate
+  m_EditorClassIdentifier: 
+  itemId: item_armor_leather_breastplate
+  itemName: "\u76AE\u9769\u5934\u76D4"
+  description: "\u517C\u5177\u9632\u5FA1\u4E0E\u8212\u9002\u7684\u76AE\u9769\u5236\u6210\u7684\u80F8\u7532"
+  effectText: "\u751F\u547D\u503C 20\n\u9632\u5FA1\u529B 2\n\u97E7\u6027 2"
+  icon: {fileID: 4642766867645132417, guid: 66aa2852a41c4ae4d84e86e02077182b, type: 3}
+  itemType: 4
+  rarity: 1
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 0.9
+  worldDropSizeScale: 1.5
+  slotType: 1
+  statBonuses:
+  - stat: 4
+    value: 20
+  - stat: 3
+    value: 2
+  - stat: 7
+    value: 2
+  grantedAbilities: 

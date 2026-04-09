@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: item_material_silver_coin
   itemName: "\u94F6\u5E01"
-  description: "\u591F\u5403\u4E00\u987F\u996D"
+  description: "\u591F\u586B\u9971\u809A\u5B50"
   icon: {fileID: -7463287044473783020, guid: 22e6173cec0254b4cbf50cecc9de38ee, type: 3}
   itemType: 0
   rarity: 2

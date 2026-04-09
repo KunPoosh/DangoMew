@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2f89e95577128a489197b8c8559d6be, type: 3}
+  m_Name: item_accessory_ouroboros_ring
+  m_EditorClassIdentifier: 
+  itemId: item_accessory_ouroboros_ring
+  itemName: "\u54AC\u86C7\u6212\u6307"
+  description: "\u4E00\u679A\u8854\u5C3E\u86C7\u6837\u5F0F\u7684\u6212\u6307\uFF0C\u4F3C\u4E4E\u80FD\u6709\u65BD\u52A0\u5267\u6BD2\u7684\u80FD\u529B"
+  effectText: "[\u4FDD\u7559]\n\u53EF\u4EE5\u88C5\u5907\u5728\u9970\u54C1\u680F\n\u6548\u679C\uFF1A\u53EF\u4EE5\u5360\u636E\u4E00\u683C\u9970\u54C1\u680F\u4F4D"
+  icon: {fileID: -6183028542979736792, guid: 1b17f9a4ab5032e4db1f3b1298557559, type: 3}
+  itemType: 3
+  rarity: 5
+  stackable: 0
+  maxStack: 1
+  worldDropScale: 0.3
+  worldDropSizeScale: 0.6
+  statBonuses: []
+  grantedAbilities: 

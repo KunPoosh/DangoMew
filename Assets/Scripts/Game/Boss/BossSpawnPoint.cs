@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -28,6 +29,10 @@ public class BossSpawnPoint : MonoBehaviour
     [SerializeField] private AudioClip bossBGM;
     [SerializeField, Range(0f, 1f)] private float bossBGMVolume = 1f;
 
+    [Header("Camera")]
+    [Tooltip("Boss 战摄像头拉远组件（场景中 _Cameras 上的 BossCameraZoom）")]
+    [SerializeField] private BossCameraZoom bossCameraZoom;
+
     // ── Runtime ──
     private string _bossId;
     private GameObject _bossInstance;
@@ -35,6 +40,7 @@ public class BossSpawnPoint : MonoBehaviour
     private IBossInitializable _bossInit;
     private GameAudioController _gameAudio;
     private bool _bossBGMActive;
+    private Coroutine _spawnCheckRoutine;
 
     public GameObject CurrentBossInstance => _bossInstance;
     public EnemyHealth CurrentBossHealth => _bossHealth;
@@ -58,16 +64,36 @@ public class BossSpawnPoint : MonoBehaviour
 
     private void OnEnable()
     {
-        // 未击破 → 自动生成
-        if (!HasBeenDefeated())
-            SpawnBoss();
+        // 延迟一帧检查击破状态，确保 RoomManager.Start → ConsumePendingLoad → ApplyToServices 已执行
+        _spawnCheckRoutine = StartCoroutine(CheckSpawnDeferred());
     }
 
     private void OnDisable()
     {
+        if (_spawnCheckRoutine != null)
+        {
+            StopCoroutine(_spawnCheckRoutine);
+            _spawnCheckRoutine = null;
+        }
+
         // 离开房间 → 清理 Boss
         StopBossBGM();
         ClearBossInstance(destroyInstance: true);
+
+        // 立即重置摄像头（离开房间不需要过渡）
+        if (bossCameraZoom != null)
+            bossCameraZoom.ResetImmediate();
+    }
+
+    private IEnumerator CheckSpawnDeferred()
+    {
+        // 等一帧，让 RoomManager.Start → ConsumePendingLoad → ApplyToServices 先执行
+        yield return null;
+        _spawnCheckRoutine = null;
+
+        // 未击破 → 自动生成
+        if (!HasBeenDefeated())
+            SpawnBoss();
     }
 
     private void LateUpdate()
@@ -148,6 +174,13 @@ public class BossSpawnPoint : MonoBehaviour
         _bossHealth = _bossInstance.GetComponent<EnemyHealth>();
         _bossInit = _bossInstance.GetComponent<IBossInitializable>();
 
+        // 预加载 Boss BGM 音频数据，避免仇恨激活瞬间解压导致卡顿
+        if (bossBGM != null && bossBGM.loadState != AudioDataLoadState.Loaded)
+            bossBGM.LoadAudioData();
+
+        // 提前缓存 GameAudioController 引用，减少仇恨帧的查找开销
+        GetGameAudioController();
+
         // 注入玩家引用 & 监听仇恨事件
         if (_bossInit != null)
         {
@@ -184,6 +217,10 @@ public class BossSpawnPoint : MonoBehaviour
 
         // 播放 Boss BGM
         TryStartBossBGM();
+
+        // 拉远摄像头
+        if (bossCameraZoom != null)
+            bossCameraZoom.Activate();
     }
 
     private void HandleAggroLost()
@@ -194,6 +231,10 @@ public class BossSpawnPoint : MonoBehaviour
 
         // 恢复环境 BGM
         StopBossBGM();
+
+        // 恢复摄像头
+        if (bossCameraZoom != null)
+            bossCameraZoom.Deactivate();
     }
 
     // ───────── Boss Death ─────────
@@ -214,6 +255,10 @@ public class BossSpawnPoint : MonoBehaviour
 
         // 停止 Boss BGM（恢复环境 BGM）
         StopBossBGM();
+
+        // 恢复摄像头
+        if (bossCameraZoom != null)
+            bossCameraZoom.Deactivate();
 
         OnBossDied?.Invoke(_bossHealth);
     }
