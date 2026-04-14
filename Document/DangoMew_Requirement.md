@@ -1,7 +1,8 @@
 # DangoMew Demo 需求文档
 
-> **最后更新：** 2026-03-23
-> **文档版本：** v2.0
+> **最后更新：** 2026-04-14
+> **文档版本：** v3.0
+> **游戏版本：** v0.1.0（已发布）
 
 ---
 
@@ -38,13 +39,13 @@ PC（Windows x64）
 
 ### DI 原则
 
-- 禁止业务层直接使用 `FindObjectOfType`（Boss 的 `FindGameObjectWithTag` 待后续重构）
+- 禁止业务层直接使用 `FindObjectOfType`
 - 所有服务通过 **DI 注入**
 - 场景入口 `LifetimeScope` 负责注册
 
 ---
 
-## 3. 当前完成度总览
+## 3. 功能完成度总览
 
 ### 3.1 已完成功能
 
@@ -64,52 +65,74 @@ PC（Windows x64）
 - [x] 攻击缓冲输入
 - [x] 连段窗口（comboWindowOpen/Close）
 - [x] OverlapBox 命中判定
-- [x] 伤害 = 基础属性 × 招式百分比（Attack / PoiseDamage / Impact）
+- [x] 伤害 = 基础属性 x 招式百分比（Attack / PoiseDamage / Impact）
 - [x] 空中攻击时锁定速度和重力
 - [x] 攻击 Debug 可视化（Gizmos + Sprite 闪烁）
+- [x] 攻击视觉反馈（挥砍特效 HitVFX、屏幕震动 ScreenShake、顿帧 HitStop）
 
 #### 玩家生命（PlayerHealth）
 - [x] HP / 坚韧值同步 PlayerStateService
 - [x] 受击扣血、无敌帧、闪烁
 - [x] 击退（ApplyKnockback）
-- [x] 死亡重生到出生点
+- [x] 生命恢复机制
+- [x] 死亡流程状态机（DeathSequenceService + DeathSequenceRunner）
+- [x] 死亡重生到检查点（场景重载回档）
+- [x] 死亡音效与 BGM 切断
+- [x] 死亡摄像头效果（DeathCameraEffect）
 
 #### 玩家动画（PlayerAnimator + Jummi 骨骼）
-- [x] 骨骼动画角色 Jummi-v1.2（PSD 分层 + SpriteSkin + IK）
+- [x] 骨骼动画角色 Jummi（PSD 分层 + SpriteSkin + IK）
 - [x] Animator 状态机：idle / run / jump_start / jump / fall / land
 - [x] 附加层：Ears / Hair / Skirt（独立权重）
+- [x] 脚步声事件中继（FootstepEventRelay）
 
-#### 敌人系统（当前 1 种：DummyEnemy）
+#### 玩家音频（PlayerAudioController）
+- [x] 攻击、受击、死亡音效
+- [x] 脚步声
+
+#### 敌人系统（史莱姆 + 变体）
 - [x] 巡逻 / 追击 AI（EnemyController）
+- [x] 史莱姆敌人（SlimeController + SlimeVariant 多变体支持）
 - [x] 受击反馈：硬直 / 重硬直 / 韧性击破（EnemyStaggerReceiver）
 - [x] 击退（EnemyKnockback：light / heavy / poise-break）
 - [x] 命中闪白（EnemyHitFlash）
 - [x] 接触伤害（EnemyContactDamage）
 - [x] 世界空间 HP/韧性条 UI（EnemyStatusUIController）
-- [x] 死亡销毁
+- [x] 死亡碎片效果（DeathDebrisSpawner + DeathDebrisService）
+- [x] 战利品掉落（EnemyLootDrop）
+- [x] 敌人刷怪机制（EnemySpawner + SpawnPoint + SpawnedEnemy）
+- [x] 敌人音频（SlimeAudioController）
+- [x] 安全区域反应接口（ISafeZoneReactive）
 
-#### Boss 系统（当前 1 个：MiniBoss）
+#### Boss 系统（史莱姆王 SlimeKing）
 - [x] 状态机：Idle / Chase / MeleeAttack / DashAttack / Recover / Stagger / HeavyStagger / PoiseBreak / Dead
-- [x] 近战攻击（前摇 → 判定 → 后摇，动作韧性加成）
-- [x] 冲刺攻击（前摇 → 冲刺 → 接触伤害 → 后摇，冷却时间）
+- [x] 近战攻击（前摇 -> 判定 -> 后摇，动作韧性加成）
+- [x] 冲刺攻击（前摇 -> 冲刺 -> 接触伤害 -> 后摇，冷却时间）
+- [x] 射弹攻击（Projectile 投射物系统）
 - [x] 受击反馈系统（与敌人同构）
 - [x] Boss 血条 / 韧性条 UI（BossUIController）
-- [x] 击败 → 胜利结算面板（VictoryUIController）
+- [x] Boss 战摄像头放大（BossCameraZoom）
+- [x] Boss 生成点与生命周期管理（BossSpawnPoint + IBossInitializable）
+- [x] Boss 动画事件中继（SlimeKingAnimEventRelay）
+- [x] Boss 音频控制（SlimeKingAudioController）
+- [x] Boss 进度追踪（BossProgressService）
+- [x] 击败 -> 胜利结算
 
 #### 背包系统（InventoryService + UI）
 - [x] 64 格背包
-- [x] 武器栏 ×2 / 护甲栏 ×3 / 饰品栏 ×10（5 格默认解锁）
-- [x] 快捷使用栏 ×1
-- [x] 物品类型：武器(WeaponDefinition) / 护甲(ArmorDefinition) / 饰品(AccessoryDefinition) / 消耗品(ConsumableDefinition)
+- [x] 武器栏 x2 / 护甲栏 x3 / 饰品栏 x10（5 格默认解锁）
+- [x] 快捷使用栏 x1
+- [x] 物品类型：武器 / 护甲 / 盾牌(ShieldDefinition) / 饰品 / 消耗品
 - [x] ScriptableObject 物品数据（ID / 名称 / 描述 / 图标 / 类型 / 稀有度 / 堆叠 / 世界掉落缩放）
 - [x] 拖拽式物品交互（Take / Put 模型）
 - [x] 堆叠 / 合并 / 排序
 - [x] 装备 / 卸装（含属性重算）
 - [x] 消耗品使用（即时回血 / 限时 BUFF）
 - [x] Tooltip 提示（属性、效果详情）
-- [x] 丢弃物品 → 世界掉落生成（WorldItemSpawner）
-- [x] 世界物品（WorldItem）：稀有度发光、磁吸拾取、生成保护时间
+- [x] 丢弃物品 -> 世界掉落生成（WorldItemSpawner）
+- [x] 世界物品（WorldItem）：稀有度发光（RarityGlowHelper）、磁吸拾取、生成保护时间
 - [x] 背包打开时暂停游戏时间
+- [x] 背包交互音效
 
 #### 玩家属性系统（PlayerStateService）
 - [x] 跨场景状态管理
@@ -117,30 +140,82 @@ PC（Windows x64）
 - [x] 属性类型：Attack / PoiseDamage / Impact / Defense / MaxHp / MoveSpeed
 - [x] BUFF 系统（限时、可叠加）
 
+#### 存档系统（SaveService + SaveData）
+- [x] JSON 文件存储
+- [x] 存档内容：玩家位置（检查点 ID）、HP、已解锁能力、背包物品、装备栏、快捷栏、Boss 击败状态、宝箱开启状态、游戏进度标记
+- [x] 检查点交互时自动保存
+- [x] 主菜单存档槽选择（SaveSlotEntryUI）
+- [x] 版本兼容（缺失字段使用默认值）
+
+#### 音频系统（AudioService + 音频数据）
+- [x] 多通道音频管理（AudioChannel）
+- [x] BGM 库（MusicLibrary）
+- [x] 音效库（SFXLibrary）
+- [x] 语音库（CVLibrary）
+- [x] 房间环境音（RoomEnvironment + RoomAmbience + RoomRandomSFX + RoomSFXPoint）
+- [x] 游戏音频控制器（GameAudioController + AudioManagerBehaviour）
+- [x] 主菜单音频（MainMenuAudioController）
+- [x] UI 按钮音效（UIButtonSFX）
+
 #### 场景流程（SceneFlowService）
-- [x] Boot → MainMenu → Game 完整流程
+- [x] Boot -> MainMenu -> Game 完整流程
 - [x] 异步场景加载
-- [x] 重载当前场景
+- [x] 重载当前场景（死亡重生）
+
+#### 房间系统（RoomService + RoomController）
+- [x] 房间控制器（RoomController）
+- [x] 房间管理器（RoomManager）
+- [x] 房间门（RoomDoor）
+- [x] 摄像头裁剪（RoomClipTarget）
+
+#### 地图与世界交互
+- [x] 基础关卡地形（Tilemap 地图搭建）
+- [x] 视差滚动背景（ParallaxLayer）
+- [x] 检查点系统（Checkpoint）
+- [x] 宝箱系统（Chest + ChestProgressService）
+- [x] 告示牌系统（SignBoard）
+- [x] 安全区域（SafeZone）
+- [x] 单向平台（OneWayPlatform）
+- [x] 新游戏初始物品（NewGameItemsGiver）
+- [x] URP 2D Global Light
+- [x] Cinemachine 跟踪相机（CameraFocus + CameraProxy）
+- [x] 地面材质系统（GroundMaterial）
+
+#### 视觉效果
+- [x] 命中特效（HitVFX + HitVFXService）
+- [x] 伤害数字（DamageNumber + DamageNumberService）
+- [x] 死亡碎片（DeathDebris + DeathDebrisService）
+- [x] 屏幕震动（ScreenShakeManager）
+- [x] 顿帧/HitStop（HitStopManager）
+- [x] Sprite 组着色（SpriteGroupTint）
+- [x] 自定义光标（CursorManager）
+
+#### UI 系统
+- [x] 主菜单（开始 / 设置 / 退出 / 存档槽选择）
+- [x] 主菜单动画（MainMenuAnimator）
+- [x] 设置面板（SettingsPanelUI：音量 Master/BGM/SFX/Voice）
+- [x] 玩家 HUD（PlayerHUDController：HP 条、头像、快捷栏指示）
+- [x] Boss 血条 / 韧性条 / 名称（BossUIController）
+- [x] 敌人头顶血条 / 韧性条（EnemyStatusUIController）
+- [x] 背包 UI（InventoryPanelUI + 装备区 + Tooltip）
+- [x] 死亡画面（DeathScreenUI）
+- [x] 游戏 UI 引导（GameUIBootstrap）
+
+#### 进度追踪
+- [x] 总进度服务（ProgressService）
+- [x] Boss 进度（BossProgressService）
+- [x] 宝箱进度（ChestProgressService）
+
+#### 事件系统
+- [x] 命中事件总线（HitEventBus + HitContext + HealContext）
+- [x] 玩家受伤事件总线（PlayerDamageEventBus）
 
 #### 架构
 - [x] VContainer DI 全局/场景 LifetimeScope
-- [x] BootLifetimeScope（全局单例：PlayerStateService / InventoryService / SceneFlowService）
-- [x] GameLifetimeScope（场景级注册：Player / Boss UI / Inventory UI / WorldItemSpawner 等）
+- [x] BootLifetimeScope（全局单例）
+- [x] GameLifetimeScope（场景级注册）
 - [x] MainMenuLifetimeScope
-
-#### 地图与场景（当前 Game 场景）
-- [x] 基础关卡地形（Level 对象、地面碰撞体）
-- [x] 巡逻点（PatrolPoint）
-- [x] 二段跳拾取点（DoubleJumpPickup）
-- [x] URP 2D Global Light
-- [x] Cinemachine 跟踪相机
-
-#### UI 系统
-- [x] 主菜单（开始按钮）
-- [x] Boss 血条 / 韧性条
-- [x] 胜利结算面板（重开 / 回主菜单）
-- [x] 背包 UI（含装备区、Tooltip）
-- [x] 敌人头顶血条 / 韧性条
+- [x] BootEntryPoint（启动入口）
 
 #### 编辑器工具
 - [x] Prefab 结构导出（ExportPrefabHierarchy）
@@ -151,144 +226,40 @@ PC（Windows x64）
 
 ### 3.2 待完成功能
 
-以下是项目剩余的开发目标，按优先级排列：
+#### 多语言 / 本地化（Localization）
+
+**现状：** 游戏内所有文本（UI、物品名称/描述、告示牌、Boss 名称等）均为硬编码中文字符串，暂无多语言支持。
+
+**目标：**
+- [ ] 引入 Unity Localization 包或自建轻量本地化方案
+- [ ] 提取所有用户可见文本至本地化表
+- [ ] 支持中文 / 英文切换
+- [ ] 设置菜单中增加语言选项
 
 ---
 
-## 4. 核心目标需求
+### 3.3 已知问题
 
-### 4.1 玩家攻击优化（模组化）
-
-**现状：** 攻击系统已实现数据驱动连段（AttackStepData），但缺少攻击动画、攻击特效，且攻击手感需要进一步打磨。
-
-**目标：**
-- [ ] 攻击动画融入 Animator 状态机（Attack_1 / Attack_2 / Attack_3 + AirAttack）
-- [ ] 攻击时的视觉反馈（挥砍特效、命中特效、屏幕震动）
-- [ ] 攻击手感调优（前摇/后摇时间、击退感、顿帧/HitStop）
-- [ ] 武器类型对攻击模组的影响（不同武器 → 不同连段数据，后续扩展）
-
-### 4.2 敌人扩充（目标：5 种普通敌人 + 1 Boss）
-
-**现状：** 1 种普通敌人（DummyEnemy：巡逻/追击）+ 1 个 Boss（MiniBoss：近战+冲刺）。
-
-**目标：5 种普通敌人**
-
-| # | 敌人名（暂定） | 行为特征 | 备注 |
-|---|--------------|---------|------|
-| 1 | DummyEnemy（已有） | 巡逻 / 追击 / 接触伤害 | 基础近战型，需替换美术 |
-| 2 | RangedEnemy | 远程投射物攻击 / 保持距离 | 需要新增投射物系统 |
-| 3 | FlyingEnemy | 空中飞行 / 俯冲攻击 | 不受地面约束 |
-| 4 | ShieldEnemy | 正面格挡 / 需要绕背攻击 | 防御机制型 |
-| 5 | FastEnemy | 高速冲刺 / 闪避 | 敏捷型 |
-
-**BOSS 改进（MiniBoss）：**
-- [ ] 增加至 3~4 种攻击模式（目前：近战 + 冲刺，可增加：跳砸 / 召唤小怪 / 蓄力范围攻击）
-- [ ] Boss 阶段转换（如 HP < 50% 进入狂暴模式，攻速加快/新招式）
-- [ ] Boss 战前演出/对话
-- [ ] Boss 击败特效和演出
-
-### 4.3 地图设计与扩充
-
-**现状：** Game 场景有基础地形和碰撞体，缺少完整关卡设计。
-
-**目标：**
-- [ ] Tilemap 搭建完整关卡地图（建议 3~5 个区域）
-- [ ] 区域划分：
-  - 出生点 / 教学区
-  - 探索区（含普通敌人、拾取物）
-  - 能力获取区（二段跳）
-  - 高台阻挡（需二段跳通过）
-  - Boss 区域（门 / 触发进入）
-- [ ] 一定规模的地图（横向 + 纵向探索空间）
-- [ ] 画面风格统一（Tilemap 贴图、背景层、前景装饰一致的美术风格）
-- [ ] 视差滚动背景（Parallax）
-- [ ] 地图中散布可交互元素（宝箱、NPC、检查点等）
-
-### 4.4 UI 系统完善
-
-**现状：** 主菜单仅一个开始按钮；Game HUD 仅 Boss 血条和背包面板。
-
-**目标：**
-
-#### HUD
-- [ ] 玩家 HP 条（始终显示）
-- [ ] 玩家技能/能力指示器
-- [ ] 快捷使用栏 UI 显示（始终显示在 HUD）
-
-#### 菜单系统
-- [ ] 暂停菜单（继续 / 重开 / 设置 / 退出）
-- [ ] 设置菜单（音量、语言等）
-- [ ] 失败结算界面（死亡 → 重生 / 回主菜单）
-
-#### 主菜单增强
-- [ ] 主菜单美化（标题、背景、按钮样式）
-- [ ] 继续游戏 / 新游戏 / 设置 / 退出
-
-### 4.5 存档系统（Save / Load）
-
-**现状：** 尚未实现。架构已具备条件（PlayerStateService / InventoryService 有 Reset 方法），需要新建 SaveService。
-
-**存储格式：** JSON
-
-**存档内容：**
-- 玩家位置（或检查点 ID）
-- 当前 HP / 坚韧值
-- 已解锁能力列表（二段跳等）
-- 背包物品列表（itemId + 数量）
-- 装备栏状态（武器/护甲/饰品 各槽位 itemId）
-- 快捷栏状态
-- Boss 击败状态
-- 游戏进度标记
-
-**存档触发：**
-- 检查点交互时自动保存
-- 获得能力时自动保存
-- 击败 Boss 时自动保存
-
-**版本兼容：**
-- SaveData 增加 `version` 字段
-- 缺失字段时使用默认值
-
-### 4.6 美术资源替换
-
-**现状：** 玩家有完整骨骼角色（Jummi），但敌人和 Boss 使用占位方块贴图；武器图标已有 5 张；场景地图使用测试贴图。
-
-**目标：**
-- [ ] 敌人角色美术（5 种敌人各自的 Sprite/动画）
-- [ ] Boss 美术资源
-- [ ] Tilemap 瓦片素材（地面、墙壁、平台、装饰等，风格统一）
-- [ ] 背景素材（多层视差背景）
-- [ ] UI 素材（血条、按钮、面板、图标等统一风格）
-- [ ] 物品图标（消耗品、护甲、饰品等）
-- [ ] 特效素材（攻击、受击、死亡、拾取等）
-
-### 4.7 动画调优
-
-**现状：** Jummi 骨骼动画完成 idle / run / jump / fall / land，缺少攻击和受伤动画。
-
-**目标：**
-- [ ] 补充攻击动画（地面连段各段 + 空中攻击）
-- [ ] 补充受伤动画（Hurt）
-- [ ] 补充死亡动画（Die）
-- [ ] 现有动画过渡参数调优（混合时间、退出时间等）
-- [ ] 敌人/Boss 动画（至少基础状态：idle / move / attack / hit / die）
+- [ ] 快捷栏替换物品后信息栏不会更新
+- [ ] 背包格子中物品 icon 需要单独设置层级
+- [ ] 背包物品 icon 需要配置描边光效
 
 ---
 
-## 5. 核心玩法闭环
+## 4. 核心玩法闭环
 
-游戏流程：
+游戏流程（已完整实现）：
 
 ```
-主菜单（新游戏/继续）
+主菜单（新游戏 / 继续 / 设置）
 → 出生点
-→ 教学区（学会基本操作、遭遇第一种敌人）
-→ 探索区（多种敌人、物品掉落、收集装备）
+→ 教学区（学会基本操作、遭遇史莱姆敌人）
+→ 探索区（多种史莱姆变体、物品掉落、收集装备）
 → 获取二段跳能力
 → 通过高台阻挡
-→ 深入区域（更强的敌人、更好的装备）
-→ Boss 区域入口
-→ 击败 Boss
+→ 深入区域（更强的敌人、宝箱、检查点）
+→ Boss 区域入口（房间门触发）
+→ 击败史莱姆王 Boss（摄像头放大演出）
 → 胜利结算（可重开 / 回主菜单）
 ```
 
@@ -302,66 +273,79 @@ PC（Windows x64）
 
 ---
 
-## 6. 架构与模块划分
+## 5. 架构与模块划分
 
 ```
 Assets/Scripts/
-├── Core/           # 接口、工具类
-│   └── IDamageable.cs
-├── Data/           # ScriptableObject 数据定义
-│   ├── Items/      # 物品定义（Weapon/Armor/Accessory/Consumable）
+├── Core/               # 接口、事件总线、数据结构
+│   ├── IDamageable.cs
+│   ├── IStaggerable.cs
+│   ├── ISpawnable.cs
+│   ├── IBossInitializable.cs
+│   ├── HitContext.cs / HealContext.cs
+│   ├── HitEventBus.cs
+│   └── PlayerDamageEventBus.cs
+├── Data/               # ScriptableObject 数据定义
+│   ├── Items/          # 物品定义（Weapon/Armor/Shield/Accessory/Consumable）
+│   ├── Audio/          # 音频数据（AudioChannel/MusicLibrary/SFXLibrary/CVLibrary/RoomEnvironment）
+│   ├── SaveData.cs
+│   ├── ItemDatabase.cs
+│   ├── PlayerAbility.cs
 │   └── StatModifier.cs
-├── Game/           # 游戏运行时逻辑
-│   ├── Player/     # 玩家控制、攻击、生命、动画、拾取
-│   ├── Enemy/      # 敌人 AI、生命、击退、硬直
-│   ├── Boss/       # Boss 控制、生命、击退、硬直
-│   ├── Pickup/     # 能力拾取物
-│   └── World/      # 世界物品（掉落物、生成器）
-├── Infrastructure/ # DI 容器、场景入口
+├── Game/               # 游戏运行时逻辑
+│   ├── Player/         # 玩家控制、攻击、生命、动画、音频、拾取
+│   ├── Enemy/          # 敌人 AI、生命、击退、硬直、刷怪、掉落
+│   ├── Boss/           # Boss 控制器、史莱姆王、音频、动画事件
+│   ├── Projectile/     # 投射物系统
+│   ├── Items/          # 世界物品（掉落物、生成器）
+│   └── World/          # 房间、摄像头、检查点、宝箱、告示牌、安全区、
+│                       # 视差、VFX（命中/伤害数字/死亡碎片）、
+│                       # 屏幕震动、HitStop、音频管理、地面材质等
+├── Infrastructure/     # DI 容器、场景入口
 │   ├── BootLifetimeScope.cs
+│   ├── BootEntryPoint.cs
 │   ├── GameLifetimeScope.cs
-│   ├── MainMenuLifetimeScope.cs
-│   └── BootEntryPoint.cs
-├── Services/       # 跨场景服务
+│   └── MainMenuLifetimeScope.cs
+├── Services/           # 跨场景服务
 │   ├── PlayerStateService.cs
 │   ├── InventoryService.cs
-│   └── SceneFlowService.cs
-└── UI/             # UI 控制器
-    ├── MainMenu/
-    └── Game/
-        ├── Enemy/
-        ├── Inventory/
-        └── Scenes/
+│   ├── SaveService.cs
+│   ├── AudioService.cs
+│   ├── SceneFlowService.cs
+│   ├── RoomService.cs
+│   ├── DeathSequenceService.cs / DeathSequenceRunner.cs
+│   ├── ProgressService.cs
+│   ├── BossProgressService.cs
+│   └── ChestProgressService.cs
+├── UI/                 # UI 控制器
+│   ├── MainMenu/       # 主菜单 UI、动画、音频、存档槽
+│   ├── Game/
+│   │   ├── HUD/        # 玩家 HUD
+│   │   ├── Enemy/      # 敌人状态 UI
+│   │   ├── Inventory/  # 背包面板、装备槽、Tooltip、稀有度光效
+│   │   ├── Scenes/     # Boss UI、GameUIBootstrap
+│   │   └── DeathScreenUI.cs
+│   ├── SettingsPanelUI.cs
+│   └── UIButtonSFX.cs
+└── Debug/              # 调试工具
+    ├── DebugAutoHeal.cs
+    └── DebugStartingItemsGiver.cs
 ```
-
-### 需要新增的模块（预估）
-
-| 模块 | 位置 | 说明 |
-|------|------|------|
-| SaveService | Services/ | JSON 存档读写 |
-| SaveData | Data/ | 存档数据结构 |
-| AudioService | Services/ | 音频管理（BGM/SFX） |
-| CheckpointSystem | Game/ | 检查点交互与存档触发 |
-| ProjectileSystem | Game/Projectile/ | 远程敌人投射物 |
-| HUD UI | UI/Game/HUD/ | 玩家血条、快捷栏等常驻 UI |
-| PauseMenu | UI/Game/Scenes/ | 暂停菜单 |
-| SettingsUI | UI/ | 设置面板 |
 
 ---
 
-## 7. 非功能性要求
+## 6. 非功能性要求
 
 ### 性能
 
-使用 **对象池** 至少应用于：
-- 敌人投射物
-- 击中特效粒子
-- 伤害数字（如果实现）
+- 敌人刷怪机制（EnemySpawner）管理敌人生成与回收
+- VFX 服务统一管理特效生命周期（HitVFXService / DamageNumberService / DeathDebrisService）
 
 ### 可维护性
 
-- 关键系统需要代码注释（已有的系统注释规范较好）
-- 脚本命名规范统一（PascalCase 类名，已遵循）
+- 关键系统代码注释规范
+- 脚本命名规范统一（PascalCase 类名）
+- 事件驱动解耦（逻辑层与表现层分离）
 
 ### 版本管理
 
@@ -369,20 +353,20 @@ Git Commit 规范：`feat` / `fix` / `refactor` / `docs`
 
 ---
 
-## 8. 验收标准（Definition of Done）
+## 7. 验收标准（Definition of Done）
 
 ### 流程完整性
-- [ ] 能从主菜单选择新游戏进入
-- [ ] 可以完整跑通游戏流程（教学 → 探索 → 能力 → Boss → 结算）
-- [ ] 可以看到胜利 / 失败结算
-- [ ] 存档读取后可恢复关键状态
+- [x] 能从主菜单选择新游戏 / 继续游戏进入
+- [x] 可以完整跑通游戏流程（教学 -> 探索 -> 能力 -> Boss -> 结算）
+- [x] 可以看到胜利 / 死亡结算
+- [x] 存档读取后可恢复关键状态
 
 ### 战斗
-- [ ] 攻击有清晰的动画和反馈
-- [ ] 5 种敌人各有区分度
-- [ ] Boss 有多阶段 / 多招式，有挑战性
+- [x] 攻击有清晰的动画和反馈（特效 + 屏幕震动 + 顿帧 + 伤害数字）
+- [x] 敌人有区分度（史莱姆多变体）
+- [x] Boss 有多招式（近战 / 冲刺 / 射弹），有挑战性
 
-### 背包（已基本完成）
+### 背包
 - [x] 可以打开 / 关闭
 - [x] 可以拾取物品
 - [x] 可以显示 / 堆叠 / 排序
@@ -391,45 +375,38 @@ Git Commit 规范：`feat` / `fix` / `refactor` / `docs`
 - [x] Tooltip 显示
 
 ### 地图
-- [ ] 有清晰的区域划分
-- [ ] 画面风格统一
-- [ ] 有探索感和回路设计
-
-### 动画
-- [ ] 动画过渡自然
-- [ ] 攻击动画与判定时间匹配
-- [ ] 不出现明显穿模 / 错位
+- [x] 有清晰的区域划分（房间系统）
+- [x] 有视差滚动背景
+- [x] 有探索感（检查点、宝箱、告示牌散布）
 
 ### UI
-- [ ] HUD 信息清晰
-- [ ] 菜单交互流畅
-- [ ] 视觉风格与游戏匹配
+- [x] HUD 信息清晰（HP 条、快捷栏）
+- [x] 菜单交互流畅（主菜单 + 设置 + 存档槽）
+- [x] Boss 和敌人状态清晰可见
+
+### 存档
+- [x] 检查点自动保存
+- [x] 主菜单可选择存档继续
+
+### 音频
+- [x] BGM / 环境音 / 音效 / 语音多通道管理
+- [x] 设置面板可调节各通道音量
+
+### 待验收
+- [ ] 多语言支持
 
 ### README
 项目 README 必须包含：
-- 演示视频 / GIF
-- 操作说明
-- 技术亮点
-- 架构说明
-- 构建方式
+- [x] 操作说明
+- [x] 技术亮点
+- [x] 架构说明
+- [x] 构建方式
+- [ ] 演示视频 / GIF
 
 ---
 
-## 9. 开发优先级路线图
+## 8. 版本记录
 
-| 阶段 | 内容 | 依赖 |
+| 版本 | 日期 | 说明 |
 |------|------|------|
-| **P0** | 玩家攻击动画 + 手感优化 | 美术资源（攻击动画帧） |
-| **P0** | 玩家 HUD（HP 条 + 快捷栏） | — |
-| **P1** | 敌人扩充（2~5号敌人） | 美术资源 + 可能需投射物系统 |
-| **P1** | Boss 招式扩充 + 阶段化 | — |
-| **P1** | Tilemap 地图搭建 + 区域设计 | 瓦片美术资源 |
-| **P2** | 存档系统 (SaveService) | — |
-| **P2** | 暂停菜单 / 设置菜单 | — |
-| **P2** | 主菜单增强（继续/新游戏） | 存档系统 |
-| **P3** | 美术资源全面替换 | 所有美术资产就绪 |
-| **P3** | 动画调优（全角色） | 美术资源 |
-| **P3** | 音频系统（BGM / SFX） | 音频资源 |
-| **P3** | 视差背景 / 场景装饰 | 美术资源 |
-| **P4** | 最终调试与打磨 | 以上全部 |
-| **P4** | README + 演示录制 | 以上全部 |
+| v0.1.0 | 2026-04 | 首个完整版本，游戏流程闭环，核心系统全部实现 |

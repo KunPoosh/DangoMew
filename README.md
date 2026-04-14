@@ -1,233 +1,176 @@
 # DangoMew
 
-一个使用 **Unity 6 + URP + VContainer** 构建的  
-**2D 横版动作 / 类银河恶魔城 Demo**。
+> **v0.1.0** | Unity 6 + URP 2D + VContainer
 
-本项目主要用于展示：
+一个 **2D 横版动作 / 类银河恶魔城 Demo**，在小体量内容下实现完整游戏闭环。
 
-- 游戏开发工程化能力
-- Unity 架构设计（DI / Service / Game层）
-- 动作游戏核心手感实现
-- AI 与 Boss 战斗逻辑设计
+本项目用于展示：
+
+- 游戏开发工程化能力（DI 架构、存档、系统拆分）
+- 动作游戏核心手感实现（连段、韧性、击退、顿帧）
+- Boss AI 与战斗系统设计
+- 完整物品背包系统
+- 多层音频管理
 
 ---
 
-# 🎮 Gameplay
+## Gameplay
 
 核心玩法闭环：
 
-出生点  
-→ 教学区  
-→ 获得 **二段跳能力**  
-→ 进入 Boss 区域  
-→ 击败 Mini-Boss  
-→ 胜利结算  
-
-
----
-
-# 🧠 技术亮点
-
-## 动作手感系统
-
-玩家移动系统包含：
-
-- Coyote Time（宽限跳）
-- Jump Buffer（跳跃预输入）
-- Jump Cut（短跳 / 长跳）
-- 空中控制（Air Control）
-
-保证横版动作游戏的操作手感。
+```
+主菜单（新游戏 / 继续 / 设置）
+ -> 出生点
+ -> 教学区（基本操作 + 遭遇史莱姆）
+ -> 探索区（多种史莱姆变体、物品掉落、装备收集）
+ -> 获取二段跳能力
+ -> 通过高台阻挡
+ -> 深入区域（宝箱、检查点、更强敌人）
+ -> Boss 区域（史莱姆王）
+ -> 击败 Boss -> 胜利结算
+```
 
 ---
 
-## 战斗系统
+## 操作说明
 
-玩家攻击系统实现：
+| 操作 | 按键 |
+|------|------|
+| 移动 | A / D 或 方向键 |
+| 跳跃 | Space |
+| 攻击 | 鼠标左键 |
+| 背包 | Tab / I |
+| 使用快捷栏物品 | Q |
+| 交互（告示牌/检查点） | E / F |
 
-- 攻击前摇 / 判定帧 / 后摇
-- Hitbox 检测
-- 击退系统
+---
+
+## 技术亮点
+
+### 动作手感系统
+
+- **Coyote Time**（宽限跳）— 离开平台后仍有短暂跳跃窗口
+- **Jump Buffer**（跳跃预输入）— 落地前按跳跃可自动触发
+- **Jump Cut**（跳跃截断）— 短按短跳、长按高跳
+- **Air Control**（空中控制）— 地面/空中独立加速度
+- **HitStop**（顿帧）— 命中瞬间的画面停顿增强打击感
+- **Screen Shake**（屏幕震动）— 攻击和受击时的镜头反馈
+
+### 战斗系统
+
+- 数据驱动连段（AttackStepData 配置前摇/判定/后摇/伤害系数）
+- 地面三段连招 + 空中连段
+- OverlapBox 命中判定
+- 统一伤害接口 `IDamageable` 解耦攻防双方
+- 韧性 / 硬直系统（`IStaggerable`）— 轻硬直 / 重硬直 / 韧性击破
+- 击退系统（light / heavy / poise-break 三档）
 - 无敌帧系统
 
-通过接口解耦：
+### Boss AI — 史莱姆王
 
+Boss 使用状态机驱动，包含多种攻击模式：
 
-IDamageable
+- **近战攻击** — 前摇 -> 判定 -> 后摇，动作韧性加成
+- **冲刺攻击** — 前摇 -> 高速冲刺 -> 接触伤害，冷却机制
+- **射弹攻击** — 投射物远程攻击
 
+Boss 战演出：摄像头自动放大、专用 UI（血条 / 韧性条 / 名称显示）
 
-玩家与敌人统一伤害接口。
+### 背包与装备
 
----
+- 64 格背包 + 装备栏（武器/护甲/盾牌/饰品）+ 快捷使用栏
+- 拖拽交互、堆叠合并、排序
+- 装备影响玩家属性（固有 + 装备加成 + BUFF = 有效属性）
+- 消耗品：即时回血 / 限时 BUFF
+- 世界掉落物：稀有度发光、磁吸拾取
+- Tooltip 悬浮详情
 
-## Enemy AI
+### 存档系统
 
-普通敌人 AI：
+- JSON 文件存储
+- 检查点自动保存
+- 主菜单存档槽选择
+- 存档内容：检查点位置、HP、能力、背包、装备、Boss/宝箱进度
 
-- Patrol 巡逻
-- Player Detection
-- Chase 追击
-- 接触伤害
-- 击退反馈
+### 音频系统
 
----
-
-## Mini Boss
-
-Boss 包含两种攻击模式：
-
-**Melee Attack**
-
-近战攻击
-
-**Dash Attack**
-
-冲刺攻击
-
-Boss 使用简单状态机：
-
-
-Idle
-Chase
-MeleeAttack
-DashAttack
-Recover
-Dead
-
-
-并包含：
-
-- 攻击前摇
-- 冷却时间
-- 冲刺碰撞伤害
+- 多通道管理（BGM / SFX / Voice）
+- 房间环境音 / 随机音效点
+- 设置面板独立音量调节
+- 各系统独立音频控制器（玩家 / 敌人 / Boss / 主菜单 / UI）
 
 ---
 
-## Boss UI
+## 项目架构
 
-Boss 血条通过事件系统驱动：
+使用 **VContainer DI 架构**，三层分离：
 
+```
+Infrastructure/     DI 容器配置（Boot / Game / MainMenu LifetimeScope）
+     |
+Services/           跨场景服务（PlayerState / Inventory / Save / Audio / SceneFlow...）
+     |
+Game/ + UI/         运行时逻辑与 UI 表现（通过 DI 注入服务）
+```
 
-BossHealth
-OnHpChanged
-OnDead
+核心原则：
 
-
-UI 只订阅事件。
-
-实现 **逻辑与表现层解耦**。
-
----
-
-## Scene Flow System
-
-使用 Service 管理场景：
-
-
-SceneFlowService
-
-
-支持：
-
-- Start Game
-- Reload Scene
-- Return to Menu
+- 禁止 `FindObjectOfType`，所有依赖通过 DI 注入
+- 事件驱动解耦（HitEventBus / PlayerDamageEventBus）
+- 逻辑层与表现层分离（Service 不依赖 UI，UI 订阅事件）
 
 ---
 
-# 🧩 项目架构
+## 技术栈
 
-项目使用 **VContainer DI 架构**。
-
-原则：
-
-- 不使用 `FindObjectOfType`
-- 服务通过 DI 注入
-- 游戏逻辑与 UI 解耦
-
----
-
-# 🧱 技术栈
-
-Engine
-
-
-Unity 6 LTS
-
-
-Rendering
-
-
-URP 2D
-Light2D
-
-
-Camera
-
-
-Cinemachine
-
-
-Architecture
-
-
-VContainer (Dependency Injection)
-
-
-Input
-
-
-Unity Input System
-
+| 类别 | 技术 |
+|------|------|
+| 引擎 | Unity 6 LTS |
+| 渲染 | URP 2D + Light2D |
+| 动画 | 2D Animation（骨骼）+ Animator |
+| 镜头 | Cinemachine 3.x |
+| 输入 | Input System 1.18 |
+| 架构 | VContainer 1.17（DI） |
+| 数据 | JSON 文件存储 |
 
 ---
 
-# 💾 当前功能
+## 已实现功能
 
-✔ 玩家移动  
-✔ 跳跃 / 二段跳  
-✔ 玩家攻击  
-✔ 普通敌人 AI  
-✔ Boss 战斗  
-✔ Boss 血条  
-✔ 游戏流程闭环  
+**玩家**：移动 / 跳跃 / 二段跳 / 地面连段 / 空中攻击 / 受击 / 死亡重生 / 属性系统 / BUFF
 
----
+**敌人**：史莱姆（多变体）/ 巡逻追击 AI / 韧性系统 / 击退 / 死亡碎片 / 掉落 / 刷怪机制
 
-# 🚧 计划扩展
+**Boss**：史莱姆王 / 多攻击模式 / 摄像头演出 / 专用 UI / 进度追踪
 
-未来可能增加：
+**世界**：房间系统 / 检查点 / 宝箱 / 告示牌 / 安全区 / 单向平台 / 视差背景
 
-- Inventory 系统
-- Save / Load 系统
-- 更多 Boss
-- 技能系统
-- 动画系统
-- 音效系统
+**UI**：主菜单 / 设置面板 / 玩家 HUD / Boss 状态 / 敌人状态 / 背包 / 死亡画面
+
+**系统**：存档 / 音频 / 场景流转 / 进度追踪 / 死亡流程
+
+**视觉效果**：命中特效 / 伤害数字 / 屏幕震动 / 顿帧 / 死亡碎片 / 自定义光标
 
 ---
 
-# 📦 构建方式
+## 待实现
 
-Unity Version
-
-
-Unity 6 LTS
-
-
-打开项目后：
-
-
-Scenes/Boot
-
-
-运行游戏。
+- 多语言 / 本地化支持（中文 / 英文）
 
 ---
 
-# 👤 作者
+## 构建方式
 
-波波沙
+**Unity 版本：** Unity 6 LTS
 
-Software Engineering Student  
-Unity / Gameplay Programming
+1. 克隆项目
+2. 用 Unity Hub 打开项目
+3. 打开场景 `Scenes/Boot`
+4. 点击 Play 运行游戏
+
+---
+
+## 作者
+
+**波波沙**\
+Software Engineering Student | Unity / Gameplay Programming
